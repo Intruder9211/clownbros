@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Image from 'next/image';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import ContactModal from '@/components/ContactModal';
 import HeroAmbientBg from '@/components/HeroAmbientBg';
-import HeroPipeline from '@/components/home/HeroPipeline';
 
 /**
  * HomeHero — client shell for the hero section only.
@@ -54,65 +54,80 @@ export default function HomeHero() {
         className="flex-1 w-full max-w-[1440px] mx-auto p-[2px] rounded-[26px] sm:rounded-[34px] flex flex-col shadow-sm"
       >
         <div
-          style={{ backgroundColor: 'var(--bg-s1)' }}
-          className="relative overflow-hidden flex-1 w-full rounded-[24px] sm:rounded-[32px] flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-6 sm:py-8 lg:py-8"
+          style={{ backgroundColor: '#171817' }}
+          className="relative overflow-hidden flex-1 w-full rounded-[24px] sm:rounded-[32px] flex flex-col justify-between px-6 sm:px-10 lg:px-16 py-8 sm:py-12 lg:py-14 text-[#F2EFE7]"
         >
+          {/* Studio Builder Background Image + Dark Overlay */}
+          <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+            <Image
+              src="/images/hero-studio-builder.jpg"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1440px) 100vw, 1440px"
+              className="object-cover object-right opacity-65"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(95deg, rgba(23, 24, 23, 0.92) 18%, rgba(23, 24, 23, 0.72) 55%, rgba(23, 24, 23, 0.42) 100%)',
+              }}
+            />
+          </div>
+
           <HeroAmbientBg />
 
-          {/* Main Headline + Supporting Copy & CTAs */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end my-auto">
-            <div className="lg:col-span-8 min-w-0">
-              <h1 className="font-display text-[clamp(2rem,4.9vw,4.35rem)] font-semibold tracking-tight leading-[0.98] text-[var(--text-ink)]">
-                <span className="block overflow-hidden">
-                  <span className="hero-mask-line block">We build what</span>
-                </span>
-                <span className="block overflow-hidden">
-                  <span className="hero-mask-line block">
-                    your business{' '}
-                    <span className="font-serif-editorial italic font-normal text-[var(--accent-orange)]">
-                      runs on.
-                    </span>
+          {/* Top Studio Eyebrow */}
+          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech uppercase tracking-[0.16em] text-[#F2EFE7]/65">
+            <span>ClownBros Engineering Studio</span>
+            <span className="hidden sm:inline">Web · Mobile · AI Systems</span>
+          </div>
+
+          {/* Main Headline + Supporting Copy & CTAs (Vertically Stacked) */}
+          <div className="relative z-10 flex flex-col items-start justify-center gap-6 max-w-3xl my-auto py-8 sm:py-12">
+            <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.75rem)] font-semibold tracking-tight leading-[0.98] text-[#F2EFE7]">
+              <span className="block overflow-hidden">
+                <span className="hero-mask-line block">We build what</span>
+              </span>
+              <span className="block overflow-hidden">
+                <span className="hero-mask-line block">
+                  your business{' '}
+                  <span className="font-serif-editorial italic font-normal text-[var(--accent-orange)]">
+                    runs on.
                   </span>
                 </span>
-              </h1>
-            </div>
+              </span>
+            </h1>
 
-            <div className="lg:col-span-4 space-y-4 min-w-0">
-              <p className="hero-fade-in text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                Digital products, powerful software and intelligent systems. Designed with purpose. Engineered for reality.
-              </p>
-              <div className="hero-fade-in flex flex-wrap items-center gap-2.5">
-                <a href="#selected-works" className="btn-studio-primary !py-3 !px-5 !text-xs sm:!text-sm">
-                  <span>Explore Our Work</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(true)}
-                  className="btn-studio-outline !py-3 !px-5 !text-xs sm:!text-sm"
-                >
-                  Start a Project
-                </button>
-              </div>
+            <p className="hero-fade-in max-w-xl text-sm sm:text-base text-[#F2EFE7]/75 leading-relaxed">
+              Digital products, custom software, and intelligent systems—engineered for speed and built to last.
+            </p>
+
+            <div className="hero-fade-in flex flex-wrap items-center gap-3">
+              <a href="#selected-works" className="btn-studio-accent !py-3 !px-5 !text-xs sm:!text-sm">
+                <span>Explore Our Work</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="btn-studio-outline-dark !py-3 !px-5 !text-xs sm:!text-sm"
+              >
+                Start a Project
+              </button>
             </div>
           </div>
 
-          {/* Interactive System Visualization + Scroll Indicator */}
-          <div className="relative z-10 mt-5 lg:mt-4 space-y-3 sm:space-y-4">
-            <div className="hero-fade-in">
-              <HeroPipeline />
-            </div>
-
-            <div className="flex items-center justify-between text-[11px] font-mono-tech text-[var(--text-muted)] pt-1">
-              <a
-                href="#proof"
-                className="inline-flex items-center gap-2 hover:text-[var(--text-ink)] transition-colors"
-              >
-                <ArrowDown className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
-                <span>SCROLL TO INSPECT</span>
-              </a>
-              <span className="hidden sm:inline">NEXT.JS / TYPESCRIPT / AI SYSTEMS / CLOUD</span>
-            </div>
+          {/* Minimal Scroll Cue */}
+          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-[#F2EFE7]/65 pt-2">
+            <a
+              href="#proof"
+              className="inline-flex items-center gap-2 hover:text-[#F2EFE7] transition-colors"
+            >
+              <ArrowDown className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
+              <span>SCROLL TO INSPECT</span>
+            </a>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import StudioCTA from '@/components/StudioCTA';
@@ -73,7 +74,7 @@ export default function ProcessPage() {
 
   return (
     <main>
-      <HeroFrame>
+      <HeroFrame bgImage="/images/hero-process-real.jpg" bgAlt="Software architects mapping system workflow on glass whiteboard">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
           Engineering Delivery Framework
         </span>
@@ -125,6 +126,18 @@ export default function ProcessPage() {
                   <span>{s.phase}</span>
                 </button>
               ))}
+            </div>
+
+            <div className="hidden lg:block overflow-hidden rounded-2xl border border-white/10 pt-2">
+              <Image
+                src="/clownbros_concept.png"
+                alt="ClownBros concept-to-production engineering workflow illustration"
+                width={800}
+                height={500}
+                loading="lazy"
+                sizes="30vw"
+                className="w-full h-auto object-cover rounded-2xl"
+              />
             </div>
           </div>
 

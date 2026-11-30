@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Shield, Lock, FileCheck, Eye, Server } from 'lucide-react';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
@@ -42,7 +43,7 @@ const PILLARS = [
 export default function TrustPage() {
   return (
     <main>
-      <HeroFrame>
+      <HeroFrame bgImage="/images/hero-trust-real.jpg" bgAlt="Enterprise server infrastructure and security operations">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
           Trust &amp; Security Center
         </span>
@@ -68,7 +69,19 @@ export default function TrustPage() {
       </HeroFrame>
 
       <section className="bg-[#171817] text-[#F2EFE7] py-20 sm:py-28">
-        <div className="studio-container">
+        <div className="studio-container space-y-12">
+          <div className="overflow-hidden rounded-3xl border border-[#F2EFE7]/12 bg-[#202120]">
+            <Image
+              src="/images/trust-shield-3d.jpg"
+              alt="3D abstract security vault architecture representing ClownBros data isolation and OWASP engineering"
+              width={1400}
+              height={560}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 1280px"
+              className="w-full max-h-[340px] object-cover"
+            />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PILLARS.map((p) => {
               const Icon = p.icon;

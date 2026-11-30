@@ -2,9 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
+import ClientsPartners from '@/components/home/ClientsPartners';
 
 const VALUES = [
   {
@@ -70,7 +72,7 @@ export default function AboutPage() {
   return (
     <main>
       {/* Editorial Studio Hero */}
-      <HeroFrame>
+      <HeroFrame bgImage="/images/hero-about-real.jpg" bgAlt="ClownBros engineering team collaborating in studio">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
           About ClownBros
         </span>
@@ -94,13 +96,26 @@ export default function AboutPage() {
       {/* Human-Centered Studio Manifesto */}
       <section className="bg-[#171817] text-[#F2EFE7] py-20 sm:py-28">
         <div className="studio-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-3">
-              Why ClownBros Exists
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.1]">
-              Unconventional name. Uncompromising standards.
-            </h2>
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-3">
+                Why ClownBros Exists
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.1]">
+                Unconventional name. Uncompromising standards.
+              </h2>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/images/studio-ai-automation.jpg"
+                alt="3D AI automation and compute pipeline architecture at ClownBros"
+                width={1024}
+                height={576}
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="w-full h-auto object-cover"
+              />
+            </div>
           </div>
           <div className="lg:col-span-7 space-y-6 text-base sm:text-lg text-[#9E9B93] leading-relaxed">
             <p className="font-serif-editorial text-2xl sm:text-3xl text-[#F2EFE7] leading-snug">
@@ -217,6 +232,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <ClientsPartners sectionLabel="Real Clients & Partners" bgVar="var(--bg-s1)" />
 
       <StudioCTA />
     </main>

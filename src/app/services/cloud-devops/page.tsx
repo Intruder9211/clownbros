@@ -6,6 +6,7 @@ import { ArrowUpRight, Server, GitBranch, Database, Activity } from 'lucide-reac
 import ContactModal from '@/components/ContactModal';
 import StudioCTA from '@/components/StudioCTA';
 import HeroAmbientBg from '@/components/HeroAmbientBg';
+import { DarkHeroBackdrop } from '@/components/HeroFrame';
 
 const PIPELINE = [
   { step: '01', name: 'Git Push', cmd: 'git push origin main', status: 'Triggered' },
@@ -38,12 +39,13 @@ export default function CloudDevOpsPage() {
           className="w-full max-w-[1440px] mx-auto p-[2px] rounded-[26px] sm:rounded-[34px] shadow-sm"
         >
           <div
-            style={{ backgroundColor: 'var(--bg-s1)' }}
-            className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16"
+            style={{ backgroundColor: '#171817' }}
+            className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
           >
+            <DarkHeroBackdrop src="/images/services/cloud.png" alt="Cloud infrastructure and DevOps" />
             <HeroAmbientBg />
             <div className="relative z-10">
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#6B6A65] mb-6">
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-[#F2EFE7]/65 mb-6">
             <Link href="/services" className="hover:text-[#F15A3B]">Services</Link>
             <span>/</span>
             <span className="text-[#F15A3B]">Cloud &amp; DevOps</span>

@@ -149,7 +149,7 @@ export default function CaseStudiesPage() {
 
   return (
     <main>
-      <HeroFrame>
+      <HeroFrame bgImage="/images/hero-cases-real.jpg" bgAlt="Founder reviewing live web product analytics on laptop">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
           Selected Portfolio
         </span>

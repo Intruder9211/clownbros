@@ -141,7 +141,7 @@ export default function ServicesPage() {
       />
 
       {/* 1. Services Hero — Shared HeroFrame */}
-      <HeroFrame>
+      <HeroFrame bgImage="/images/hero-services-real.jpg" bgAlt="Senior software engineer working at dark studio desk">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] block mb-4">
           Capability Directory
         </span>

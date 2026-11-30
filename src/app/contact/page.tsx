@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import HeroAmbientBg from '@/components/HeroAmbientBg';
+import { DarkHeroBackdrop } from '@/components/HeroFrame';
 
 const PROJECT_TYPES = [
   'Web Development',
@@ -107,9 +108,10 @@ export default function ContactPage() {
           className="w-full max-w-[1440px] mx-auto p-[2px] rounded-[26px] sm:rounded-[34px] shadow-sm"
         >
           <div
-            style={{ backgroundColor: 'var(--bg-s1)' }}
-            className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16"
+            style={{ backgroundColor: '#171817' }}
+            className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
           >
+            <DarkHeroBackdrop src="/images/hero-contact-brief.jpg" alt="Engineering blueprint and project briefing desk" objectPosition="object-right" />
             <HeroAmbientBg />
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Editorial Info */}
@@ -127,23 +129,23 @@ export default function ContactPage() {
               Walk through a quick 3-step brief. Our engineering leads respond with a concrete architecture approach and milestone roadmap within 24 hours.
             </p>
 
-            <div className="pt-6 border-t border-[#171817]/12 space-y-3 text-sm">
+            <div className="pt-6 border-t border-white/15 space-y-3 text-sm">
               <div>
-                <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#6B6A65] block">
+                <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#F2EFE7]/60 block">
                   Direct Email
                 </span>
-                <a href="mailto:hello@clownbros.com" className="font-display font-medium hover:text-[#F15A3B]">
+                <a href="mailto:hello@clownbros.com" className="font-display font-medium text-[#F2EFE7] hover:text-[#F15A3B]">
                   hello@clownbros.com
                 </a>
               </div>
               {process.env.NEXT_PUBLIC_CONTACT_PHONE && (
                 <div>
-                  <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#6B6A65] block">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#F2EFE7]/60 block">
                     Direct Phone / WhatsApp
                   </span>
                   <a
                     href={`tel:${process.env.NEXT_PUBLIC_CONTACT_PHONE.replace(/\s+/g, '')}`}
-                    className="font-display font-medium hover:text-[#F15A3B]"
+                    className="font-display font-medium text-[#F2EFE7] hover:text-[#F15A3B]"
                   >
                     {process.env.NEXT_PUBLIC_CONTACT_PHONE}
                   </a>
@@ -153,7 +155,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right Multi-Step Briefing Form */}
-          <div className="lg:col-span-7 bg-[#E8E3D8]/75 border border-[#171817]/15 rounded-3xl p-6 sm:p-10">
+          <div className="lg:col-span-7 bg-[#E8E3D8] text-[#171817] border border-[#171817]/15 rounded-3xl p-6 sm:p-10">
             {/* Step Progress Indicator */}
             <div className="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-5 mb-7 border-b border-[#171817]/12">
               {[

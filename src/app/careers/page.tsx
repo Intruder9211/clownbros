@@ -132,7 +132,7 @@ export default function CareersPage() {
 
   return (
     <main>
-      <HeroFrame>
+      <HeroFrame bgImage="/images/hero-careers-remote.jpg" bgAlt="Remote engineers and designers collaborating">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
           Talent &amp; Freelancer Network
         </span>
