@@ -13,6 +13,7 @@ import HomeHero from '@/components/home/HomeHero';
 import ProofSection from '@/components/home/ProofSection';
 import ClientsPartners from '@/components/home/ClientsPartners';
 import SelectedWorks from '@/components/home/SelectedWorks';
+import ClientTestimonials from '@/components/home/ClientTestimonials';
 import ServiceDirectory from '@/components/home/ServiceDirectory';
 import BuildRoom from '@/components/home/BuildRoom';
 import FaqSection from '@/components/home/FaqSection';
@@ -107,6 +108,9 @@ export default function Home() {
 
       {/* SECTION 07 — FAQs (Theme s6) */}
       <FaqSection />
+
+      {/* SECTION 07.5 — CLIENT TESTIMONIALS (Theme s2) */}
+      <ClientTestimonials />
 
       {/* SECTION 08 — FINAL CTA (Theme s2) */}
       <StudioCTA />
