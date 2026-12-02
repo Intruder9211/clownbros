@@ -6,6 +6,7 @@ import { Flip } from '@/lib/gsap';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
 import TechStackFlow from '@/components/TechStackFlow';
+import ClientsPartners from '@/components/home/ClientsPartners';
 import { useScrollLock } from '@/lib/useScrollLock';
 
 const CARD_GRADIENTS = [
@@ -26,11 +27,132 @@ interface CaseStudy {
   solution: string;
   outcomes: string[];
   techStack: string[];
-  liveUrl: string;
+  liveUrl?: string;
   bgIllustration: string;
 }
 
 const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'cs-5',
+    origin: 'Client Engagement',
+    title: 'Authgrow Herbals — Digital Brand & Catalog Presence',
+    category: 'Client Work',
+    highlight: 'Herbal & Vet Formulations',
+    summary:
+      'Digital brand presence and structured product catalog for Saharanpur-based herbal and veterinary formulations manufacturer.',
+    challenge:
+      'Presenting a diverse line of herbal and veterinary supplements clearly for distributors and commercial buyers.',
+    solution:
+      'Delivered clean web presentation, structured product categorization, and direct B2B inquiry pathways.',
+    outcomes: [
+      'Structured product showcase for herbal and veterinary formulations',
+      'Mobile-responsive catalog browsing for distributors',
+      'Direct inquiry routing for bulk and commercial orders',
+    ],
+    techStack: ['Web Platform', 'Responsive UI', 'SEO Structure', 'Lead Capture'],
+    bgIllustration: '/images/partners/authgrow-herbals.jpg',
+  },
+  {
+    id: 'cs-6',
+    origin: 'Client Engagement',
+    title: 'Shri KD Tour & Travels — Car Rental & Transport',
+    category: 'Client Work',
+    highlight: 'Passenger Transport',
+    summary:
+      'Digital booking and fleet discovery platform for NCR car rentals, outstation travel, and passenger coach services.',
+    challenge:
+      'Making multi-vehicle options—from sedans to outstation coaches—easy to discover and book on mobile devices.',
+    solution:
+      'Built a fast, mobile-first service showcase with clear fleet tiers and instant trip inquiry flows.',
+    outcomes: [
+      'Clear presentation of sedan, SUV, and coach travel options',
+      'Mobile-friendly booking and trip inquiry flow',
+      'Search-indexed local and outstation service pages',
+    ],
+    techStack: ['Next.js', 'Responsive Web', 'Local SEO', 'Booking Flow'],
+    bgIllustration: '/images/partners/shri-kd-tour.jpg',
+  },
+  {
+    id: 'cs-7',
+    origin: 'Client Engagement',
+    title: 'KD Tempo Travels — Group Coaches & Fleet Portal',
+    category: 'Client Work',
+    highlight: 'Group Travel Fleet',
+    summary:
+      'Dedicated digital presence for group travel, tempo traveller configurations, and outstation tour packages.',
+    challenge:
+      'Helping families and corporate groups compare seating capacities and request custom route quotes quickly.',
+    solution:
+      'Engineered an organized fleet overview with direct quote request flows tailored to group travel.',
+    outcomes: [
+      'Dedicated fleet capacity breakdown for group bookings',
+      'Streamlined quote request workflow for outstation tours',
+      'Fast-loading mobile experience for travelers on the go',
+    ],
+    techStack: ['Web Architecture', 'Tailwind CSS', 'Mobile UX', 'Quote Funnel'],
+    bgIllustration: '/images/partners/kd-tempo-travels.png',
+  },
+  {
+    id: 'cs-8',
+    origin: 'Client Engagement',
+    title: 'AST Solutions — Travel & Vehicle Rental Systems',
+    category: 'Client Work',
+    highlight: 'Verified Client Platform',
+    summary:
+      'Web platform for Anubhav Solutions For Travel Pvt. Ltd., supporting car rentals, airport transfers, and customized tempo traveller bookings.',
+    challenge:
+      'Unifying corporate travel, airport transfers, and outstation vehicle rentals under one fast, trustworthy digital experience.',
+    solution:
+      'Designed and structured a responsive web platform with clear service categories and direct booking touchpoints.',
+    outcomes: [
+      'Live web presence at astsolutions.in',
+      'Unified showcase for corporate, airport, and outstation travel',
+      'Accessible mobile-first navigation and inquiry capture',
+    ],
+    techStack: ['Web Platform', 'UI/UX', 'Performance', 'Technical SEO'],
+    liveUrl: 'https://astsolutions.in',
+    bgIllustration: '/images/partners/ast-solutions.jpg',
+  },
+  {
+    id: 'cs-9',
+    origin: 'Client Engagement',
+    title: 'Durga Enterprises — Commercial & Printing Solutions',
+    category: 'Client Work',
+    highlight: 'Quality Printing & Supply',
+    summary:
+      'Digital brand and service showcase for Durga Enterprises & Durga Printing Press, highlighting commercial print and enterprise supply.',
+    challenge:
+      'Communicating print quality, turnaround reliability, and commercial supply capabilities to business clients.',
+    solution:
+      'Crafted a clean, authoritative digital identity and service overview built for B2B client inquiries.',
+    outcomes: [
+      'Clear B2B service presentation for commercial printing',
+      'Consistent digital brand identity across web touchpoints',
+      'Direct business inquiry and specification intake',
+    ],
+    techStack: ['Brand Web', 'UI Systems', 'Responsive Design', 'B2B Funnel'],
+    bgIllustration: '/images/partners/durga-enterprises.png',
+  },
+  {
+    id: 'cs-10',
+    origin: 'Client Engagement',
+    title: 'Beexin Technology — Hardware & Tech Operations',
+    category: 'Client Work',
+    highlight: 'Delhi | Shenzhen',
+    summary:
+      'Digital engineering and brand support for Beexin Technology, operating across Delhi and Shenzhen hardware/technology corridors.',
+    challenge:
+      'Aligning cross-border hardware and technology operations with a modern, credible digital presence.',
+    solution:
+      'Delivered clean web architecture and technical brand presentation tailored for international B2B partners.',
+    outcomes: [
+      'Modern digital presence bridging Delhi and Shenzhen operations',
+      'Structured B2B product and capability communication',
+      'Clean, fast-loading responsive layout',
+    ],
+    techStack: ['Web Engineering', 'Brand Systems', 'Responsive UI', 'Performance'],
+    bgIllustration: '/images/partners/beexin-technology.jpg',
+  },
   {
     id: 'cs-1',
     origin: 'In-House Studio Product',
@@ -117,7 +239,7 @@ const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-const CATEGORIES = ['All', 'AI', 'E-Commerce', 'DevTools', 'PWA'];
+const CATEGORIES = ['All', 'Client Work', 'AI', 'E-Commerce', 'DevTools', 'PWA'];
 
 export default function CaseStudiesPage() {
   const [selectedCat, setSelectedCat] = useState('All');
@@ -177,8 +299,8 @@ export default function CaseStudiesPage() {
               onClick={() => handleFilter(cat)}
               className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full font-display text-xs font-medium border transition-colors ${
                 selectedCat === cat
-                  ? 'bg-[#171817] text-[#F2EFE7] border-[#171817]'
-                  : 'bg-transparent text-[#171817] border-[#171817]/20 hover:border-[#171817]'
+                  ? 'bg-[#F15A3B] text-[#F2EFE7] border-[#F15A3B]'
+                  : 'bg-white/5 text-[#F2EFE7]/80 border-white/20 hover:border-white/50'
               }`}
             >
               {cat}
@@ -217,7 +339,7 @@ export default function CaseStudiesPage() {
                   : 'border-[var(--border-hairline)]'
               }`}
             >
-              {/* Hover / Tap-Only Transparent Background PNG */}
+              {/* Hover / Tap-Only Background Image + Dark Overlay */}
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 transition-all duration-500 ease-out ${
@@ -230,7 +352,7 @@ export default function CaseStudiesPage() {
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-white/35" />
+                <div className="absolute inset-0 bg-[#171817]/82 backdrop-blur-[2px]" />
               </div>
 
               <div className="relative z-10">
@@ -238,41 +360,61 @@ export default function CaseStudiesPage() {
                   <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--accent-orange)]">
                     {study.category} {'//'} {study.highlight}
                   </span>
-                  <span className="font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full bg-white/60 border border-[var(--border-hairline)] text-[var(--text-muted)]">
+                  <span
+                    className={`font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full border transition-colors duration-300 ${
+                      isCardActive
+                        ? 'bg-white/15 border-white/25 text-[#F2EFE7]'
+                        : 'bg-white/60 border-[var(--border-hairline)] text-[var(--text-muted)]'
+                    }`}
+                  >
                     {study.origin}
                   </span>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-[var(--text-ink)]">
+                <h2
+                  className={`font-display text-2xl sm:text-3xl font-semibold leading-tight transition-colors duration-300 ${
+                    isCardActive ? 'text-[#F2EFE7]' : 'text-[var(--text-ink)]'
+                  }`}
+                >
                   {study.title}
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                <p
+                  className={`mt-3 text-sm sm:text-base leading-relaxed transition-colors duration-300 ${
+                    isCardActive ? 'text-[#F2EFE7]/85' : 'text-[var(--text-muted)]'
+                  }`}
+                >
                   {study.summary}
                 </p>
               </div>
 
               <div className="relative z-10 space-y-6">
                 <TechStackFlow label="Architecture Stack" items={study.techStack} />
-                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border-hairline)]">
+                <div
+                  className={`flex flex-wrap items-center gap-3 pt-4 border-t transition-colors duration-300 ${
+                    isCardActive ? 'border-white/15' : 'border-[var(--border-hairline)]'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setActiveStudy(study);
                     }}
-                    className="btn-studio-primary !py-2.5 !px-5 !text-xs"
+                    className={`${isCardActive ? 'btn-studio-accent' : 'btn-studio-primary'} !py-2.5 !px-5 !text-xs`}
                   >
                     Read Architecture
                   </button>
-                  <a
-                    href={study.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="btn-studio-outline !py-2.5 !px-5 !text-xs"
-                  >
-                    <span>Live Product</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  {study.liveUrl && (
+                    <a
+                      href={study.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`${isCardActive ? 'btn-studio-outline-dark' : 'btn-studio-outline'} !py-2.5 !px-5 !text-xs`}
+                    >
+                      <span>{study.origin === 'Client Engagement' ? 'Visit Website' : 'Live Product'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -338,19 +480,24 @@ export default function CaseStudiesPage() {
               </div>
             </div>
 
-            <div className="mt-8 pt-5 border-t border-[#171817]/12 flex justify-end">
-              <a
-                href={activeStudy.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-studio-primary !py-2.5 !px-5 !text-xs"
-              >
-                Launch Live Deployment <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            {activeStudy.liveUrl && (
+              <div className="mt-8 pt-5 border-t border-[#171817]/12 flex justify-end">
+                <a
+                  href={activeStudy.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-studio-primary !py-2.5 !px-5 !text-xs"
+                >
+                  {activeStudy.origin === 'Client Engagement' ? 'Visit Website' : 'Launch Live Deployment'}{' '}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       )}
+
+      <ClientsPartners sectionLabel="Clients & Business Partners" bgVar="var(--bg-s1)" />
 
       <StudioCTA />
     </main>

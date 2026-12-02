@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Image from 'next/image';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 
 interface BuildStage {
@@ -9,6 +10,8 @@ interface BuildStage {
   phase: string;
   summary: string;
   deliverable: string;
+  image: string;
+  imageAlt: string;
   artifactType: 'architecture' | 'wireframe' | 'code' | 'security' | 'deploy';
 }
 
@@ -20,6 +23,8 @@ const STAGES: BuildStage[] = [
     summary:
       'We unpack product constraints, map user journeys, and lock down a concrete architecture spec and fixed milestone plan before writing production code.',
     deliverable: 'System Architecture + Scope Spec',
+    image: '/images/hero-about-real.jpg',
+    imageAlt: 'Engineering team discussing product discovery and constraints around studio table',
     artifactType: 'architecture',
   },
   {
@@ -29,6 +34,8 @@ const STAGES: BuildStage[] = [
     summary:
       'Interactive Figma wireframes, editorial typography scales, and tokenized component libraries designed for clarity, accessibility, and fast engineering handoff.',
     deliverable: 'Figma Design System + Clickable Prototype',
+    image: '/images/hero-process-real.jpg',
+    imageAlt: 'Software architects mapping system architecture on glass whiteboard',
     artifactType: 'wireframe',
   },
   {
@@ -38,6 +45,8 @@ const STAGES: BuildStage[] = [
     summary:
       'Type-safe Next.js, React, Flutter, and Node.js engineering with daily GitHub commits, live staging previews, and modular API boundaries.',
     deliverable: 'Private Repo + Weekly Staging Builds',
+    image: '/images/hero-services-real.jpg',
+    imageAlt: 'Senior full-stack engineer writing production TypeScript code',
     artifactType: 'code',
   },
   {
@@ -47,6 +56,8 @@ const STAGES: BuildStage[] = [
     summary:
       'Automated integration checks, OWASP Top 10 security reviews, dependency audits, and Core Web Vitals optimization across desktop and mobile.',
     deliverable: 'OWASP Audit + Lighthouse 95+ Tuning',
+    image: '/images/hero-trust-real.jpg',
+    imageAlt: 'Enterprise server infrastructure and security hardening environment',
     artifactType: 'security',
   },
   {
@@ -56,6 +67,8 @@ const STAGES: BuildStage[] = [
     summary:
       'Zero-downtime rollouts to Vercel, AWS, or Docker with automated rollbacks, real-time error telemetry, 30-day bug warranty, and full IP transfer.',
     deliverable: 'CI/CD Pipeline + 100% IP Ownership',
+    image: '/images/build-deploy-real.jpg',
+    imageAlt: 'Engineer monitoring live production deployment metrics and telemetry',
     artifactType: 'deploy',
   },
 ];
@@ -171,13 +184,42 @@ export default function BuildRoom() {
           {/* Right: Sticky Visual Artifact Panel */}
           <div className="lg:col-span-6 lg:sticky lg:top-28 min-w-0">
             <div className="bg-[#202120] border border-[#F2EFE7]/12 rounded-3xl p-5 sm:p-8 shadow-2xl">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[#F2EFE7]/10">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#F2EFE7]/10">
                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#9E9B93]">
                   BUILD ARTIFACT {'//'} STAGE {current.num}
                 </span>
                 <span className="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-[#F15A3B]/15 text-[#F15A3B] whitespace-nowrap">
                   {current.title}
                 </span>
+              </div>
+
+              {/* Stage-Matched Realistic Photo (Smooth Crossfade on Scroll) */}
+              <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#F2EFE7]/12 bg-[#171817] mb-5">
+                {STAGES.map((stage, idx) => (
+                  <Image
+                    key={stage.num}
+                    src={stage.image}
+                    alt={stage.imageAlt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className={`object-cover transition-opacity duration-500 ease-out ${
+                      idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    }`}
+                  />
+                ))}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(23,24,23,0.08) 0%, rgba(23,24,23,0.55) 100%)',
+                  }}
+                />
+                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F2EFE7]/90 bg-[#171817]/75 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
+                    {current.phase}
+                  </span>
+                </div>
               </div>
 
               {/* Dynamic Artifact View */}

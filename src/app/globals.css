@@ -184,6 +184,44 @@
   }
 }
 
+@keyframes orbitCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit-cw {
+  animation: orbitCW 34s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbitCCW 34s linear infinite;
+}
+
+.orbit-container:hover .animate-orbit-cw,
+.orbit-container:hover .animate-orbit-ccw {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-cw,
+  .animate-orbit-ccw {
+    animation: none;
+  }
+}
+
 .hero-dark-mode p {
   color: rgba(242, 239, 231, 0.78);
 }

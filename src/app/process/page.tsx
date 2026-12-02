@@ -15,6 +15,8 @@ const STEPS = [
     title: 'Discovery & Architecture Blueprinting',
     desc: 'We unpack your product requirements, define user journeys, evaluate technical feasibility, and produce a complete system architecture diagram and scope spec.',
     deliverables: ['System Architecture Diagram', 'Database Schema Spec', 'Interactive Wireframes', 'Fixed Milestone Schedule'],
+    image: '/images/hero-contact-brief.jpg',
+    imageAlt: 'Engineering blueprint, laptop, and architectural notebook on studio desk',
   },
   {
     num: '02',
@@ -22,6 +24,8 @@ const STEPS = [
     title: 'Design System & Interactive Prototyping',
     desc: 'We establish typographic hierarchy, design tokens, and clickable Figma prototypes so every edge state is validated before full-stack sprint execution.',
     deliverables: ['Figma Design Tokens', 'Component Library', 'Clickable Prototype', 'WCAG Contrast Review'],
+    image: '/images/viewport-tablet-real.jpg',
+    imageAlt: 'Product designer reviewing responsive UI layout on tablet',
   },
   {
     num: '03',
@@ -29,6 +33,8 @@ const STEPS = [
     title: 'Agile Sprint Execution & Daily Commits',
     desc: 'Our engineers build in focused 1-week sprints with clean TypeScript. You receive direct access to private GitHub repositories and live staging previews.',
     deliverables: ['Staging Preview URLs', 'Private GitHub Access', 'Weekly Demo Reviews', 'Unit & Integration Tests'],
+    image: '/images/hero-services-real.jpg',
+    imageAlt: 'Senior full-stack developer coding at dark studio desk',
   },
   {
     num: '04',
@@ -36,6 +42,8 @@ const STEPS = [
     title: 'Security, Performance & QA Audits',
     desc: 'Before production, every build undergoes automated testing, Core Web Vitals speed tuning, OWASP Top 10 checks, and cross-device QA.',
     deliverables: ['OWASP Security Review', 'Core Web Vitals Tuning', 'Cross-Device QA Signoff', 'Accessibility Check'],
+    image: '/images/hero-trust-real.jpg',
+    imageAlt: 'Enterprise server rack and security infrastructure',
   },
   {
     num: '05',
@@ -43,6 +51,8 @@ const STEPS = [
     title: 'Zero-Downtime Deployment & IP Transfer',
     desc: 'We orchestrate smooth rollouts to Vercel, AWS, or Docker with error telemetry, 30-day bug warranty, and 100% intellectual property transfer.',
     deliverables: ['CI/CD Pipeline Setup', 'DNS & SSL Configuration', 'Error Telemetry', '100% IP & Code Transfer'],
+    image: '/images/build-deploy-real.jpg',
+    imageAlt: 'Engineer monitoring live production deployment metrics',
   },
 ];
 
@@ -128,16 +138,32 @@ export default function ProcessPage() {
               ))}
             </div>
 
-            <div className="hidden lg:block overflow-hidden rounded-2xl border border-white/10 pt-2">
-              <Image
-                src="/clownbros_concept.png"
-                alt="ClownBros concept-to-production engineering workflow illustration"
-                width={800}
-                height={500}
-                loading="lazy"
-                sizes="30vw"
-                className="w-full h-auto object-cover rounded-2xl"
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#202120]">
+              {STEPS.map((s, idx) => (
+                <Image
+                  key={s.num}
+                  src={s.image}
+                  alt={s.imageAlt}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 30vw"
+                  className={`object-cover transition-opacity duration-500 ease-out ${
+                    activeIdx === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  }`}
+                />
+              ))}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(23,24,23,0.08) 0%, rgba(23,24,23,0.55) 100%)',
+                }}
               />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F2EFE7]/90 bg-[#171817]/75 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
+                  {STEPS[activeIdx].num} · {STEPS[activeIdx].phase}
+                </span>
+              </div>
             </div>
           </div>
 

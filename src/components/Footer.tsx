@@ -103,7 +103,7 @@ export default function Footer() {
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <a href="mailto:hello@clownbros.com" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">
-                    hello@clownbros.com
+                    singhmohit101103@gmail.com
                   </a>
                 </li>
                 <li>

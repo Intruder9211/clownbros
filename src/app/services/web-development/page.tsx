@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Monitor, Tablet, Smartphone } from 'lucide-react';
 import ContactModal from '@/components/ContactModal';
 import StudioCTA from '@/components/StudioCTA';
@@ -12,8 +13,34 @@ export default function WebDevelopmentPage() {
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [modalOpen, setModalOpen] = useState(false);
 
-  const widthClass =
-    viewport === 'desktop' ? 'w-full' : viewport === 'tablet' ? 'max-w-md mx-auto' : 'max-w-xs mx-auto';
+  const VIEWPORT_PREVIEWS = [
+    {
+      id: 'desktop' as const,
+      icon: Monitor,
+      label: 'Desktop',
+      dims: '1440 × 900',
+      image: '/images/viewport-desktop-real.jpg',
+      alt: 'Desktop monitor and MacBook Pro displaying responsive web application on studio desk',
+    },
+    {
+      id: 'tablet' as const,
+      icon: Tablet,
+      label: 'Tablet',
+      dims: '1024 × 768',
+      image: '/images/viewport-tablet-real.jpg',
+      alt: 'Product designer holding iPad Pro tablet displaying responsive web UI',
+    },
+    {
+      id: 'mobile' as const,
+      icon: Smartphone,
+      label: 'Mobile',
+      dims: '390 × 844',
+      image: '/images/viewport-mobile-real.jpg',
+      alt: 'Developer holding smartphone displaying mobile web app interface',
+    },
+  ];
+
+  const activePreview = VIEWPORT_PREVIEWS.find((v) => v.id === viewport) || VIEWPORT_PREVIEWS[0];
 
   return (
     <main>
@@ -75,77 +102,109 @@ export default function WebDevelopmentPage() {
       {/* Interactive Browser / Responsive Showcase */}
       <section className="bg-[#171817] text-[#F2EFE7] py-20 sm:py-24">
         <div className="studio-container">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#F15A3B]">
-                Interactive Viewport Lab
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold mt-1">
-                Responsive architecture across every breakpoint.
-              </h2>
-            </div>
-
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#222322] border border-[#F2EFE7]/12">
-              {[
-                { id: 'desktop', icon: Monitor, label: 'Desktop' },
-                { id: 'tablet', icon: Tablet, label: 'Tablet' },
-                { id: 'mobile', icon: Smartphone, label: 'Mobile' },
-              ].map((v) => {
-                const Icon = v.icon;
-                const active = viewport === v.id;
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => setViewport(v.id as 'desktop' | 'tablet' | 'mobile')}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono-tech text-xs transition-colors ${
-                      active ? 'bg-[#F15A3B] text-[#F2EFE7]' : 'text-[#9E9B93] hover:text-[#F2EFE7]'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{v.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className={`transition-all duration-300 ${widthClass}`}>
-            <div className="rounded-2xl bg-[#202120] border border-[#F2EFE7]/15 overflow-hidden shadow-2xl">
-              <div className="px-4 py-3 bg-[#1B1C1B] border-b border-[#F2EFE7]/10 flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F15A3B]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F2EFE7]/20" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F2EFE7]/20" />
-                </div>
-                <span className="font-mono-tech text-[11px] text-[#9E9B93]">
-                  app.clownbros.studio // {viewport.toUpperCase()}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Controls + Breakpoint Architecture */}
+            <div className="lg:col-span-6 space-y-6">
+              <div>
+                <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#F15A3B]">
+                  Interactive Viewport Lab
                 </span>
-                <span className="font-mono-tech text-[11px] text-[#3154D9]">SSR + EDGE</span>
+                <h2 className="font-display text-2xl sm:text-4xl font-semibold mt-1.5 leading-tight">
+                  Responsive architecture across every breakpoint.
+                </h2>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F2EFE7]/10">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#222322] border border-[#F2EFE7]/12">
+                {VIEWPORT_PREVIEWS.map((v) => {
+                  const Icon = v.icon;
+                  const active = viewport === v.id;
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => setViewport(v.id)}
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono-tech text-xs transition-colors ${
+                        active ? 'bg-[#F15A3B] text-[#F2EFE7]' : 'text-[#9E9B93] hover:text-[#F2EFE7]'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{v.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="rounded-2xl bg-[#202120] border border-[#F2EFE7]/15 p-5 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F2EFE7]/10">
                   <div>
-                    <div className="font-mono-tech text-[10px] text-[#F15A3B]">NEXT.JS APP ROUTER</div>
-                    <div className="font-display text-xl font-semibold mt-1">Server-First Rendering</div>
+                    <div className="font-mono-tech text-[10px] text-[#F15A3B]">
+                      NEXT.JS APP ROUTER // {activePreview.dims}
+                    </div>
+                    <div className="font-display text-lg font-semibold mt-0.5">
+                      Server-First Rendering ({activePreview.label})
+                    </div>
                   </div>
-                  <span className="font-mono-tech text-xs px-3 py-1 rounded-full bg-[#F2EFE7]/8 border border-[#F2EFE7]/12">
+                  <span className="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-[#F2EFE7]/8 border border-[#F2EFE7]/12">
                     Zero Layout Shift
                   </span>
                 </div>
 
-                <div className={`grid gap-4 ${viewport === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'}`}>
+                <div className={`grid gap-3 ${viewport === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'}`}>
                   {[
                     { title: 'Frontend Layer', desc: 'React 19, TypeScript, Tailwind CSS, accessible semantics' },
                     { title: 'API & Data', desc: 'Route Handlers, Prisma ORM, PostgreSQL, Edge caching' },
                     { title: 'Performance', desc: 'Code splitting, font optimization, lazy-loaded media' },
                   ].map((b) => (
-                    <div key={b.title} className="p-4 rounded-xl bg-[#171817] border border-[#F2EFE7]/10">
+                    <div key={b.title} className="p-3.5 rounded-xl bg-[#171817] border border-[#F2EFE7]/10">
                       <div className="font-display text-sm font-semibold">{b.title}</div>
-                      <p className="mt-1.5 text-xs text-[#9E9B93] leading-relaxed">{b.desc}</p>
+                      <p className="mt-1 text-xs text-[#9E9B93] leading-relaxed">{b.desc}</p>
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Realistic Device Photography */}
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl bg-[#202120] border border-[#F2EFE7]/15 overflow-hidden shadow-2xl">
+                <div className="px-4 py-3 bg-[#1B1C1B] border-b border-[#F2EFE7]/10 flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F15A3B]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F2EFE7]/20" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F2EFE7]/20" />
+                  </div>
+                  <span className="font-mono-tech text-[11px] text-[#9E9B93]">
+                    app.clownbros.studio // {viewport.toUpperCase()}
+                  </span>
+                  <span className="font-mono-tech text-[11px] text-[#3154D9]">SSR + EDGE</span>
+                </div>
+
+                <div className="relative aspect-[16/10] w-full bg-[#171817]">
+                  {VIEWPORT_PREVIEWS.map((v) => (
+                    <Image
+                      key={v.id}
+                      src={v.image}
+                      alt={v.alt}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      className={`object-cover transition-opacity duration-500 ease-out ${
+                        viewport === v.id ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                      }`}
+                    />
+                  ))}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(23,24,23,0.05) 0%, rgba(23,24,23,0.45) 100%)',
+                    }}
+                  />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F2EFE7]/90 bg-[#171817]/75 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">
+                      {activePreview.label} Breakpoint · {activePreview.dims}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

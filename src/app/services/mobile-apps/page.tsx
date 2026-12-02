@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, WifiOff, Bell, Shield, Layers } from 'lucide-react';
 import ContactModal from '@/components/ContactModal';
 import StudioCTA from '@/components/StudioCTA';
@@ -15,6 +16,7 @@ const SCREENS = [
     title: 'Local-First Storage',
     subtitle: 'SQLite & IndexedDB persistence with background conflict resolution.',
     badge: 'OFFLINE READY',
+    image: '/images/viewport-mobile-real.jpg',
     items: ['Cached workspace state', 'Optimistic queue', 'Auto-reconcile on reconnect'],
   },
   {
@@ -23,6 +25,7 @@ const SCREENS = [
     title: 'WebSockets & Push',
     subtitle: 'Live order tracking, chat threads, and instant APNs/FCM notifications.',
     badge: 'LOW LATENCY',
+    image: '/images/mobile-realtime-real.jpg',
     items: ['Bi-directional sockets', 'Background push handlers', 'Live status badges'],
   },
   {
@@ -31,6 +34,7 @@ const SCREENS = [
     title: 'Biometrics & Hardware',
     subtitle: 'FaceID, TouchID, camera capture, and secure keychain storage.',
     badge: 'IOS + ANDROID',
+    image: '/images/mobile-biometrics-real.jpg',
     items: ['Biometric auth gate', 'Encrypted token vault', '60fps native gestures'],
   },
 ];
@@ -89,46 +93,57 @@ export default function MobileAppsPage() {
               </button>
             </div>
 
-            {/* Interactive Phone Mockup with Screen Transitions */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="w-full max-w-[320px] rounded-[36px] bg-[#171817] text-[#F2EFE7] p-4 border-4 border-[#2A2B2A] shadow-2xl">
-                <div className="w-20 h-4 bg-[#262726] rounded-full mx-auto mb-4" />
-                <div className="rounded-2xl bg-[#202120] border border-[#F2EFE7]/10 p-5 min-h-[290px] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="font-mono-tech text-[10px] text-[#F15A3B]">{current.badge}</span>
-                      <span className="w-2 h-2 rounded-full bg-[#3154D9]" />
-                    </div>
-                    <h2 className="font-display text-xl font-semibold">{current.title}</h2>
-                    <p className="mt-2 text-xs text-[#9E9B93] leading-relaxed">{current.subtitle}</p>
-                  </div>
-
-                  <div className="space-y-2 mt-6">
-                    {current.items.map((it) => (
-                      <div key={it} className="px-3 py-2 rounded-lg bg-[#171817] border border-[#F2EFE7]/8 text-xs font-mono-tech">
-                        ✓ {it}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Screen Switcher Tabs inside Device */}
-                <div className="mt-4 grid grid-cols-3 gap-1.5">
-                  {SCREENS.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setActiveScreen(idx)}
-                      className={`py-2 px-1 rounded-xl font-mono-tech text-[10px] transition-colors ${
-                        activeScreen === idx
-                          ? 'bg-[#F15A3B] text-[#F2EFE7]'
-                          : 'bg-[#222322] text-[#9E9B93] hover:text-[#F2EFE7]'
+            {/* Responsive Mobile Showcase Card (Image-First, Minimal Text) */}
+            <div className="lg:col-span-5 flex flex-col items-center gap-4 w-full">
+              <div className="w-full max-w-[380px] rounded-3xl bg-[#202120] border border-white/15 p-3 shadow-2xl">
+                <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#171817]">
+                  {SCREENS.map((screen, idx) => (
+                    <Image
+                      key={screen.id}
+                      src={screen.image}
+                      alt={`${screen.title} — mobile app preview`}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 380px"
+                      className={`object-cover transition-opacity duration-500 ease-out ${
+                        idx === activeScreen ? 'opacity-100' : 'opacity-0 pointer-events-none'
                       }`}
-                    >
-                      {s.label}
-                    </button>
+                    />
                   ))}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(23,24,23,0.08) 0%, rgba(23,24,23,0.88) 100%)',
+                    }}
+                  />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F15A3B] block">
+                      {current.badge}
+                    </span>
+                    <h2 className="font-display text-lg sm:text-xl font-semibold text-[#F2EFE7] mt-0.5">
+                      {current.title}
+                    </h2>
+                  </div>
                 </div>
+              </div>
+
+              {/* Responsive Pill Switcher Outside Frame */}
+              <div className="flex flex-wrap items-center justify-center gap-2 w-full max-w-[380px]">
+                {SCREENS.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setActiveScreen(idx)}
+                    className={`px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] border transition-colors whitespace-nowrap ${
+                      activeScreen === idx
+                        ? 'bg-[#F15A3B] text-[#F2EFE7] border-[#F15A3B]'
+                        : 'bg-[#222322] text-[#9E9B93] border-white/12 hover:text-[#F2EFE7]'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
