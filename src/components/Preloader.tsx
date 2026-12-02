@@ -13,22 +13,33 @@ const RINGS = [
 
 export default function Preloader() {
   const [fadingOut, setFadingOut] = useState(false);
-  const [mounted, setMounted] = useState(true);
+  const [mounted, setMounted] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      return !sessionStorage.getItem('cb_preloader_seen');
+    } catch {
+      return true;
+    }
+  });
 
   useScrollLock(mounted && !fadingOut);
 
   useEffect(() => {
+    if (!mounted) return;
     let minTimer: ReturnType<typeof setTimeout> | null = null;
     let fadeTimer: ReturnType<typeof setTimeout> | null = null;
     let failsafeTimer: ReturnType<typeof setTimeout> | null = null;
 
     const dismiss = () => {
+      try {
+        sessionStorage.setItem('cb_preloader_seen', '1');
+      } catch {}
       setFadingOut(true);
-      fadeTimer = setTimeout(() => setMounted(false), 480);
+      fadeTimer = setTimeout(() => setMounted(false), 320);
     };
 
     const scheduleReadyDismiss = () => {
-      minTimer = setTimeout(dismiss, 550);
+      minTimer = setTimeout(dismiss, 180);
     };
 
     if (document.readyState === 'complete') {
@@ -37,8 +48,8 @@ export default function Preloader() {
       window.addEventListener('load', scheduleReadyDismiss, { once: true });
     }
 
-    // Hard failsafe so loader never gets stuck if an external asset stalls
-    failsafeTimer = setTimeout(dismiss, 1600);
+    // Fast failsafe so first-time visitors are never blocked waiting on slow assets
+    failsafeTimer = setTimeout(dismiss, 700);
 
     return () => {
       window.removeEventListener('load', scheduleReadyDismiss);
@@ -46,7 +57,7 @@ export default function Preloader() {
       if (fadeTimer) clearTimeout(fadeTimer);
       if (failsafeTimer) clearTimeout(failsafeTimer);
     };
-  }, []);
+  }, [mounted]);
 
   if (!mounted) return null;
 

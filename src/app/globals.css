@@ -168,6 +168,7 @@
 .animate-partner-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: partnerMarquee 28s linear infinite;
 }
 
@@ -178,6 +179,7 @@
 .animate-testimonials-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: partnerMarquee 42s linear infinite;
 }
 
@@ -214,10 +216,12 @@
 }
 
 .animate-orbit-cw {
+  will-change: transform;
   animation: orbitCW 34s linear infinite;
 }
 
 .animate-orbit-ccw {
+  will-change: transform;
   animation: orbitCCW 34s linear infinite;
 }
 

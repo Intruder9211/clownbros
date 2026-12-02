@@ -7,12 +7,14 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from '@/lib/gsap';
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (prefersReducedMotion()) return;
+    // Keep native 60/120Hz hardware scrolling on touch devices (phones/tablets)
+    if (window.matchMedia('(pointer: coarse)').matches) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.14,
+      duration: 0.75,
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.05,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -22,7 +24,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     };
 
     gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
 
     // Sync Lenis pause/resume with global modal scroll-lock class
     const syncLenisLock = () => {

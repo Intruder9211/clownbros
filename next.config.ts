@@ -43,6 +43,11 @@ const nextConfig: NextConfig = {
   // Remove the X-Powered-By: Next.js header — no need to advertise our stack
   poweredByHeader: false,
 
+  // Serve modern AVIF/WebP formats for faster first-load on new devices
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+
   async headers() {
     return [
       {
