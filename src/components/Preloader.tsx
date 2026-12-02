@@ -13,19 +13,19 @@ const RINGS = [
 
 export default function Preloader() {
   const [fadingOut, setFadingOut] = useState(false);
-  const [mounted, setMounted] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    try {
-      return !sessionStorage.getItem('cb_preloader_seen');
-    } catch {
-      return true;
-    }
-  });
+  const [mounted, setMounted] = useState(true);
 
   useScrollLock(mounted && !fadingOut);
 
   useEffect(() => {
-    if (!mounted) return;
+    // Skip preloader immediately on repeat navigations/reloads in the same session
+    try {
+      if (sessionStorage.getItem('cb_preloader_seen')) {
+        const id = requestAnimationFrame(() => setMounted(false));
+        return () => cancelAnimationFrame(id);
+      }
+    } catch {}
+
     let minTimer: ReturnType<typeof setTimeout> | null = null;
     let fadeTimer: ReturnType<typeof setTimeout> | null = null;
     let failsafeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -57,7 +57,7 @@ export default function Preloader() {
       if (fadeTimer) clearTimeout(fadeTimer);
       if (failsafeTimer) clearTimeout(failsafeTimer);
     };
-  }, [mounted]);
+  }, []);
 
   if (!mounted) return null;
 
