@@ -147,6 +147,29 @@ export default function Navigation() {
 
   return (
     <>
+      {/* SVG Optical Refraction Filter for Liquid Glass */}
+      <svg className="sr-only" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012 0.028"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="softNoise"
+              scale="16"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <div id="studio-cursor-ring" className="studio-cursor-ring" aria-hidden="true" />
 
       <ContactModal
@@ -156,12 +179,27 @@ export default function Navigation() {
 
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[var(--bg-paper)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]'
-            : 'bg-[var(--bg-paper)]/78 backdrop-blur-sm border-b border-transparent'
+          scrolled ? 'px-3 sm:px-5 pt-2.5' : 'px-0 pt-0'
         }`}
       >
-        <div className="studio-container flex items-center justify-between h-20 gap-3">
+        <div
+          className={`relative mx-auto transition-all duration-300 ${
+            scrolled
+              ? 'max-w-[1440px] rounded-2xl liquid-glass-shell'
+              : 'w-full bg-[var(--bg-paper)]/65 backdrop-blur-md border-b border-white/25'
+          }`}
+        >
+          {/* Isolated Optical Refraction Glass Layer (bends what scrolls beneath without blurring nav text) */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${
+              scrolled ? 'rounded-2xl liquid-glass-backdrop' : 'liquid-glass-backdrop'
+            }`}
+          >
+            <div className="absolute inset-0 liquid-glass-sheen" />
+          </div>
+
+          <div className="studio-container flex items-center justify-between h-[72px] sm:h-20 gap-3">
           {/* Custom CLOWNBROS Final PNG Logo */}
           <Link
             href="/"
@@ -358,6 +396,7 @@ export default function Navigation() {
                 <span className="h-[1.5px] w-3/4 bg-current block ml-auto" />
               </div>
             </button>
+          </div>
           </div>
         </div>
       </header>
