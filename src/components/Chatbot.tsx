@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, ArrowUpRight } from 'lucide-react';
+import { MessageSquare, X, Send, ArrowUpRight, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 interface Message {
@@ -10,6 +10,7 @@ interface Message {
   text: string;
   suggestions?: string[];
   cta?: { text: string; link: string };
+  phoneCta?: { label: string; tel: string };
 }
 
 const RESPONSES: {
@@ -19,9 +20,9 @@ const RESPONSES: {
   cta?: { text: string; link: string };
 }[] = [
   {
-    keywords: ['hello', 'hi', 'hey', 'who'],
+    keywords: ['hello', 'hi', 'hey', 'who', 'kese', 'kaise', 'how are', 'namaste'],
     answer:
-      "Hey — welcome to ClownBros. Ask me about our engineering capabilities, proprietary products, timelines, or how we work.",
+      "Hey! Doing great — welcome to ClownBros. Ask me about our engineering capabilities, proprietary products, timelines, or how we work.",
     suggestions: ['Capabilities', 'Our Products', 'Timelines', 'Start a Project'],
   },
   {
@@ -55,11 +56,19 @@ const RESPONSES: {
       'Every project begins with a clear discovery spec, fixed milestones, and 100% IP transfer. Marketing sites typically take 4–6 weeks; full SaaS/mobile builds take 8–12 weeks.',
     cta: { text: 'Start a Project Brief', link: '/contact' },
   },
+  {
+    keywords: ['capabilit', 'service', 'stack', 'build'],
+    answer:
+      'We build Web Platforms (Next.js/React), Mobile Apps (Flutter/React Native), UI/UX Systems, Cloud & DevOps, AI Automation, and Technical SEO.',
+    suggestions: ['Our Products', 'Timelines', 'Start a Project'],
+    cta: { text: 'Explore All Services', link: '/services' },
+  },
 ];
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'init',
@@ -73,30 +82,70 @@ export default function Chatbot() {
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isOpen]);
+  }, [messages, isOpen, isLoading]);
 
-  const sendMessage = (text: string) => {
+  const sendMessage = async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || isLoading) return;
 
     msgCounterRef.current += 1;
     const userMsg: Message = { id: `u-${msgCounterRef.current}`, sender: 'user', text: trimmed };
+    const nextHistory = [...messages, userMsg].slice(-6).map((m) => ({
+      role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
+      content: m.text,
+    }));
+
+    setMessages((prev) => [...prev, userMsg]);
+    setInput('');
+    setIsLoading(true);
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: trimmed, history: nextHistory }),
+      });
+
+      const data = (await res.json()) as {
+        success?: boolean;
+        reply?: string;
+        suggestCall?: boolean;
+      };
+
+      if (res.ok && data.success && data.reply) {
+        msgCounterRef.current += 1;
+        const botMsg: Message = {
+          id: `b-${msgCounterRef.current}`,
+          sender: 'bot',
+          text: data.reply,
+          cta: { text: 'Start a Project', link: '/contact' },
+          phoneCta: data.suggestCall ? { label: 'Call 7303061282', tel: 'tel:7303061282' } : undefined,
+        };
+        setMessages((prev) => [...prev, botMsg]);
+        return;
+      }
+    } catch {
+      // Fall back to local studio responses below
+    } finally {
+      setIsLoading(false);
+    }
+
+    // Fallback when API is unavailable or rate-limited
     const lower = trimmed.toLowerCase();
     const match = RESPONSES.find((r) => r.keywords.some((k) => lower.includes(k)));
-
     msgCounterRef.current += 1;
-    const botMsg: Message = {
+    const fallbackMsg: Message = {
       id: `b-${msgCounterRef.current}`,
       sender: 'bot',
       text:
         match?.answer ||
-        'We engineer web platforms, mobile apps, UI/UX systems, cloud infrastructure, and AI workflows. Share your project brief and our senior engineers will respond within 24 hours.',
-      suggestions: match?.suggestions || ['Capabilities', 'Timelines'],
+        'For custom questions beyond my quick studio FAQ, call us directly at 7303061282 (+91 73030 61282) to speak with our engineering team, or share a project brief.',
+      suggestions: match?.suggestions || ['Capabilities', 'Our Products', 'Timelines'],
       cta: match?.cta || { text: 'Start a Project', link: '/contact' },
+      phoneCta: match ? undefined : { label: 'Call 7303061282', tel: 'tel:7303061282' },
     };
 
-    setMessages((prev) => [...prev, userMsg, botMsg]);
-    setInput('');
+    setMessages((prev) => [...prev, fallbackMsg]);
   };
 
   return (
@@ -133,14 +182,27 @@ export default function Chatbot() {
                 >
                   {m.text}
                 </div>
-                {m.cta && m.sender === 'bot' && (
-                  <Link
-                    href={m.cta.link}
-                    onClick={() => setIsOpen(false)}
-                    className="mt-1.5 inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#F15A3B] hover:underline"
-                  >
-                    {m.cta.text} <ArrowUpRight className="w-3 h-3" />
-                  </Link>
+                {(m.cta || m.phoneCta) && m.sender === 'bot' && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                    {m.phoneCta && (
+                      <a
+                        href={m.phoneCta.tel}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F15A3B]/15 border border-[#F15A3B]/40 font-mono-tech text-[11px] text-[#F15A3B] hover:bg-[#F15A3B] hover:text-[#F2EFE7] transition-colors"
+                      >
+                        <Phone className="w-3 h-3" />
+                        <span>{m.phoneCta.label}</span>
+                      </a>
+                    )}
+                    {m.cta && (
+                      <Link
+                        href={m.cta.link}
+                        onClick={() => setIsOpen(false)}
+                        className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#F15A3B] hover:underline"
+                      >
+                        {m.cta.text} <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                    )}
+                  </div>
                 )}
                 {m.suggestions && m.sender === 'bot' && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -158,6 +220,13 @@ export default function Chatbot() {
                 )}
               </div>
             ))}
+            {isLoading && (
+              <div className="flex items-start">
+                <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-[#202120] text-[#9E9B93] border border-white/10 font-mono-tech text-[11px]">
+                  Thinking...
+                </div>
+              </div>
+            )}
             <div ref={endRef} />
           </div>
 
@@ -177,8 +246,9 @@ export default function Chatbot() {
             />
             <button
               type="submit"
+              disabled={isLoading}
               aria-label="Send message"
-              className="w-8 h-8 rounded-full bg-[#F15A3B] text-[#F2EFE7] flex items-center justify-center hover:opacity-90 transition-opacity"
+              className="w-8 h-8 rounded-full bg-[#F15A3B] text-[#F2EFE7] flex items-center justify-center hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
             </button>
