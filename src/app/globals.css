@@ -325,7 +325,6 @@
 
 /* Liquid Glass Optical Refraction Layer */
 .liquid-glass-shell {
-  position: relative;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.56) 0%,

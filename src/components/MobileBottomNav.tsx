@@ -25,16 +25,12 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-2.5 left-3 right-3 z-50 rounded-2xl liquid-glass-shell pb-[env(safe-area-inset-bottom)] overflow-hidden"
+      style={{
+        background:
+          'linear-gradient(90deg, var(--bg-s1) 0%, var(--bg-s3) 34%, var(--bg-s4) 68%, var(--bg-s6) 100%)',
+      }}
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border-hairline)] pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
     >
-      {/* Isolated Liquid Glass Refraction Layer */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 liquid-glass-backdrop"
-      >
-        <div className="absolute inset-0 liquid-glass-sheen" />
-      </div>
-
       {/* 4-color bottom gradient accent strip */}
       <div
         aria-hidden="true"
@@ -42,7 +38,7 @@ export default function MobileBottomNav() {
           background:
             'linear-gradient(90deg, var(--accent-orange) 0%, var(--accent-cobalt) 35%, #25D366 70%, #D97706 100%)',
         }}
-        className="absolute bottom-0 left-0 right-0 h-[2.5px] opacity-85"
+        className="absolute bottom-0 left-0 right-0 h-[3px]"
       />
       <div className="grid grid-cols-[1fr_1fr_auto_1fr_1fr] items-center h-[64px] px-1.5 gap-1">
         {/* 1. Start Project (Left) */}
