@@ -249,20 +249,8 @@ function applyThemeVars(t: StudioTheme) {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<StudioTheme>(STUDIO_THEMES[0]);
 
+  // Warm Paper is the final theme: always apply it, ignoring earlier saved picks.
   useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem('clownbros-theme');
-      if (saved) {
-        const found = STUDIO_THEMES.find((t) => t.id === saved);
-        if (found) {
-          applyThemeVars(found);
-          const id = requestAnimationFrame(() => setTheme(found));
-          return () => cancelAnimationFrame(id);
-        }
-      }
-    } catch {
-      // Ignore storage access errors
-    }
     applyThemeVars(STUDIO_THEMES[0]);
   }, []);
 

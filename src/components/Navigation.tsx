@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import ContactModal from './ContactModal';
-import ThemeSwitcher from './ThemeSwitcher';
 import { useScrollLock } from '@/lib/useScrollLock';
 
 const SERVICE_CATEGORIES = [
@@ -370,9 +369,8 @@ export default function Navigation() {
             </Link>
           </nav>
 
-          {/* Right: 8-Theme Switcher + CTA + Mobile Trigger */}
+          {/* Right: CTA + Mobile Trigger */}
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <ThemeSwitcher />
 
             <button
               type="button"
