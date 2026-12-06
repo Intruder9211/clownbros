@@ -110,7 +110,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a href="mailto:hello@clownbros.com" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">
+                  <a href="mailto:singhmohit101103@gmail.com" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">
                     singhmohit101103@gmail.com
                   </a>
                 </li>
@@ -121,7 +121,7 @@ export default function Footer() {
                 </li>
                 <li className="pt-2 flex flex-wrap items-center gap-3.5">
                   <a
-                    href="https://github.com/clownbros"
+                    href="https://github.com/intruder9211/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="ClownBros on GitHub"

@@ -23,7 +23,7 @@ async function main() {
             youtubeUrl: 'https://www.youtube.com/@clownbros2',
             linkedinUrl: 'https://www.linkedin.com/in/clownbros/',
             twitterUrl: 'https://x.com/clownbros2',
-            githubUrl: 'https://github.com/clownbros',
+            githubUrl: 'https://github.com/intruder9211/',
             announcementText: 'EST. 2026 — MODERN ENGINEERING STUDIO',
             heroHeadline: 'From Concept to Impact.',
             heroSubheadline: 'We engineer high-performance digital products.'

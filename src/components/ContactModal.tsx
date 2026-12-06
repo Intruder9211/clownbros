@@ -97,7 +97,7 @@ export default function ContactModal({ isOpen, onClose, preSelectedService }: Co
     } catch {
       setSubmitStatus({
         success: false,
-        message: 'Network error while submitting. Please email hello@clownbros.com directly.',
+        message: 'Network error while submitting. Please email singhmohit101103@gmail.com directly.',
       });
     } finally {
       setIsSubmitting(false);

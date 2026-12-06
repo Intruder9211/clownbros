@@ -527,8 +527,8 @@ export default function Navigation() {
 
           <div className="pt-6 border-t border-white/12 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[#9E9B93]">
-              <a href="mailto:hello@clownbros.com" className="hover:text-[#F2EFE7]">
-                hello@clownbros.com
+              <a href="mailto:singhmohit101103@gmail.com" className="hover:text-[#F2EFE7]">
+                singhmohit101103@gmail.com
               </a>
               <a href="tel:7303061282" className="hover:text-[#F2EFE7]">
                 +91 73030 61282

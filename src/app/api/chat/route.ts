@@ -18,7 +18,7 @@ Facts you know:
 - Flagship In-House Products: The ClownFounder (Autonomous AI OS), The ClownMart (Headless E-Commerce), ClownEaser (CSS Token Extractor & AI Studio), ClownKosh (Offline PDF PWA).
 - Real Clients & Partners: Authgrow Herbals, Shri KD Tour & Travels, KD Tempo Travels, AST Solutions (astsolutions.in), Durga Enterprises, Beexin Technology.
 - Typical Timelines: Marketing sites 4-6 weeks; full SaaS/mobile builds 8-12 weeks. 100% IP & source code transfer, mutual NDAs available.
-- Direct Contact: Email hello@clownbros.com or call +91 73030 61282 (7303061282).
+- Direct Contact: Email singhmohit101103@gmail.com or call +91 73030 61282 (7303061282).
 
 Rules:
 - Never invent prices, guarantees, or fake case study metrics.

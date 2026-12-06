@@ -87,7 +87,7 @@ export default function ContactPage() {
     } catch {
       setStatus({
         type: 'error',
-        message: 'Network error. You can reach us directly at hello@clownbros.com.',
+        message: 'Network error. You can reach us directly at singhmohit101103@gmail.com.',
       });
     } finally {
       setIsSubmitting(false);
@@ -134,8 +134,8 @@ export default function ContactPage() {
                 <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#F2EFE7]/60 block">
                   Direct Email
                 </span>
-                <a href="mailto:hello@clownbros.com" className="font-display font-medium text-[#F2EFE7] hover:text-[#F15A3B]">
-                  hello@clownbros.com
+                <a href="mailto:singhmohit101103@gmail.com" className="font-display font-medium text-[#F2EFE7] hover:text-[#F15A3B]">
+                  singhmohit101103@gmail.com
                 </a>
               </div>
               {process.env.NEXT_PUBLIC_CONTACT_PHONE && (
