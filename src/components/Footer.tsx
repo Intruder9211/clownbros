@@ -96,6 +96,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5 text-sm">
                 <li><Link href="/case-studies" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">Case Studies</Link></li>
+                <li><Link href="/blog" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">Blog</Link></li>
                 <li><Link href="/about" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">About</Link></li>
                 <li><Link href="/process" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">Process</Link></li>
                 <li><Link href="/trust" className="text-[#F2EFE7]/85 hover:text-[var(--accent-orange)] transition-colors">Trust &amp; Security</Link></li>

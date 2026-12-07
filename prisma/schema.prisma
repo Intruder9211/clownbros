@@ -187,3 +187,24 @@ model JobApplication {
   @@index([status, createdAt(sort: Desc)])
   @@index([jobId])
 }
+
+// 9. Blog Posts (Editable from ClownBros Dashboard)
+model BlogPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String    @db.Text
+  content     String    @db.Text
+  coverImage  String?
+  category    String    @default("Engineering")
+  tags        String[]
+  authorName  String    @default("ClownBros Engineering")
+  published   Boolean   @default(true)
+  featured    Boolean   @default(false)
+  publishedAt DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published, publishedAt(sort: Desc)])
+  @@index([published, category])
+}

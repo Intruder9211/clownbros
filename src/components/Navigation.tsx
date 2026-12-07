@@ -34,6 +34,7 @@ const SERVICE_CATEGORIES = [
 const STUDIO_LINKS = [
   { title: 'About', desc: 'Philosophy, culture & engineering ethos', href: '/about' },
   { title: 'Process', desc: '5-stage build room delivery framework', href: '/process' },
+  { title: 'Blog', desc: 'Engineering notes & product insights', href: '/blog' },
   { title: 'Trust & Security', desc: 'NDAs, IP ownership & OWASP standards', href: '/trust' },
   { title: 'Careers', desc: 'Open roles & global engineering network', href: '/careers' },
 ];
@@ -318,6 +319,7 @@ export default function Navigation() {
                 aria-expanded={activeDropdown === 'studio'}
                 className={`flex items-center gap-1.5 py-2 font-display text-sm font-medium tracking-wide transition-colors ${
                   ['/about', '/process', '/trust', '/careers'].includes(pathname) ||
+                  pathname.startsWith('/blog') ||
                   activeDropdown === 'studio'
                     ? 'text-[var(--accent-orange)]'
                     : 'text-[var(--text-ink)] hover:text-[var(--accent-orange)]'

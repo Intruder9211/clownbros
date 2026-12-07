@@ -418,6 +418,47 @@ async function main() {
     }
     console.log(`✅ ${ecosystem.length} Real In-House Ecosystem platforms seeded.`);
 
+    // 7. Seed Initial Blog Post (from clownbros.blogspot.com)
+    await prisma.blogPost.upsert({
+        where: {
+            slug: 'the-old-wordpress-strategy-is-dead-how-non-coders-build-custom-sites-in-minutes-now',
+        },
+        update: {},
+        create: {
+            slug: 'the-old-wordpress-strategy-is-dead-how-non-coders-build-custom-sites-in-minutes-now',
+            title: 'The Old WordPress Strategy Is Dead: How Non-Coders Build Custom Sites in Minutes Now',
+            excerpt:
+                'Why heavy multipurpose themes and 20-plugin stacks are giving way to AI-assisted Design-to-Plugin engineering—turning Figma & HTML directly into clean, reusable WordPress systems.',
+            content: `For years, building a WordPress website followed the same exhausting playbook: buy a heavy multipurpose theme, install 20 different plugins, and spend hours dragging and dropping blocks in a page builder—only to end up with a slow website that still doesn't quite match your original design.\n\nWith AI coding assistants, developers and even non-coders can now take a Figma design, exported HTML, or an existing frontend and turn it into a custom WordPress solution—with reusable components, custom functionality, and a dashboard that makes content management easy.\n\n## 1. Why the Old WordPress Workflow Is Becoming Outdated\n\n### 1.1 The Design vs. Reality Gap\nYou're no longer implementing the original design when using heavy page builders—you're trying to make a page builder behave like it.\n\n### 1.2 Plugin Bloat\nEvery small requirement becomes another plugin installation, creating overlapping features, update risks, and maintenance overhead.\n\n## 2. The New Strategy: Design-to-Plugin Development\n\nFigma / HTML -> AI Coding Assistant -> Custom WordPress Plugin -> Website\n\nOriginally published on ClownBros Blog (clownbros.blogspot.com).`,
+            coverImage: '/images/blog/wp-strategy/featured.jpg',
+            category: 'Engineering',
+            tags: ['WordPress', 'AI Workflows', 'Figma', 'Custom Plugins'],
+            authorName: 'ClownBros Engineering',
+            published: true,
+            featured: true,
+            publishedAt: new Date('2026-12-06T23:03:46.183Z'),
+        },
+    });
+    console.log('✅ Initial Blog Post seeded.');
+
+    await prisma.blogPost.upsert({
+        where: { slug: 'convert-design-to-wordpress-plugin' },
+        update: {},
+        create: {
+            title: 'From Zero to Complete: How to Turn Any Design into a Custom WordPress Plugin (Folder Structure + Exact AI Prompts)',
+            slug: 'convert-design-to-wordpress-plugin',
+            excerpt: 'Learn how to take any Figma design, HTML template, or screenshot and turn it into a complete, installable custom WordPress plugin using AI coding assistants like Antigravity.',
+            content: 'Full tutorial on converting Figma, HTML, or screenshots into a modular WordPress plugin with folder structure, exact AI prompts, dashboard settings, and one-click zip installation.',
+            coverImage: '/images/blog/design-to-wp-plugin/featured.jpg',
+            category: 'Engineering',
+            tags: ['WordPress', 'Custom Plugins', 'AI Prompts', 'Figma', 'Antigravity'],
+            authorName: 'ClownBros Engineering',
+            featured: true,
+            publishedAt: new Date('2026-12-07T08:00:00.000Z'),
+        },
+    });
+    console.log('✅ Second Blog Post seeded.');
+
     console.log('🎉 Seeding complete successfully!');
 }
 
