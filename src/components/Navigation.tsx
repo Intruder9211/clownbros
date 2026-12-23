@@ -42,6 +42,7 @@ const STUDIO_LINKS = [
 export default function Navigation() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'services' | 'studio' | null>(null);
   const [mobileSection, setMobileSection] = useState<'services' | 'studio' | null>('services');
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -57,7 +58,16 @@ export default function Navigation() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // Hide when scrolling down past the hero, reveal on any upward scroll
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 320);
+        lastY = y;
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -180,7 +190,7 @@ export default function Navigation() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled ? 'px-3 sm:px-5 pt-2.5' : 'px-0 pt-0'
-        }`}
+        } ${hidden && !activeDropdown && !isMobileOpen ? '-translate-y-[120%]' : 'translate-y-0'}`}
       >
         <div
           className={`relative mx-auto transition-all duration-300 ${
@@ -199,7 +209,9 @@ export default function Navigation() {
             <div className="absolute inset-0 liquid-glass-sheen" />
           </div>
 
-          <div className="studio-container flex items-center justify-between h-[72px] sm:h-20 gap-3">
+          <div className={`studio-container flex items-center justify-between gap-3 transition-[height] duration-300 ${
+            scrolled ? 'h-16 sm:h-[68px]' : 'h-[72px] sm:h-20'
+          }`}>
           {/* Custom CLOWNBROS Final PNG Logo */}
           <Link
             href="/"
@@ -231,6 +243,7 @@ export default function Navigation() {
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'services' ? null : 'services')}
                 aria-expanded={activeDropdown === 'services'}
+                aria-haspopup="true"
                 className={`flex items-center gap-1.5 py-2 font-display text-sm font-medium tracking-wide transition-colors ${
                   pathname.startsWith('/services') || activeDropdown === 'services'
                     ? 'text-[var(--accent-orange)]'
@@ -247,7 +260,7 @@ export default function Navigation() {
 
               {activeDropdown === 'services' && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px]"
+                  className="nav-dropdown absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px]"
                   onMouseEnter={() => openMenu('services')}
                   onMouseLeave={scheduleClose}
                 >
@@ -264,7 +277,10 @@ export default function Navigation() {
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setActiveDropdown(null)}
-                                className="group block p-2 -mx-2 rounded-lg hover:bg-white/8 transition-colors"
+                                aria-current={pathname === item.href ? 'page' : undefined}
+                                className={`group block p-2 -mx-2 rounded-lg hover:bg-white/8 transition-colors ${
+                                  pathname === item.href ? 'bg-white/8' : ''
+                                }`}
                               >
                                 <div className="font-display text-sm font-medium text-[#F2EFE7] group-hover:text-[var(--accent-orange)] flex items-center justify-between">
                                   {item.title}
@@ -298,6 +314,7 @@ export default function Navigation() {
 
             <Link
               href="/case-studies"
+              aria-current={pathname === '/case-studies' ? 'page' : undefined}
               className={`link-editorial font-display text-sm font-medium tracking-wide transition-colors ${
                 pathname === '/case-studies'
                   ? 'text-[var(--accent-orange)]'
@@ -317,6 +334,7 @@ export default function Navigation() {
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'studio' ? null : 'studio')}
                 aria-expanded={activeDropdown === 'studio'}
+                aria-haspopup="true"
                 className={`flex items-center gap-1.5 py-2 font-display text-sm font-medium tracking-wide transition-colors ${
                   ['/about', '/process', '/trust', '/careers'].includes(pathname) ||
                   pathname.startsWith('/blog') ||
@@ -335,7 +353,7 @@ export default function Navigation() {
 
               {activeDropdown === 'studio' && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[320px]"
+                  className="nav-dropdown absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[320px]"
                   onMouseEnter={() => openMenu('studio')}
                   onMouseLeave={scheduleClose}
                 >
@@ -345,7 +363,10 @@ export default function Navigation() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setActiveDropdown(null)}
-                        className="group block p-2.5 rounded-xl hover:bg-white/8 transition-colors"
+                        aria-current={pathname === item.href || (item.href === '/blog' && pathname.startsWith('/blog')) ? 'page' : undefined}
+                        className={`group block p-2.5 rounded-xl hover:bg-white/8 transition-colors ${
+                          pathname === item.href || (item.href === '/blog' && pathname.startsWith('/blog')) ? 'bg-white/8' : ''
+                        }`}
                       >
                         <div className="font-display text-sm font-medium text-[#F2EFE7] group-hover:text-[var(--accent-orange)] flex items-center justify-between">
                           {item.title}
@@ -361,6 +382,7 @@ export default function Navigation() {
 
             <Link
               href="/contact"
+              aria-current={pathname === '/contact' ? 'page' : undefined}
               className={`link-editorial font-display text-sm font-medium tracking-wide transition-colors ${
                 pathname === '/contact'
                   ? 'text-[var(--accent-orange)]'
@@ -407,6 +429,10 @@ export default function Navigation() {
           isMobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-hidden={!isMobileOpen}
+        inert={!isMobileOpen}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
       >
         <div className="studio-container h-full flex flex-col justify-between py-6 overflow-y-auto">
           <div className="flex items-center justify-between pb-6 border-b border-white/12">
@@ -432,7 +458,7 @@ export default function Navigation() {
             </button>
           </div>
 
-          <div className="py-8 flex flex-col gap-6 my-auto">
+          <div className={`mobile-menu-list py-8 flex flex-col gap-6 my-auto ${isMobileOpen ? 'is-open' : ''}`}>
             <Link
               href="/"
               onClick={() => setIsMobileOpen(false)}
@@ -459,24 +485,18 @@ export default function Navigation() {
                   <Link href="/services" onClick={() => setIsMobileOpen(false)} className="text-sm font-medium text-[var(--accent-orange)]">
                     All Capabilities →
                   </Link>
-                  <Link href="/services/web-development" onClick={() => setIsMobileOpen(false)} className="text-sm text-[#F2EFE7]/80 hover:text-[#F2EFE7]">
-                    Web Development
-                  </Link>
-                  <Link href="/services/mobile-apps" onClick={() => setIsMobileOpen(false)} className="text-sm text-[#F2EFE7]/80 hover:text-[#F2EFE7]">
-                    Mobile Apps
-                  </Link>
-                  <Link href="/services/ui-ux-design" onClick={() => setIsMobileOpen(false)} className="text-sm text-[#F2EFE7]/80 hover:text-[#F2EFE7]">
-                    UI/UX Design
-                  </Link>
-                  <Link href="/services/cloud-devops" onClick={() => setIsMobileOpen(false)} className="text-sm text-[#F2EFE7]/80 hover:text-[#F2EFE7]">
-                    Cloud &amp; DevOps
-                  </Link>
-                  <Link href="/services/ai-solutions" onClick={() => setIsMobileOpen(false)} className="text-sm text-[#F2EFE7]/80 hover:text-[#F2EFE7]">
-                    AI Solutions
-                  </Link>
-                  <Link href="/services/seo-growth" onClick={() => setIsMobileOpen(false)} className="text-sm text-[#F2EFE7]/80 hover:text-[#F2EFE7]">
-                    SEO &amp; Growth
-                  </Link>
+                  {SERVICE_CATEGORIES.flatMap((cat) => cat.items).map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsMobileOpen(false)}
+                      className={`text-sm transition-colors ${
+                        pathname === item.href ? 'text-[var(--accent-orange)]' : 'text-[#F2EFE7]/80 hover:text-[#F2EFE7]'
+                      }`}
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
@@ -528,6 +548,17 @@ export default function Navigation() {
           </div>
 
           <div className="pt-6 border-t border-white/12 flex flex-col gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileOpen(false);
+                setIsContactModalOpen(true);
+              }}
+              className="btn-studio-accent w-full"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[#9E9B93]">
               <a href="mailto:singhmohit101103@gmail.com" className="hover:text-[#F2EFE7]">
                 singhmohit101103@gmail.com

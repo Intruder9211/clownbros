@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 import ContactModal from '@/components/ContactModal';
@@ -12,6 +13,14 @@ import HeroAmbientBg from '@/components/HeroAmbientBg';
  * Keeps useState + GSAP animation isolated so the parent page.tsx
  * can remain a Server Component (restoring SSR for SEO).
  */
+const CAPABILITIES = [
+  { label: 'Web', href: '/services/web-development' },
+  { label: 'Mobile', href: '/services/mobile-apps' },
+  { label: 'AI Systems', href: '/services/ai-solutions' },
+  { label: 'Cloud', href: '/services/cloud-devops' },
+  { label: 'UI/UX', href: '/services/ui-ux-design' },
+];
+
 export default function HomeHero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
@@ -81,12 +90,19 @@ export default function HomeHero() {
           {/* Top Studio Eyebrow */}
           <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech uppercase tracking-[0.16em] text-[#F2EFE7]/65">
             <span>ClownBros Engineering Studio</span>
-            <span className="hidden sm:inline">Web · Mobile · AI Systems</span>
+            <span className="hero-fade-in inline-flex items-center gap-2 rounded-full border border-[#F2EFE7]/15 bg-[#F2EFE7]/[0.06] backdrop-blur-sm px-3 py-1.5 normal-case tracking-[0.04em] text-[#F2EFE7]/85">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 animate-ping motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              <span className="hidden sm:inline">Taking on new projects</span>
+              <span className="sm:hidden">Available</span>
+            </span>
           </div>
 
           {/* Main Headline + Supporting Copy & CTAs (Vertically Stacked) */}
           <div className="relative z-10 flex flex-col items-start justify-center gap-6 max-w-3xl my-auto py-8 sm:py-12">
-            <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.75rem)] font-semibold tracking-tight leading-[0.98] text-[#F2EFE7]">
+            <h1 className="font-display text-[clamp(2.5rem,6vw,5.25rem)] font-semibold tracking-tight leading-[0.98] text-[#F2EFE7]">
               <span className="block overflow-hidden">
                 <span className="hero-mask-line block">We build what</span>
               </span>
@@ -100,34 +116,49 @@ export default function HomeHero() {
               </span>
             </h1>
 
-            <p className="hero-fade-in max-w-xl text-sm sm:text-base text-[#F2EFE7]/75 leading-relaxed">
+            <p className="hero-fade-in max-w-xl text-base sm:text-lg text-[#F2EFE7]/75 leading-relaxed">
               Digital products, custom software, and intelligent systems—engineered for speed and built to last.
             </p>
 
             <div className="hero-fade-in flex flex-wrap items-center gap-3">
-              <a href="#selected-works" className="btn-studio-accent !py-3 !px-5 !text-xs sm:!text-sm">
-                <span>Explore Our Work</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="btn-studio-outline-dark !py-3 !px-5 !text-xs sm:!text-sm"
+                className="btn-studio-accent !py-3.5 !px-6 !text-sm shadow-[0_10px_30px_-10px_rgba(241,90,59,0.65)]"
               >
-                Start a Project
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" />
               </button>
+              <a href="#selected-works" className="btn-studio-outline-dark !py-3.5 !px-6 !text-sm backdrop-blur-sm">
+                <span>Explore Our Work</span>
+                <ArrowDown className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
           {/* Minimal Scroll Cue */}
-          <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-[#F2EFE7]/65 pt-2">
+          <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 text-[11px] font-mono-tech text-[#F2EFE7]/65 pt-2">
             <a
               href="#proof"
-              className="inline-flex items-center gap-2 hover:text-[#F2EFE7] transition-colors"
+              className="group inline-flex items-center gap-2.5 hover:text-[#F2EFE7] transition-colors"
             >
-              <ArrowDown className="w-3.5 h-3.5 text-[var(--accent-orange)]" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#F2EFE7]/20 group-hover:border-[var(--accent-orange)] transition-colors">
+                <ArrowDown className="w-3.5 h-3.5 text-[var(--accent-orange)] animate-bounce motion-reduce:animate-none" />
+              </span>
               <span>SCROLL TO INSPECT</span>
             </a>
+
+            <nav aria-label="Capabilities" className="hero-fade-in hidden sm:flex flex-wrap items-center gap-2">
+              {CAPABILITIES.map((cap) => (
+                <Link
+                  key={cap.href}
+                  href={cap.href}
+                  className="rounded-full border border-[#F2EFE7]/15 bg-[#171817]/40 backdrop-blur-sm px-3 py-1.5 uppercase tracking-[0.12em] text-[#F2EFE7]/75 hover:text-[#F2EFE7] hover:border-[var(--accent-orange)] transition-colors"
+                >
+                  {cap.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </div>

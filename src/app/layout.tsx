@@ -80,7 +80,9 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[var(--bg-paper)] text-[var(--text-ink)] antialiased selection:bg-[var(--accent-orange)] selection:text-[#F2EFE7]">
+      <body className="bg-[var(--bg-paper)] text-[var(--text-ink)] antialiased selection:bg-[var(--accent-orange)] selection:text-[#F2EFE7]"
+        suppressHydrationWarning
+      >
         <ThemeProvider>
           <Preloader />
           <SmoothScroll>
