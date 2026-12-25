@@ -12,30 +12,30 @@ import { DarkHeroBackdrop } from '@/components/HeroFrame';
 const SCREENS = [
   {
     id: 'sync',
-    label: '01 Offline Sync',
-    title: 'Local-First Storage',
-    subtitle: 'SQLite & IndexedDB persistence with background conflict resolution.',
+    label: '01 Works Offline',
+    title: 'Works Without Internet',
+    subtitle: 'Your app keeps working on a weak signal and catches up automatically once back online.',
     badge: 'OFFLINE READY',
     image: '/images/viewport-mobile-real.jpg',
-    items: ['Cached workspace state', 'Optimistic queue', 'Auto-reconcile on reconnect'],
+    items: ['Saves data on the phone', 'No lost work', 'Syncs when back online'],
   },
   {
     id: 'realtime',
-    label: '02 Real-Time',
-    title: 'WebSockets & Push',
-    subtitle: 'Live order tracking, chat threads, and instant APNs/FCM notifications.',
-    badge: 'LOW LATENCY',
+    label: '02 Live Updates',
+    title: 'Notifications & Live Updates',
+    subtitle: 'Order tracking, chat and instant notifications that bring customers back.',
+    badge: 'INSTANT',
     image: '/images/mobile-realtime-real.jpg',
-    items: ['Bi-directional sockets', 'Background push handlers', 'Live status badges'],
+    items: ['Push notifications', 'In-app chat', 'Live order status'],
   },
   {
     id: 'native',
-    label: '03 Native APIs',
-    title: 'Biometrics & Hardware',
-    subtitle: 'FaceID, TouchID, camera capture, and secure keychain storage.',
+    label: '03 Phone Features',
+    title: 'Uses the Whole Phone',
+    subtitle: 'Face ID and fingerprint login, camera, location and secure storage.',
     badge: 'IOS + ANDROID',
     image: '/images/mobile-biometrics-real.jpg',
-    items: ['Biometric auth gate', 'Encrypted token vault', '60fps native gestures'],
+    items: ['Face ID & fingerprint login', 'Secure data storage', 'Smooth, natural feel'],
   },
 ];
 
@@ -79,13 +79,13 @@ export default function MobileAppsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.03]">
-                Mobile software that feels{' '}
+                Apps your customers{' '}
                 <span className="font-serif-editorial italic font-normal text-[#3154D9]">
-                  native in the hand.
+                  actually keep using.
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-[#6B6A65] leading-relaxed max-w-xl">
-                Cross-platform iOS and Android applications engineered with Flutter and React Native—featuring offline sync, real-time sockets, and end-to-end App Store publishing.
+                One app that works on both iPhone and Android, built with React Native. You pay for one build instead of two, and your customers get an app that feels smooth and natural.
               </p>
               <button type="button" onClick={() => setModalOpen(true)} className="btn-studio-primary">
                 <span>Build a Mobile App</span>
@@ -158,10 +158,10 @@ export default function MobileAppsPage() {
       >
         <div className="studio-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { icon: Layers, title: 'Flutter & React Native', desc: 'Single-codebase velocity without sacrificing native frame rates.' },
-            { icon: WifiOff, title: 'Offline-First Sync', desc: 'Local SQLite/IndexedDB persistence that works without connectivity.' },
-            { icon: Bell, title: 'Real-Time & Push', desc: 'WebSockets, WebRTC, and reliable push notification pipelines.' },
-            { icon: Shield, title: 'Store Publishing', desc: 'Complete Apple App Store and Google Play review & release management.' },
+            { icon: Layers, title: 'One App, Both Phones', desc: 'Built once with React Native, runs on iPhone and Android.' },
+            { icon: WifiOff, title: 'Works Offline', desc: 'Keeps working on a weak signal and syncs later.' },
+            { icon: Bell, title: 'Notifications', desc: 'Reminders and updates that bring customers back.' },
+            { icon: Shield, title: 'Store Ready', desc: 'Built to Apple and Google guidelines, with help preparing your store listing.' },
           ].map((c) => {
             const Icon = c.icon;
             return (

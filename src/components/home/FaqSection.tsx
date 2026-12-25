@@ -36,73 +36,73 @@ const FAQS: FaqItem[] = [
     id: 'faq-gen-1',
     category: 'General',
     q: 'What makes ClownBros different from a traditional digital agency?',
-    a: 'You work directly with the engineers and designers building your product—no account-manager layers. We also build and operate our own in-house software platforms, so our recommendations come from real production experience.',
+    a: 'You talk directly to the people building your project, not a salesperson or account manager. And our advice comes from real client work, not theory.',
   },
   {
     id: 'faq-gen-2',
     category: 'General',
     q: 'Who do you typically partner with?',
-    a: 'We work with early-stage startups launching their first product, growing SaaS and e-commerce brands, and established teams modernizing legacy web or mobile systems.',
+    a: 'Small and growing businesses that need a proper online presence, founders launching their first product, and companies whose old website or app needs fixing.',
   },
   {
     id: 'faq-srv-1',
     category: 'Services',
     q: 'What types of products and systems does ClownBros build?',
-    a: 'We engineer custom web platforms (Next.js, React, headless commerce), cross-platform mobile apps (Flutter, React Native), UI/UX design systems, cloud & DevOps pipelines (AWS, Docker, Vercel), AI/LLM integrations, and technical SEO foundations.',
+    a: 'Websites and online stores, custom web apps and SaaS products, iOS and Android apps, AI chatbots and automations, and SEO so customers can find you on Google.',
   },
   {
     id: 'faq-prc-1',
     category: 'Pricing',
     q: 'How do you structure pricing and milestones?',
-    a: 'We operate with transparent, milestone-based scoping rather than open-ended hourly bloat. After an initial discovery call, you receive a clear architecture brief, fixed scope, and milestone schedule.',
+    a: 'Fixed prices, not open-ended hourly bills. After a quick call, you get a clear plan with exactly what’s included, the price, and when each part will be done. You pay in stages as work is delivered.',
   },
   {
     id: 'faq-prc-2',
     category: 'Pricing',
     q: 'How long does a typical project take from kickoff to launch?',
-    a: 'Focused marketing sites and design systems typically ship in 4–6 weeks. Full-stack SaaS products, marketplaces, or mobile applications range from 8–12 weeks depending on integrations.',
+    a: 'A business website usually takes 2–6 weeks. Bigger projects like web apps, SaaS products or mobile apps usually take 8–12 weeks, depending on features.',
   },
   {
     id: 'faq-dev-1',
     category: 'Development',
-    q: 'How do you choose the right technology stack for a project?',
-    a: 'We select proven, maintainable tools aligned with your team and growth stage—primarily TypeScript, Next.js, React, Node.js/NestJS, PostgreSQL, Flutter, and AWS/Vercel—avoiding unnecessary complexity.',
+    q: 'How do you decide which technology to use?',
+    a: 'We pick what fits your budget and goals, not what’s trendy. That could be WordPress or Shopify for a simple site you want to edit yourself, or Next.js and React Native for something custom. We’ll explain the choice in plain words.',
   },
   {
     id: 'faq-dev-2',
     category: 'Development',
-    q: 'Can you work on or modernize an existing codebase?',
-    a: 'Yes. We regularly audit, refactor, and extend existing React, Next.js, Node.js, and mobile repositories—resolving performance bottlenecks, security gaps, or stalled feature delivery.',
+    q: 'Can you fix or improve my existing website or app?',
+    a: 'Yes. Whether it’s slow, broken, outdated or a previous developer disappeared halfway, we can take it over, fix what’s wrong and keep building.',
   },
   {
     id: 'faq-des-1',
     category: 'Design',
-    q: 'Do you deliver reusable design systems or just static mockups?',
-    a: 'We build complete Figma component libraries, color and typography tokens, responsive layouts, and interactive prototypes engineered for clean handoff into production code.',
+    q: 'Will I see the design before you build it?',
+    a: 'Always. We design every screen first and share a clickable preview, so you can try it out and ask for changes before development starts.',
   },
   {
     id: 'faq-ai-1',
     category: 'AI & Automation',
-    q: 'How do you integrate AI and LLMs safely into existing products?',
-    a: 'We build RAG pipelines, structured-output workflows, and human-in-the-loop agent systems with strict data boundaries—never training third-party models on your proprietary company data.',
+    q: 'Is it safe to add AI to my business?',
+    a: 'Yes, when it’s done carefully. Your data stays private, it’s never used to train public AI models, and for anything important a human on your team approves the final step.',
   },
   {
     id: 'faq-sec-1',
     category: 'Security',
-    q: 'Who owns the source code, design files, and intellectual property?',
-    a: 'You do—100%. All source code, GitHub repositories, Figma design systems, database schemas, and cloud assets belong entirely to your organization from day one.',
+    q: 'Who owns the website, code and designs?',
+    a: 'You do, 100%. The code, designs, domain and every account are yours from day one. If you ever move to someone else, you take everything with you.',
   },
   {
     id: 'faq-sec-2',
     category: 'Security',
-    q: 'Do you sign NDAs before reviewing sensitive product ideas or codebases?',
-    a: 'Yes. We execute mutual NDAs prior to reviewing proprietary documentation, internal APIs, or commercial roadmaps.',
+    q: 'Will you sign an NDA before I share my idea?',
+    a: 'Of course. We’re happy to sign an NDA before you share anything sensitive.',
   },
   {
     id: 'faq-sup-1',
     category: 'Support',
-    q: 'What does communication and post-launch support look like?',
-    a: 'You get direct access to the engineers building your product via Slack/WhatsApp, private GitHub commits, and live staging links. Every launch includes a 30-day bug warranty with optional ongoing retainers.',
+    q: 'How do we stay in touch, and what happens after launch?',
+    a: 'You can reach us directly on WhatsApp or email, and you get a live preview link to follow progress. After launch, any bugs in the first 30 days are fixed free, and monthly support plans are available if you want us to keep looking after it.',
   },
 ];
 
@@ -137,7 +137,7 @@ export default function FaqSection() {
                 </span>
               </h2>
               <p className="mt-4 text-sm text-[var(--text-muted)] leading-relaxed">
-                Filter by topic to inspect how we handle scoping, IP ownership, NDAs, engineering, and post-launch support.
+                Pick a topic to find answers about pricing, timelines, ownership and support.
               </p>
             </div>
 

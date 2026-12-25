@@ -19,83 +19,83 @@ interface CapabilityGroup {
 
 const GROUPS: CapabilityGroup[] = [
   {
-    id: 'experiences',
+    id: 'web',
     index: '01',
-    title: 'Digital Experiences',
-    tagline: 'Interfaces, storefronts, and design systems built for speed and clarity.',
+    title: 'Websites & Web Apps',
+    tagline: 'Your website should bring in customers, not just sit there looking nice.',
     services: [
       {
-        name: 'Web Development',
+        name: 'Websites that sell',
         href: '/services/web-development',
-        summary: 'Custom Next.js & React web apps, SaaS portals, and headless commerce.',
-        stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+        summary: "Slow, outdated, or a pain to update? We build fast sites you can edit yourself. Hosting, domain and launch included.",
+        stack: ['Next.js', 'WordPress', 'Shopify', 'MERN'],
       },
       {
-        name: 'UI/UX Design',
+        name: 'Custom web apps & SaaS',
+        href: '/services/web-development',
+        summary: 'Got an idea for a product, a client portal or an internal tool? We take it from rough sketch to live, paying users.',
+        stack: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
+      },
+      {
+        name: 'Design that makes sense',
         href: '/services/ui-ux-design',
-        summary: 'Editorial interfaces, Figma design tokens, and interactive prototypes.',
-        stack: ['Figma', 'Design Systems', 'WCAG AA', 'Prototyping'],
+        summary: "If people can’t figure out your site in five seconds, they leave. We design screens that feel obvious.",
+        stack: ['Figma', 'Prototypes', 'Design Systems'],
       },
     ],
   },
   {
-    id: 'engineering',
+    id: 'mobile',
     index: '02',
-    title: 'Product Engineering',
-    tagline: 'Cross-platform mobile apps and resilient backend architectures.',
+    title: 'Mobile Apps',
+    tagline: 'Your customers are on their phones. Your business should be too.',
     services: [
       {
-        name: 'Mobile Apps',
+        name: 'iOS & Android apps',
         href: '/services/mobile-apps',
-        summary: 'iOS & Android applications with Flutter, React Native, and offline sync.',
-        stack: ['Flutter', 'React Native', 'WebSockets', 'App Store'],
-      },
-      {
-        name: 'Full Capabilities & APIs',
-        href: '/services',
-        summary: 'Scalable REST/GraphQL APIs, PostgreSQL schemas, and auth systems.',
-        stack: ['Node.js', 'NestJS', 'PostgreSQL', 'Prisma'],
+        summary: 'One app that works on both iPhone and Android, so you pay once instead of twice.',
+        stack: ['React Native', 'Expo', 'Push Notifications'],
       },
     ],
   },
   {
-    id: 'intelligent',
+    id: 'ai',
     index: '03',
-    title: 'Intelligent Systems',
-    tagline: 'Custom LLM pipelines, RAG search, and workflow automation.',
+    title: 'AI & Automation',
+    tagline: 'Stop doing the same boring task every single day.',
     services: [
       {
-        name: 'AI Solutions',
+        name: 'AI assistants & automations',
         href: '/services/ai-solutions',
-        summary: 'Autonomous agents, vector retrieval (RAG), and document ingestion.',
-        stack: ['OpenAI / Claude', 'RAG', 'PGVector', 'LangChain'],
+        summary: 'Chatbots that answer your customers, and workflows that sort leads, write reports and handle data entry while you sleep.',
+        stack: ['OpenAI / Claude', 'Chatbots', 'Workflow Automation'],
       },
     ],
   },
   {
     id: 'growth',
     index: '04',
-    title: 'Growth & Infrastructure',
-    tagline: 'Zero-downtime cloud pipelines and technical search visibility.',
+    title: 'Growth',
+    tagline: 'A great website no one finds is just an expensive secret.',
     services: [
       {
-        name: 'Cloud & DevOps',
-        href: '/services/cloud-devops',
-        summary: 'AWS, Vercel, Docker containers, CI/CD automation, and telemetry.',
-        stack: ['AWS', 'Docker', 'GitHub Actions', 'Vercel'],
+        name: 'SEO & lead generation',
+        href: '/services/seo-growth',
+        summary: 'Get found on Google and turn visitors into enquiries that land in your inbox.',
+        stack: ['SEO', 'Google Search', 'Analytics', 'Landing Pages'],
       },
       {
-        name: 'SEO & Growth',
-        href: '/services/seo-growth',
-        summary: 'Technical SEO architecture, schema markup, and Core Web Vitals tuning.',
-        stack: ['Technical SEO', 'Schema.org', 'Core Web Vitals', 'Analytics'],
+        name: 'Data & reporting',
+        href: '/contact',
+        summary: 'Messy Excel sheets turned into clear dashboards you can actually make decisions with.',
+        stack: ['Excel', 'Google Sheets', 'Dashboards'],
       },
     ],
   },
 ];
 
 export default function ServiceDirectory() {
-  const [activeGroupId, setActiveGroupId] = useState<string>('experiences');
+  const [activeGroupId, setActiveGroupId] = useState<string>('web');
   const activeGroup = GROUPS.find((g) => g.id === activeGroupId) || GROUPS[0];
 
   return (
@@ -110,9 +110,9 @@ export default function ServiceDirectory() {
               05 — What We Engineer
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
-              Four capability pillars,{' '}
+              What we build.{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--text-muted)]">
-                zero agency fluff.
+                In plain English.
               </span>
             </h2>
           </div>
@@ -262,10 +262,10 @@ export default function ServiceDirectory() {
 
             <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-[var(--text-muted)]">
-                Need a custom technical scope?
+                Not sure which one you need?
               </span>
               <Link href="/contact" className="btn-studio-primary !py-2.5 !px-5 !text-xs">
-                Discuss Your Stack <ArrowUpRight className="w-3.5 h-3.5" />
+                Tell Us the Problem <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>

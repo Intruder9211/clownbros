@@ -12,47 +12,47 @@ const STEPS = [
   {
     num: '01',
     phase: 'Days 1–5',
-    title: 'Discovery & Architecture Blueprinting',
-    desc: 'We unpack your product requirements, define user journeys, evaluate technical feasibility, and produce a complete system architecture diagram and scope spec.',
-    deliverables: ['System Architecture Diagram', 'Database Schema Spec', 'Interactive Wireframes', 'Fixed Milestone Schedule'],
+    title: 'Understand Your Goal',
+    desc: 'We talk through your business, your customers and what you want to achieve, then turn it into a clear plan with a fixed price and timeline.',
+    deliverables: ['Clear Project Plan', 'Fixed Price Quote', 'Rough Screen Sketches', 'Timeline with Dates'],
     image: '/images/hero-contact-brief.jpg',
-    imageAlt: 'Engineering blueprint, laptop, and architectural notebook on studio desk',
+    imageAlt: 'Project plan and laptop on a desk',
   },
   {
     num: '02',
     phase: 'Weeks 1–2',
-    title: 'Design System & Interactive Prototyping',
-    desc: 'We establish typographic hierarchy, design tokens, and clickable Figma prototypes so every edge state is validated before full-stack sprint execution.',
-    deliverables: ['Figma Design Tokens', 'Component Library', 'Clickable Prototype', 'WCAG Contrast Review'],
+    title: 'Design It First',
+    desc: 'We design every screen and give you a clickable preview, so you can try it and ask for changes before any building starts.',
+    deliverables: ['Screen Designs', 'Brand Colours & Fonts', 'Clickable Preview', 'Your Approval'],
     image: '/images/viewport-tablet-real.jpg',
-    imageAlt: 'Product designer reviewing responsive UI layout on tablet',
+    imageAlt: 'Designer reviewing screens on a tablet',
   },
   {
     num: '03',
-    phase: 'Weekly Sprints',
-    title: 'Agile Sprint Execution & Daily Commits',
-    desc: 'Our engineers build in focused 1-week sprints with clean TypeScript. You receive direct access to private GitHub repositories and live staging previews.',
-    deliverables: ['Staging Preview URLs', 'Private GitHub Access', 'Weekly Demo Reviews', 'Unit & Integration Tests'],
+    phase: 'Weekly Progress',
+    title: 'Build It in the Open',
+    desc: 'We build in weekly steps and share a live preview link, so you watch your project come together and give feedback along the way.',
+    deliverables: ['Live Preview Link', 'Weekly Updates', 'Your Feedback Built In', 'Access to the Code'],
     image: '/images/hero-services-real.jpg',
-    imageAlt: 'Senior full-stack developer coding at dark studio desk',
+    imageAlt: 'Developer building a project',
   },
   {
     num: '04',
-    phase: 'Pre-Release',
-    title: 'Security, Performance & QA Audits',
-    desc: 'Before production, every build undergoes automated testing, Core Web Vitals speed tuning, OWASP Top 10 checks, and cross-device QA.',
-    deliverables: ['OWASP Security Review', 'Core Web Vitals Tuning', 'Cross-Device QA Signoff', 'Accessibility Check'],
+    phase: 'Before Launch',
+    title: 'Test Everything',
+    desc: 'We check every page and feature on phones, tablets and computers, make sure it loads fast and is secure. Nothing goes live until it works.',
+    deliverables: ['Security Checks', 'Speed Check', 'Tested on All Devices', 'Forms & Payments Tested'],
     image: '/images/hero-trust-real.jpg',
-    imageAlt: 'Enterprise server rack and security infrastructure',
+    imageAlt: 'Testing a website for security',
   },
   {
     num: '05',
-    phase: 'Launch & Beyond',
-    title: 'Zero-Downtime Deployment & IP Transfer',
-    desc: 'We orchestrate smooth rollouts to Vercel, AWS, or Docker with error telemetry, 30-day bug warranty, and 100% intellectual property transfer.',
-    deliverables: ['CI/CD Pipeline Setup', 'DNS & SSL Configuration', 'Error Telemetry', '100% IP & Code Transfer'],
+    phase: 'Launch & After',
+    title: 'Go Live & Hand Over',
+    desc: 'We set up hosting, connect your domain and launch. Then we hand everything over to you and fix any bugs in the first 30 days for free.',
+    deliverables: ['Hosting & Domain Setup', 'Secure HTTPS', '30 Days of Free Fixes', 'Everything Handed Over'],
     image: '/images/build-deploy-real.jpg',
-    imageAlt: 'Engineer monitoring live production deployment metrics',
+    imageAlt: 'Checking a newly launched website',
   },
 ];
 
@@ -84,25 +84,25 @@ export default function ProcessPage() {
 
   return (
     <main>
-      <HeroFrame bgImage="/images/hero-process-real.jpg" bgAlt="Software architects mapping system workflow on glass whiteboard">
+      <HeroFrame bgImage="/images/hero-process-real.jpg" bgAlt="Team planning a project on a whiteboard">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
-          Engineering Delivery Framework
+          Our Process
         </span>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
-              Five stages from{' '}
+              Five simple steps from{' '}
               <span className="font-serif-editorial italic font-normal text-[#3154D9]">
-                concept to production.
+                idea to launch.
               </span>
             </h1>
           </div>
           <div className="lg:col-span-4 space-y-5">
             <p className="text-base text-[#6B6A65] leading-relaxed">
-              We replace vague agency timelines with transparent milestones, daily commits, and 100% IP ownership.
+              No vague timelines or surprise bills. You know what happens next, when it happens, and what it costs.
             </p>
             <Link href="/contact" className="btn-studio-primary">
-              <span>Start Discovery</span>
+              <span>Start With a Free Call</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>

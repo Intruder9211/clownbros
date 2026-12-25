@@ -35,7 +35,7 @@ const securityHeaders = [
   {
     // Disables access to sensitive browser APIs we don't use
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(self), geolocation=(), browsing-topics=()",
   },
 ];
 
@@ -46,6 +46,23 @@ const nextConfig: NextConfig = {
   // Serve modern AVIF/WebP formats for faster first-load on new devices
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+
+  // Cloud & DevOps was retired; hosting now lives under Web Development
+  async redirects() {
+    return [
+      {
+        // Careers was removed until the studio starts hiring
+        source: "/careers",
+        destination: "/contact",
+        permanent: false,
+      },
+      {
+        source: "/services/cloud-devops",
+        destination: "/services/web-development",
+        permanent: true,
+      },
+    ];
   },
 
   async headers() {

@@ -44,11 +44,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ClownBros — Creative Engineering Studio",
+  title: "ClownBros — Websites, Apps & AI for Growing Businesses",
   description:
-    "Playful brand. Serious engineering. Unconventional execution. We build digital products, powerful software, and intelligent systems.",
+    "We build websites, mobile apps, SaaS products and AI automations for businesses that want to grow. Fun name, serious work.",
   keywords:
-    "creative engineering studio, web development, mobile apps, UI UX design, cloud devops, AI solutions, SEO growth, Next.js",
+    "web development agency, website design, mobile app development, SaaS development, AI automation, SEO services, Next.js, React Native",
   authors: [{ name: "ClownBros" }],
   icons: {
     icon: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ClownBros — We build what your business runs on.",
     description:
-      "Digital products, powerful software and intelligent systems. Designed with purpose. Engineered for reality.",
+      "Websites, apps and AI automations built to win you customers and save you time.",
     type: "website",
   },
 };

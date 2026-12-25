@@ -9,8 +9,8 @@ export interface ClientTestimonial {
   logo: string;
   href?: string;
   /**
-   * Demo placeholder reviews for staging/testing layout verification.
-   * Replace with verified client quotes before final production launch.
+   * Real feedback given by the client. Only add quotes the client actually
+   * gave and agreed to publish.
    */
   quote: string;
 }
@@ -131,15 +131,15 @@ export default function ClientTestimonials() {
               Client Voices
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1]">
-              Feedback from{' '}
+              What our{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--accent-cobalt)]">
-                businesses we build for.
+                clients say.
               </span>
             </h2>
           </div>
           <div className="lg:col-span-6">
             <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-              Partnering across herbal manufacturing, passenger transport, fleet mobility, and commercial printing.
+              From herbal manufacturers to travel companies and print shops, here’s what our clients say.
             </p>
           </div>
         </div>

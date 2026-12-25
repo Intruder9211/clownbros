@@ -18,7 +18,7 @@ const CARD_GRADIENTS = [
 
 interface CaseStudy {
   id: string;
-  origin: 'In-House Studio Product' | 'Client Engagement';
+  origin: 'Client Engagement';
   title: string;
   category: string;
   highlight: string;
@@ -133,113 +133,9 @@ const CASE_STUDIES: CaseStudy[] = [
     techStack: ['Brand Web', 'UI Systems', 'Responsive Design', 'B2B Funnel'],
     bgIllustration: '/images/partners/durga-enterprises.png',
   },
-  {
-    id: 'cs-10',
-    origin: 'Client Engagement',
-    title: 'Beexin Technology — Hardware & Tech Operations',
-    category: 'Client Work',
-    highlight: 'Delhi | Shenzhen',
-    summary:
-      'Digital engineering and brand support for Beexin Technology, operating across Delhi and Shenzhen hardware/technology corridors.',
-    challenge:
-      'Aligning cross-border hardware and technology operations with a modern, credible digital presence.',
-    solution:
-      'Delivered clean web architecture and technical brand presentation tailored for international B2B partners.',
-    outcomes: [
-      'Modern digital presence bridging Delhi and Shenzhen operations',
-      'Structured B2B product and capability communication',
-      'Clean, fast-loading responsive layout',
-    ],
-    techStack: ['Web Engineering', 'Brand Systems', 'Responsive UI', 'Performance'],
-    bgIllustration: '/images/partners/beexin-technology.jpg',
-  },
-  {
-    id: 'cs-1',
-    origin: 'In-House Studio Product',
-    title: 'The ClownFounder — Autonomous Company OS',
-    category: 'AI',
-    highlight: 'Multi-Agent AI OS',
-    summary:
-      'Autonomous AI Executive Team with founder-in-the-loop approvals across sales, engineering, QA, finance, and support.',
-    challenge:
-      'Solo founders lose high-leverage product hours to operational triage, billing reconciliations, and routine coordination.',
-    solution:
-      'Engineered an autonomous multi-agent execution pipeline that triages webhooks and drafts proposals with 1-tap founder approval.',
-    outcomes: [
-      'Parallel triage across Sales, Engineering, QA, and Finance units',
-      'Morning Executive Brief workflow for fast founder review',
-      'Linear, Stripe, and Resend integrations with strict approval gates',
-    ],
-    techStack: ['Next.js 15', 'TypeScript', 'Multi-Agent LLMs', 'Stripe API', 'Linear API'],
-    liveUrl: 'https://theclownfounder.vercel.app/',
-    bgIllustration: '/images/case-studies/clownfounder.png',
-  },
-  {
-    id: 'cs-2',
-    origin: 'In-House Studio Product',
-    title: 'The ClownMart — Headless E-Commerce Engine',
-    category: 'E-Commerce',
-    highlight: 'Edge-Cached Storefront',
-    summary:
-      'High-velocity headless marketplace for retail footwear with instant faceted search and optimistic cart flows.',
-    challenge:
-      'Traditional storefronts suffer from heavy client scripts, slow filtering, and layout shifts that hurt checkout flow.',
-    solution:
-      'Built a headless Next.js 15 storefront using edge caching, optimistic cart state updates, and accessible keyboard navigation.',
-    outcomes: [
-      'Instant multi-filter faceted catalog search',
-      'Optimistic client-side cart drawer synchronization',
-      'Clean responsive layout across desktop and mobile',
-    ],
-    techStack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'SSR', 'Edge Caching'],
-    liveUrl: 'https://theclownmart.vercel.app/',
-    bgIllustration: '/images/case-studies/clownmart.png',
-  },
-  {
-    id: 'cs-3',
-    origin: 'In-House Studio Product',
-    title: 'ClownEaser — Design Token Extractor & AI CSS Studio',
-    category: 'DevTools',
-    highlight: '100% In-Memory AST',
-    summary:
-      'Headless computed CSS token parser and Elementor AI CSS Studio extracting typography, spacing, and colors into Elementor 3.x JSON.',
-    challenge:
-      'Design-to-CMS handoffs require tedious manual copying of CSS properties, hex values, and typography scales.',
-    solution:
-      'Constructed an ephemeral AST-based token extraction pipeline that maps HTML/ZIP styles directly into Elementor Global Kit 3.x schema.',
-    outcomes: [
-      'Instant conversion of HTML/ZIP packages into Elementor Global Kit 3.x JSON',
-      'Natural-language AI CSS Studio for scoped animations',
-      '100% ephemeral in-memory processing with zero server persistence',
-    ],
-    techStack: ['Next.js', 'Headless AST Parser', 'Elementor 3.x', 'AI Prompt Engine'],
-    liveUrl: 'https://clowneaser.vercel.app/',
-    bgIllustration: '/images/case-studies/clowneaser.png',
-  },
-  {
-    id: 'cs-4',
-    origin: 'In-House Studio Product',
-    title: 'ClownKosh — Offline PDF Library & Reader PWA',
-    category: 'PWA',
-    highlight: 'Offline IndexedDB',
-    summary:
-      'Distraction-free personal digital library and PDF reader Progressive Web App with client-side indexing and shelf management.',
-    challenge:
-      'Conventional PDF readers often require heavy desktop installs, mandatory cloud sign-ins, or cluttered reading UIs.',
-    solution:
-      'Engineered an offline-first PWA powered by PDF.js and IndexedDB that stores and indexes documents locally in the browser.',
-    outcomes: [
-      'Installable offline PWA across iOS, Android, and Desktop',
-      'Zero server uploads — 100% local IndexedDB document storage',
-      'Clean dark reader view with custom zoom and shelf organization',
-    ],
-    techStack: ['React', 'PDF.js', 'PWA', 'IndexedDB', 'Service Workers'],
-    liveUrl: 'https://clownkosh.vercel.app/',
-    bgIllustration: '/images/case-studies/clownkosh.png',
-  },
 ];
 
-const CATEGORIES = ['All', 'Client Work', 'AI', 'E-Commerce', 'DevTools', 'PWA'];
+const CATEGORIES = ['All', 'Client Work'];
 
 export default function CaseStudiesPage() {
   const [selectedCat, setSelectedCat] = useState('All');
@@ -278,15 +174,15 @@ export default function CaseStudiesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
-              Live systems,{' '}
+              Work for{' '}
               <span className="font-serif-editorial italic font-normal text-[#F15A3B]">
-                shipped &amp; verifiable.
+                real businesses.
               </span>
             </h1>
           </div>
           <div className="lg:col-span-4">
             <p className="text-base text-[#6B6A65] leading-relaxed">
-              Every flagship product below is a live in-house system built by ClownBros—inspect the architecture or launch the live deployment.
+              Real projects for real businesses across travel, manufacturing and printing. See the problem, what we built, and the result.
             </p>
           </div>
         </div>

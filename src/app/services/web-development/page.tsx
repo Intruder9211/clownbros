@@ -20,7 +20,7 @@ export default function WebDevelopmentPage() {
       label: 'Desktop',
       dims: '1440 × 900',
       image: '/images/viewport-desktop-real.jpg',
-      alt: 'Desktop monitor and MacBook Pro displaying responsive web application on studio desk',
+      alt: 'Website shown on a desktop monitor and laptop',
     },
     {
       id: 'tablet' as const,
@@ -28,7 +28,7 @@ export default function WebDevelopmentPage() {
       label: 'Tablet',
       dims: '1024 × 768',
       image: '/images/viewport-tablet-real.jpg',
-      alt: 'Product designer holding iPad Pro tablet displaying responsive web UI',
+      alt: 'Website shown on a tablet',
     },
     {
       id: 'mobile' as const,
@@ -36,7 +36,7 @@ export default function WebDevelopmentPage() {
       label: 'Mobile',
       dims: '390 × 844',
       image: '/images/viewport-mobile-real.jpg',
-      alt: 'Developer holding smartphone displaying mobile web app interface',
+      alt: 'Website shown on a phone',
     },
   ];
 
@@ -80,16 +80,16 @@ export default function WebDevelopmentPage() {
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
                 Web platforms built for{' '}
                 <span className="font-serif-editorial italic font-normal text-[#F15A3B]">
-                  sub-second reality.
+                  customers, not just looks.
                 </span>
               </h1>
             </div>
             <div className="lg:col-span-4 space-y-5">
               <p className="text-base text-[#6B6A65] leading-relaxed">
-                Custom Next.js applications, SaaS portals, and headless commerce storefronts engineered for Core Web Vitals, accessibility, and clean backend integration.
+                From business websites and online stores to custom web apps and SaaS products. Fast, easy to use, and built to turn visitors into customers.
               </p>
               <button type="button" onClick={() => setModalOpen(true)} className="btn-studio-primary">
-                <span>Start Web Project</span>
+                <span>Start Your Website</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
@@ -107,10 +107,10 @@ export default function WebDevelopmentPage() {
             <div className="lg:col-span-6 space-y-6">
               <div>
                 <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#F15A3B]">
-                  Interactive Viewport Lab
+                  Looks Great Everywhere
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-semibold mt-1.5 leading-tight">
-                  Responsive architecture across every breakpoint.
+                  Perfect on phones, tablets and laptops.
                 </h2>
               </div>
 
@@ -138,22 +138,22 @@ export default function WebDevelopmentPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F2EFE7]/10">
                   <div>
                     <div className="font-mono-tech text-[10px] text-[#F15A3B]">
-                      NEXT.JS APP ROUTER // {activePreview.dims}
+                      LIVE PREVIEW // {activePreview.dims}
                     </div>
                     <div className="font-display text-lg font-semibold mt-0.5">
-                      Server-First Rendering ({activePreview.label})
+                      Built for {activePreview.label}
                     </div>
                   </div>
                   <span className="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-[#F2EFE7]/8 border border-[#F2EFE7]/12">
-                    Zero Layout Shift
+                    Loads Fast
                   </span>
                 </div>
 
                 <div className={`grid gap-3 ${viewport === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-3'}`}>
                   {[
-                    { title: 'Frontend Layer', desc: 'React 19, TypeScript, Tailwind CSS, accessible semantics' },
-                    { title: 'API & Data', desc: 'Route Handlers, Prisma ORM, PostgreSQL, Edge caching' },
-                    { title: 'Performance', desc: 'Code splitting, font optimization, lazy-loaded media' },
+                    { title: 'Looks Right', desc: 'Clean layout that adjusts to any screen size' },
+                    { title: 'Works Right', desc: 'Forms, bookings and payments that just work' },
+                    { title: 'Loads Fast', desc: 'Pages open quickly, even on slow mobile data' },
                   ].map((b) => (
                     <div key={b.title} className="p-3.5 rounded-xl bg-[#171817] border border-[#F2EFE7]/10">
                       <div className="font-display text-sm font-semibold">{b.title}</div>
@@ -220,23 +220,27 @@ export default function WebDevelopmentPage() {
         <div className="studio-container grid grid-cols-1 md:grid-cols-2 gap-8">
           {[
             {
-              title: 'Next.js & React Applications',
-              desc: 'Type-safe, server-rendered web platforms engineered for fast initial paint, clean routing, and maintainable component architecture.',
+              title: 'Business Websites',
+              desc: 'A fast, professional website that explains what you do and gets people to contact you. Built on Next.js, WordPress or whatever suits you, and easy for you to update.',
             },
             {
-              title: 'Headless & Custom E-Commerce',
-              desc: 'High-velocity storefronts (like ClownMart) with instant faceted search, optimistic cart state, and Shopify/Stripe integrations.',
+              title: 'Online Stores',
+              desc: 'Sell online with a store that is easy to browse and easy to buy from. Shopify, WooCommerce or fully custom, with payments and delivery set up.',
             },
             {
-              title: 'Backend APIs & Auth Integration',
-              desc: 'RESTful and GraphQL endpoints, role-based access control, webhooks, and relational database modeling with PostgreSQL.',
+              title: 'Custom Web Apps & SaaS',
+              desc: 'Client portals, booking systems, dashboards or your own SaaS product. We build the whole thing, from logins and payments to the admin panel.',
             },
             {
-              title: 'Web Performance & Core Web Vitals',
-              desc: 'Systematic optimization of LCP, INP, and CLS through bundle auditing, image sizing, and edge caching.',
+              title: 'Speed & Fixes',
+              desc: 'Slow site losing you customers? We find what is dragging it down and fix it, so pages load fast and Google ranks you better.',
             },
-          ].map((item) => (
-            <div key={item.title} className="p-8 rounded-2xl bg-[#E8E3D8]/60 border border-[#171817]/12">
+            {
+              title: 'Hosting, Domains & Launch',
+              desc: "We handle hosting, domains, SSL and launch, so you don’t have to. Already live? We can move your site to faster, cheaper hosting and set up backups without downtime.",
+            },
+          ].map((item, i, arr) => (
+            <div key={item.title} className={`${i === arr.length - 1 ? 'md:col-span-2 ' : ''}p-8 rounded-2xl bg-[#E8E3D8]/60 border border-[#171817]/12`}>
               <h3 className="font-display text-xl font-semibold">{item.title}</h3>
               <p className="mt-3 text-sm sm:text-base text-[#6B6A65] leading-relaxed">{item.desc}</p>
             </div>

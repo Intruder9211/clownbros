@@ -24,32 +24,26 @@ const CLIENTS_AND_PARTNERS: ClientPartner[] = [
     name: 'Shri KD Tour & Travels',
     sector: 'Car Rental & Passenger Transport',
     logo: '/images/partners/shri-kd-tour.jpg',
-    angleDeg: 60, // Top-Right
+    angleDeg: 72, // Top-Right
   },
   {
     name: 'KD Tempo Travels',
     sector: 'Group Coaches & Fleet',
     logo: '/images/partners/kd-tempo-travels.png',
-    angleDeg: 120, // Bottom-Right
+    angleDeg: 144, // Bottom-Right
   },
   {
     name: 'AST Solutions',
     sector: 'Travel & Mobility Systems',
     logo: '/images/partners/ast-solutions.jpg',
     href: 'https://astsolutions.in',
-    angleDeg: 180, // Bottom
+    angleDeg: 216, // Bottom-Left
   },
   {
     name: 'Durga Enterprises',
     sector: 'Quality Printing & Commercial',
     logo: '/images/partners/durga-enterprises.png',
-    angleDeg: 240, // Bottom-Left
-  },
-  {
-    name: 'Beexin Technology',
-    sector: 'Hardware & Tech — Delhi | Shenzhen',
-    logo: '/images/partners/beexin-technology.jpg',
-    angleDeg: 300, // Top-Left
+    angleDeg: 288, // Top-Left
   },
 ];
 
@@ -92,7 +86,7 @@ export default function ClientsPartners({
                   {activePartner.sector}
                 </span>
               ) : (
-                'Hover any partner in orbit to inspect, or connect with our team to build your next platform.'
+                'Hover over a logo to learn more, or get in touch to be next.'
               )}
             </p>
 

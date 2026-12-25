@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { useScrollLock } from '@/lib/useScrollLock';
+import { BUDGET_RANGES } from '@/lib/budgets';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -23,12 +24,14 @@ export default function ContactModal({ isOpen, onClose, preSelectedService }: Co
   const [submitStatus, setSubmitStatus] = useState<{ success: boolean; message: string } | null>(null);
 
   const baseServices = [
-    'Web Development',
+    'Website',
+    'Web App / SaaS',
     'Mobile App',
     'UI/UX Design',
-    'Cloud & DevOps',
-    'AI Solutions',
-    'SEO & Growth',
+    'AI & Automation',
+    'SEO & Leads',
+    'Data & Reporting',
+    'Not Sure Yet',
   ];
 
   const availableServices =
@@ -84,14 +87,14 @@ export default function ContactModal({ isOpen, onClose, preSelectedService }: Co
       if (res.ok) {
         setSubmitStatus({
           success: true,
-          message: 'Brief received. Our engineering leads will respond within 24 hours.',
+          message: 'Got it, thanks! We’ll get back to you within 24 hours.',
         });
         setFormData({ name: '', email: '', phone: '', budget: '', details: '' });
         setSelectedServices([]);
       } else {
         setSubmitStatus({
           success: false,
-          message: data.error || 'Failed to submit brief. Please try again.',
+          message: data.error || 'Something went wrong. Please try again.',
         });
       }
     } catch {
@@ -143,7 +146,7 @@ export default function ContactModal({ isOpen, onClose, preSelectedService }: Co
               Start a Project with ClownBros
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-              Share your scope — we respond with an architecture plan within 24 hours.
+              Tell us what you need. We reply within 24 hours with honest advice and next steps.
             </p>
           </div>
 
@@ -239,10 +242,17 @@ export default function ContactModal({ isOpen, onClose, preSelectedService }: Co
                   className="w-full bg-white/80 border border-[var(--border-hairline)] rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-[var(--accent-orange)]"
                 >
                   <option value="">Select range</option>
-                  <option value="$2k - $5k">$2k – $5k</option>
-                  <option value="$5k - $15k">$5k – $15k</option>
-                  <option value="$15k - $35k">$15k – $35k</option>
-                  <option value="$35k+">$35k+</option>
+                  <optgroup label="₹ INR">
+                    {BUDGET_RANGES.INR.filter((b) => b !== 'Not sure yet').map((b) => (
+                      <option key={b} value={b}>{b}</option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="$ USD">
+                    {BUDGET_RANGES.USD.filter((b) => b !== 'Not sure yet').map((b) => (
+                      <option key={b} value={b}>{b}</option>
+                    ))}
+                  </optgroup>
+                  <option value="Not sure yet">Not sure yet</option>
                 </select>
               </div>
             </div>
@@ -256,7 +266,7 @@ export default function ContactModal({ isOpen, onClose, preSelectedService }: Co
                 required
                 value={formData.details}
                 onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                placeholder="What are you building and what is your target timeline?"
+                placeholder="What do you need, and roughly when do you need it by?"
                 className="w-full bg-white/80 border border-[var(--border-hairline)] rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-[var(--accent-orange)] resize-none"
               />
             </div>

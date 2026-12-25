@@ -53,9 +53,9 @@ export default function Home() {
                   06 — Studio Philosophy
                 </span>
                 <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06]">
-                  Serious engineering,{' '}
+                  Fun name,{' '}
                   <span className="font-serif-editorial italic font-normal text-[var(--accent-cobalt)]">
-                    without the agency theater.
+                    serious work.
                   </span>
                 </h2>
               </div>
@@ -63,7 +63,7 @@ export default function Home() {
               <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-s1)] shadow-sm">
                 <Image
                   src="/images/studio-architecture-hero.jpg"
-                  alt="Isometric 3D architectural blueprint representing ClownBros modular software engineering"
+                  alt="Illustration of a website being planned and built"
                   width={1200}
                   height={675}
                   loading="lazy"
@@ -75,20 +75,20 @@ export default function Home() {
 
             <div className="lg:col-span-7 space-y-8">
               <p className="font-serif-editorial text-2xl sm:text-3xl leading-snug text-[var(--text-ink)]">
-                &ldquo;Software should feel effortless to the user and legible to the next engineer who opens the repository.&rdquo;
+                &ldquo;Your customers should never have to think twice about how to use what we build. That&apos;s the whole job.&rdquo;
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[var(--border-hairline)]">
                 <div>
-                  <h3 className="font-display text-base font-semibold">Builders, Not Account Managers</h3>
+                  <h3 className="font-display text-base font-semibold">Talk to the People Doing the Work</h3>
                   <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
-                    You talk directly to the engineers and designers shipping your product. No telephone-game handoffs or inflated retainers.
+                    No middlemen, no account managers passing messages around. You speak directly to the people building your project.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-display text-base font-semibold">Long-Term Partnerships</h3>
+                  <h3 className="font-display text-base font-semibold">Here for the Long Run</h3>
                   <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
-                    Whether we ship your MVP in 6 weeks or modernize a legacy stack, we leave behind clean architecture and full documentation.
+                    Whether it’s a brand-new launch or fixing an old site, we stay around after go-live, and everything we build is yours to keep.
                   </p>
                 </div>
               </div>

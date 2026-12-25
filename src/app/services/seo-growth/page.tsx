@@ -46,18 +46,18 @@ export default function SEOGrowthPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
-                Organic visibility engineered{' '}
+                Get found on Google.{' '}
                 <span className="font-serif-editorial italic font-normal text-[#3154D9]">
-                  into the codebase.
+                  Get more enquiries.
                 </span>
               </h1>
             </div>
             <div className="lg:col-span-4 space-y-5">
               <p className="text-base text-[#6B6A65] leading-relaxed">
-                Technical SEO, structured schema markup, Core Web Vitals optimization, and high-converting editorial funnels—without guesswork.
+                A great website no one finds is just an expensive secret. We help the right people find you on Google, then turn those visitors into calls and enquiries.
               </p>
               <button type="button" onClick={() => setModalOpen(true)} className="btn-studio-primary">
-                <span>Request Technical Audit</span>
+                <span>Get a Free SEO Check</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
@@ -77,23 +77,23 @@ export default function SEOGrowthPage() {
             {[
               {
                 icon: Search,
-                title: 'Technical & Structural SEO',
-                desc: 'Clean URL hierarchies, canonical tags, dynamic XML sitemaps, robots directives, and crawl budget tuning.',
+                title: 'SEO Health Check & Fixes',
+                desc: 'We find what is stopping Google from showing your site, like broken pages, missing titles or messy structure, and fix it.',
               },
               {
                 icon: Gauge,
-                title: 'Core Web Vitals Tuning',
-                desc: 'Optimizing LCP, CLS, and INP through server rendering, asset preloading, and minimal client JS.',
+                title: 'Faster Pages',
+                desc: 'Slow sites rank lower and lose visitors. We make your pages load fast, especially on mobile.',
               },
               {
                 icon: FileCode2,
-                title: 'Programmatic Schema.org',
-                desc: 'Structured JSON-LD metadata for products, articles, FAQs, and organizations.',
+                title: 'Stand Out in Search Results',
+                desc: 'Star ratings, prices, FAQs and business details shown right in Google, so more people click on you.',
               },
               {
                 icon: BarChart3,
-                title: 'Conversion & Attribution',
-                desc: 'Clean event instrumentation, landing page clarity, and measurable funnel diagnostics.',
+                title: 'More Enquiries, Clear Reports',
+                desc: 'Landing pages that turn visitors into leads, plus simple reports showing where your customers come from.',
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -109,15 +109,15 @@ export default function SEOGrowthPage() {
 
           <div className="lg:col-span-5 bg-[#171817] text-[#F2EFE7] rounded-3xl p-7 font-mono-tech text-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#F2EFE7]/12">
-              <span className="text-[#F15A3B]">TECHNICAL SEO CHECKLIST</span>
-              <span className="text-[#9E9B93]">AUDIT SPEC</span>
+              <span className="text-[#F15A3B]">SEO CHECKLIST</span>
+              <span className="text-[#9E9B93]">WHAT WE CHECK</span>
             </div>
             {[
-              'Semantic HTML5 landmarks & heading hierarchy',
-              'Dynamic OpenGraph & canonical metadata',
-              'JSON-LD Schema.org structured data',
-              'Zero render-blocking scripts & font swap',
-              'Accessible keyboard & alt-text coverage',
+              'Clear page titles & headings',
+              'Good-looking previews when shared on WhatsApp & social',
+              'Business details Google can read',
+              'Fast loading on mobile data',
+              'Images described for Google & screen readers',
             ].map((line) => (
               <div key={line} className="p-3 rounded-xl bg-[#202120] border border-[#F2EFE7]/8 flex items-center gap-3">
                 <span className="text-[#F15A3B]">✓</span>

@@ -19,56 +19,56 @@ const STAGES: BuildStage[] = [
   {
     num: '01',
     title: 'Discovery',
-    phase: 'Days 1–5 // System Blueprint',
+    phase: 'Days 1–5 // Understand the Goal',
     summary:
-      'We unpack product constraints, map user journeys, and lock down a concrete architecture spec and fixed milestone plan before writing production code.',
-    deliverable: 'System Architecture + Scope Spec',
+      'We sit down with you to understand your business, your customers and what success looks like. You get a clear plan, a fixed price and a timeline before any work starts.',
+    deliverable: 'Clear Plan + Fixed Quote',
     image: '/images/hero-about-real.jpg',
-    imageAlt: 'Engineering team discussing product discovery and constraints around studio table',
+    imageAlt: 'Team discussing a client project around a table',
     artifactType: 'architecture',
   },
   {
     num: '02',
-    title: 'Architecture & Design',
-    phase: 'Week 1–2 // Tokens & Wireframes',
+    title: 'Design',
+    phase: 'Week 1–2 // See It Before We Build It',
     summary:
-      'Interactive Figma wireframes, editorial typography scales, and tokenized component libraries designed for clarity, accessibility, and fast engineering handoff.',
-    deliverable: 'Figma Design System + Clickable Prototype',
+      'We design every screen first and give you a clickable preview, so you can see, feel and change things before a single line of code is written.',
+    deliverable: 'Screen Designs + Clickable Preview',
     image: '/images/hero-process-real.jpg',
-    imageAlt: 'Software architects mapping system architecture on glass whiteboard',
+    imageAlt: 'Designers sketching screens on a whiteboard',
     artifactType: 'wireframe',
   },
   {
     num: '03',
     title: 'Development',
-    phase: 'Weekly Sprints // Clean TypeScript',
+    phase: 'Weekly Progress // Built in the Open',
     summary:
-      'Type-safe Next.js, React, Flutter, and Node.js engineering with daily GitHub commits, live staging previews, and modular API boundaries.',
-    deliverable: 'Private Repo + Weekly Staging Builds',
+      'We build it using modern, proven tools and share a live preview link with you every week, so you watch your project come together instead of waiting in the dark.',
+    deliverable: 'Live Preview Link + Weekly Updates',
     image: '/images/hero-services-real.jpg',
-    imageAlt: 'Senior full-stack engineer writing production TypeScript code',
+    imageAlt: 'Developer building a website',
     artifactType: 'code',
   },
   {
     num: '04',
     title: 'Testing & Security',
-    phase: 'Pre-Release // Hardening & QA',
+    phase: 'Before Launch // Make Sure It Works',
     summary:
-      'Automated integration checks, OWASP Top 10 security reviews, dependency audits, and Core Web Vitals optimization across desktop and mobile.',
-    deliverable: 'OWASP Audit + Lighthouse 95+ Tuning',
+      'We test everything on phones, tablets and computers, check security, and make sure pages load fast. Nothing goes live until it works properly.',
+    deliverable: 'Tested on Every Device',
     image: '/images/hero-trust-real.jpg',
-    imageAlt: 'Enterprise server infrastructure and security hardening environment',
+    imageAlt: 'Testing a website for speed and security',
     artifactType: 'security',
   },
   {
     num: '05',
-    title: 'Deployment & Growth',
-    phase: 'Launch & Beyond // CI/CD & Telemetry',
+    title: 'Launch & Support',
+    phase: 'Go Live // And We Stick Around',
     summary:
-      'Zero-downtime rollouts to Vercel, AWS, or Docker with automated rollbacks, real-time error telemetry, 30-day bug warranty, and full IP transfer.',
-    deliverable: 'CI/CD Pipeline + 100% IP Ownership',
+      'We handle hosting, domain and launch. After go-live, any bugs in the first 30 days are fixed free, and you get full ownership of everything we built.',
+    deliverable: 'Live Launch + 30-Day Support',
     image: '/images/build-deploy-real.jpg',
-    imageAlt: 'Engineer monitoring live production deployment metrics and telemetry',
+    imageAlt: 'Checking a newly launched website',
     artifactType: 'deploy',
   },
 ];
@@ -113,9 +113,9 @@ export default function BuildRoom() {
             06 — Inside The Build Room
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
-            How an idea becomes{' '}
+            How your idea becomes{' '}
             <span className="font-serif-editorial italic font-normal text-[var(--accent-orange)]">
-              production software.
+              a real product.
             </span>
           </h2>
         </div>
@@ -245,7 +245,7 @@ export default function BuildRoom() {
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-[#171817] border border-[#F2EFE7]/10 font-mono-tech text-xs text-[#9E9B93]">
-                    ✓ User flows mapped &nbsp; ✓ Threat model signed &nbsp; ✓ Fixed milestone schedule
+                    ✓ Goals agreed &nbsp; ✓ Fixed price &nbsp; ✓ Clear timeline
                   </div>
                 </div>
               )}
@@ -296,10 +296,10 @@ export default function BuildRoom() {
                 <div className="p-5 rounded-xl bg-[#171817] border border-[#F2EFE7]/10 space-y-3 font-mono-tech text-xs">
                   <div className="text-[#F15A3B]">PRE-RELEASE VERIFICATION</div>
                   {[
-                    ['OWASP Top 10 Input & Auth Checks', 'PASSED'],
-                    ['TypeScript Strict & ESLint Clean', 'PASSED'],
-                    ['Core Web Vitals (LCP / CLS / INP)', 'VERIFIED'],
-                    ['Cross-Device & Keyboard Accessibility', 'PASSED'],
+                    ['Security Checks', 'PASSED'],
+                    ['Works on Phone, Tablet & Desktop', 'PASSED'],
+                    ['Fast Page Loading', 'VERIFIED'],
+                    ['Forms & Enquiries Working', 'PASSED'],
                   ].map(([check, status]) => (
                     <div
                       key={check}
@@ -316,10 +316,10 @@ export default function BuildRoom() {
                 <div className="p-4 sm:p-5 rounded-xl bg-[#171817] border border-[#F2EFE7]/10 space-y-4 font-mono-tech text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[#3154D9]">PRODUCTION PIPELINE</span>
-                    <span className="text-[#F15A3B]">ZERO-DOWNTIME</span>
+                    <span className="text-[#F15A3B]">LIVE</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-                    {['git push', 'CI build', 'Edge Deploy', 'Telemetry'].map((step, i) => (
+                    {['Final Check', 'Go Live', 'Monitor', 'Support'].map((step, i) => (
                       <div key={step} className="p-3 rounded-lg bg-[#202120] border border-[#F2EFE7]/10 flex flex-col items-center justify-center">
                         <div className="text-[10px] text-[#9E9B93]">0{i + 1}</div>
                         <div className="mt-1 text-[#F2EFE7] whitespace-nowrap">{step}</div>
@@ -327,7 +327,7 @@ export default function BuildRoom() {
                     ))}
                   </div>
                   <div className="text-[#9E9B93] text-[11px]">
-                    100% source code, cloud infra, and IP transferred to client repository.
+                    Everything we built is handed over to you. 100% yours.
                   </div>
                 </div>
               )}

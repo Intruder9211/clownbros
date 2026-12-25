@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { Mail, MessageCircle } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Mail, MessageCircle, Share2, X } from 'lucide-react';
 
 const LINKS = [
   {
@@ -75,24 +75,83 @@ const LINKS = [
 ];
 
 export default function SocialSidebar() {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const RADIUS = 96;
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
   return (
     <aside
       aria-label="Studio Social Links"
-      className="fixed right-4 top-1/2 -translate-y-1/2 z-30 hidden xl:flex flex-col gap-2 bg-[#F2EFE7]/90 backdrop-blur-md border border-[#171817]/12 rounded-full p-1.5 shadow-sm"
+      className="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden xl:block"
     >
-      {LINKS.map((item) => (
-        <a
-          key={item.id}
-          href={item.href}
-          target={item.id === 'email' ? undefined : '_blank'}
-          rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
-          aria-label={item.label}
-          title={item.label}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-[#171817]/70 hover:text-[#F2EFE7] hover:bg-[#171817] transition-colors"
+      <div ref={wrapRef} className="relative w-14 h-14">
+        {/* Soft half-ring the icons sit on */}
+        <span
+          aria-hidden="true"
+          className={`social-radial-ring absolute left-1/2 top-1/2 rounded-full pointer-events-none ${open ? 'is-open' : ''}`}
+          style={{ width: RADIUS * 2, height: RADIUS * 2 }}
+        />
+
+        {LINKS.map((item, i) => {
+          // Fan out over the left half-circle (top → left → bottom), away from the screen edge
+          const deg = -90 - (180 / (LINKS.length - 1)) * i;
+          const rad = (deg * Math.PI) / 180;
+          const x = Math.cos(rad) * RADIUS;
+          const y = Math.sin(rad) * RADIUS;
+          return (
+            <a
+              key={item.id}
+              href={item.href}
+              target={item.id === 'email' ? undefined : '_blank'}
+              rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
+              aria-label={item.label}
+              title={item.label}
+              tabIndex={open ? 0 : -1}
+              aria-hidden={!open}
+              style={{
+                transform: open
+                  ? `translate(-50%, -50%) translate(${x}px, ${y}px) scale(1)`
+                  : 'translate(-50%, -50%) scale(0.3)',
+                opacity: open ? 1 : 0,
+                transitionDelay: open ? `${i * 40}ms` : `${(LINKS.length - i) * 20}ms`,
+              }}
+              className={`social-radial-item absolute left-1/2 top-1/2 w-11 h-11 rounded-full flex items-center justify-center text-[#171817]/75 ${
+                open ? 'pointer-events-auto' : 'pointer-events-none'
+              }`}
+            >
+              {item.renderIcon()}
+            </a>
+          );
+        })}
+
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-label={open ? 'Hide social links' : 'Show social links'}
+          className={`social-radial-core absolute inset-0 rounded-full flex items-center justify-center text-[#F2EFE7] ${open ? 'is-open' : ''}`}
         >
-          {item.renderIcon()}
-        </a>
-      ))}
+          <span className={`transition-transform duration-300 ${open ? 'rotate-90' : ''}`}>
+            {open ? <X className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
+          </span>
+        </button>
+      </div>
     </aside>
   );
 }

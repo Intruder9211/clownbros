@@ -16,8 +16,8 @@ interface StudioCTAProps {
 
 export default function StudioCTA({
   eyebrow = 'Ready When You Are',
-  headline = "Have a big idea? Let's make it real.",
-  subtext = 'Share your scope, timeline, or technical bottleneck. Our senior engineers will respond with a concrete architecture plan within 24 hours.',
+  headline = "Have a big idea? Let’s make it real.",
+  subtext = 'Tell us what you need, even if it’s just a rough idea. We’ll get back to you within 24 hours with honest advice and a clear next step.',
   primaryLabel = 'Start a Project',
   secondaryLabel = 'View Case Studies',
   secondaryHref = '/case-studies',
@@ -37,7 +37,7 @@ export default function StudioCTA({
               {eyebrow}
             </span>
             <h2 className="font-display text-4xl sm:text-6xl lg:text-[68px] font-semibold leading-[1.03] tracking-tight text-[var(--text-ink)]">
-              {headline.includes("Let's make it real.") ? (
+              {headline.includes("Let’s make it real.") ? (
                 <>
                   Have a big idea?{' '}
                   <span className="font-serif-editorial italic font-normal text-[var(--accent-orange)]">

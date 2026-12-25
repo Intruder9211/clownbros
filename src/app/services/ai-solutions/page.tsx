@@ -13,36 +13,36 @@ const WORKFLOW = [
     id: 'input',
     step: '01',
     label: 'Input',
-    desc: 'User prompts, PDFs, webhooks, or CRM events normalized into structured payloads.',
-    tech: 'REST / Webhooks / PDF Ingestion',
+    desc: 'A customer question, a new lead, an email or a document comes in.',
+    tech: 'Website / WhatsApp / Email / Forms',
   },
   {
     id: 'retrieval',
     step: '02',
-    label: 'Retrieval',
-    desc: 'Hybrid semantic + keyword search over chunked company knowledge in vector databases.',
-    tech: 'PGVector / Pinecone / Embeddings',
+    label: 'Look Up',
+    desc: 'The AI checks your own information first: price lists, policies, past orders and documents.',
+    tech: 'Your Documents & Data',
   },
   {
     id: 'llm',
     step: '03',
-    label: 'LLM',
-    desc: 'Context-grounded reasoning using OpenAI, Anthropic Claude, or self-hosted open models.',
-    tech: 'Structured Outputs / Tool Calling',
+    label: 'Think',
+    desc: 'It works out the right answer or next step, based on your business, not random internet guesses.',
+    tech: 'OpenAI / Claude',
   },
   {
     id: 'agents',
     step: '04',
-    label: 'Agents',
-    desc: 'Multi-step execution units with human-in-the-loop approval gates before external actions.',
-    tech: 'LangChain / Custom State Machines',
+    label: 'Act',
+    desc: 'It does the task: replies, updates your sheet or CRM, books the slot. Anything important waits for your OK.',
+    tech: 'You Approve Key Steps',
   },
   {
     id: 'output',
     step: '05',
     label: 'Output',
-    desc: 'Verified API mutations, drafted proposals, Slack briefs, or streamed UI responses.',
-    tech: 'Streaming SSE / Audit Logs',
+    desc: 'The customer gets an answer, the lead gets followed up, and you get a summary. Hours saved every week.',
+    tech: 'Everything Logged',
   },
 ];
 
@@ -85,15 +85,15 @@ export default function AISolutionsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
-                Intelligent systems with{' '}
+                AI that does the{' '}
                 <span className="font-serif-editorial italic font-normal text-[#F15A3B]">
-                  deterministic guardrails.
+                  boring work for you.
                 </span>
               </h1>
             </div>
             <div className="lg:col-span-4 space-y-5">
               <p className="text-base text-[#6B6A65] leading-relaxed">
-                Production RAG pipelines, autonomous workflow agents, and custom LLM integrations engineered with strict data boundaries.
+                Chatbots that answer your customers 24/7, and automations that sort leads, write reports and handle data entry, trained on your business and kept private.
               </p>
               <button type="button" onClick={() => setModalOpen(true)} className="btn-studio-primary">
                 <span>Integrate AI Systems</span>
@@ -110,10 +110,10 @@ export default function AISolutionsPage() {
       <section className="bg-[#171817] text-[#F2EFE7] py-20 sm:py-24">
         <div className="studio-container">
           <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-2">
-            AI Pipeline Architecture
+            How It Works
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-semibold mb-10">
-            Input → Retrieval → LLM → Agents → Output
+            Comes In → Looks Up → Thinks → Acts → Done
           </h2>
 
           <div className="flex flex-nowrap sm:grid sm:grid-cols-5 overflow-x-auto no-scrollbar gap-3 mb-8 -mx-1 px-1 pb-1">
@@ -137,7 +137,7 @@ export default function AISolutionsPage() {
           <div className="p-8 rounded-3xl bg-[#202120] border border-[#F2EFE7]/12 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <span className="font-mono-tech text-xs text-[#F15A3B]">
-                NODE {WORKFLOW[activeNode].step} {'//'} {WORKFLOW[activeNode].label.toUpperCase()}
+                STEP {WORKFLOW[activeNode].step} {'//'} {WORKFLOW[activeNode].label.toUpperCase()}
               </span>
               <p className="mt-2 text-base sm:text-lg text-[#F2EFE7] leading-relaxed">
                 {WORKFLOW[activeNode].desc}

@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Terminal, ShoppingBag, Code2, BookOpen } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { gsap, useGSAP, prefersReducedMotion } from '@/lib/gsap';
 
 interface ProjectItem {
@@ -12,94 +12,109 @@ interface ProjectItem {
   badge: string;
   title: string;
   description: string;
+  outcomes: string[];
   tags: string[];
-  liveUrl: string;
-  ctaLabel: string;
+  logo: string;
+  domain: string;
+  liveUrl?: string;
   cardBg: string;
   cardText: string;
   mutedText: string;
   accentColor: string;
   isDark: boolean;
-  bgImage: string;
-  previewType: 'terminal' | 'commerce' | 'code' | 'reader';
 }
 
 const PROJECTS: ProjectItem[] = [
   {
-    id: 'clownfounder',
+    id: 'ast-solutions',
     num: '01',
-    category: 'Autonomous AI OS',
-    badge: 'In-House Product',
-    title: 'The ClownFounder',
+    category: 'Travel & Vehicle Rentals',
+    badge: 'Client Project',
+    title: 'AST Solutions',
     description:
-      'Autonomous AI Executive Team with founder-in-the-loop approvals. Parallel sales, engineering, QA, finance, and support units delivering morning executive briefs.',
-    tags: ['Next.js 15', 'TypeScript', 'Multi-Agent LLMs', 'Stripe', 'Linear'],
-    liveUrl: 'https://theclownfounder.vercel.app/',
-    ctaLabel: 'Launch Live Product',
+      'Car rentals, airport transfers and outstation trips were scattered and hard to compare. We brought everything into one fast website where customers find the right ride and enquire in seconds.',
+    outcomes: ['Corporate, airport & outstation travel in one place', 'Mobile-first booking enquiries', 'Live at astsolutions.in'],
+    tags: ['Web Platform', 'UI/UX', 'SEO'],
+    logo: '/images/partners/ast-solutions.jpg',
+    domain: 'astsolutions.in',
+    liveUrl: 'https://astsolutions.in',
     cardBg: '#171817',
     cardText: '#F2EFE7',
     mutedText: '#9E9B93',
     accentColor: '#F15A3B',
     isDark: true,
-    bgImage: '/images/works/clownfounder-bg.jpg',
-    previewType: 'terminal',
   },
   {
-    id: 'clownmart',
+    id: 'shri-kd-tour',
     num: '02',
-    category: 'Headless Commerce',
-    badge: 'In-House Product',
-    title: 'ClownMart',
+    category: 'Car Rental & Transport',
+    badge: 'Client Project',
+    title: 'Shri KD Tour & Travels',
     description:
-      'High-velocity headless commerce marketplace for retail footwear. Engineered with sub-second catalog search, optimistic cart state, and edge-cached pages.',
-    tags: ['Next.js 15', 'Edge Caching', 'Cart Architecture', 'TypeScript'],
-    liveUrl: 'https://theclownmart.vercel.app/',
-    ctaLabel: 'Explore ClownMart',
+      'From sedans to outstation coaches, customers struggled to see what was available on their phones. We built a clear, mobile-first fleet showcase with instant trip enquiries.',
+    outcomes: ['Sedan, SUV & coach options at a glance', 'One-tap trip enquiries', 'Local & outstation pages that rank'],
+    tags: ['Next.js', 'Local SEO', 'Booking Flow'],
+    logo: '/images/partners/shri-kd-tour.jpg',
+    domain: 'Passenger Transport · NCR',
     cardBg: '#F8F6F1',
     cardText: '#171817',
     mutedText: '#6B6A65',
     accentColor: '#3154D9',
     isDark: false,
-    bgImage: '/images/works/clownmart-bg.jpg',
-    previewType: 'commerce',
   },
   {
-    id: 'clowneaser',
+    id: 'authgrow-herbals',
     num: '03',
-    category: 'Dev Tooling & CSS',
-    badge: 'In-House Product',
-    title: 'ClownEaser',
+    category: 'Herbal & Vet Formulations',
+    badge: 'Client Project',
+    title: 'Authgrow Herbals',
     description:
-      'Headless computed CSS token parser and Elementor CSS Studio. Extracts typography scales, spacing, and palette tokens into Elementor Global Kit 3.x JSON in memory.',
-    tags: ['AST Parser', 'Elementor 3.x', 'In-Memory Engine', 'TypeScript'],
-    liveUrl: 'https://clowneaser.vercel.app/',
-    ctaLabel: 'Open ClownEaser',
+      'A large product range that distributors found hard to browse. We organised the full catalog into a clean, mobile-ready site with direct routes for bulk orders.',
+    outcomes: ['Structured product catalog', 'Easy browsing for distributors', 'Bulk-order enquiries straight to the team'],
+    tags: ['Web Platform', 'Catalog', 'Lead Capture'],
+    logo: '/images/partners/authgrow-herbals.jpg',
+    domain: 'Manufacturing · Saharanpur',
     cardBg: '#FFFFFF',
     cardText: '#171817',
     mutedText: '#6B6A65',
     accentColor: '#F15A3B',
     isDark: false,
-    bgImage: '/images/works/clowneaser-bg.jpg',
-    previewType: 'code',
   },
   {
-    id: 'clownkosh',
+    id: 'kd-tempo-travels',
     num: '04',
-    category: 'Offline PWA',
-    badge: 'In-House Product',
-    title: 'ClownKosh',
+    category: 'Group Travel & Fleet',
+    badge: 'Client Project',
+    title: 'KD Tempo Travels',
     description:
-      'Distraction-free personal digital library and PDF reader PWA. Client-side indexing, IndexedDB offline storage, and clean shelf management with zero cloud uploads.',
-    tags: ['PWA', 'PDF.js', 'IndexedDB', 'Service Workers'],
-    liveUrl: 'https://clownkosh.vercel.app/',
-    ctaLabel: 'Open ClownKosh',
+      'Families and corporate groups needed to compare seating and get route quotes fast. We built a simple fleet overview with a quote request flow made for group trips.',
+    outcomes: ['Seating capacity compared side by side', 'Quick custom route quotes', 'Fast on mobile, on the go'],
+    tags: ['Responsive Web', 'Mobile UX', 'Quote Funnel'],
+    logo: '/images/partners/kd-tempo-travels.png',
+    domain: 'Group Coaches & Fleet',
     cardBg: '#3154D9',
     cardText: '#F2EFE7',
     mutedText: 'rgba(242, 239, 231, 0.82)',
     accentColor: '#F2EFE7',
     isDark: true,
-    bgImage: '/images/works/clownkosh-bg.jpg',
-    previewType: 'reader',
+  },
+  {
+    id: 'durga-enterprises',
+    num: '05',
+    category: 'Printing & Commercial Supply',
+    badge: 'Client Project',
+    title: 'Durga Enterprises',
+    description:
+      'Great print quality, but no professional way to show it to business buyers. We created a clean brand presence that turns visitors into B2B enquiries.',
+    outcomes: ['Professional B2B service showcase', 'Consistent brand across the web', 'Specification & quote intake'],
+    tags: ['Brand Web', 'UI Design', 'B2B Funnel'],
+    logo: '/images/partners/durga-enterprises.png',
+    domain: 'Quality Printing & Supply',
+    cardBg: '#171817',
+    cardText: '#F2EFE7',
+    mutedText: '#9E9B93',
+    accentColor: '#F15A3B',
+    isDark: true,
   },
 ];
 
@@ -182,9 +197,9 @@ export default function SelectedWorks() {
                 04 — Selected Works
               </span>
               <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.06]">
-                Proprietary systems{' '}
+                Real businesses,{' '}
                 <span className="font-serif-editorial italic font-normal text-[var(--text-muted)]">
-                  shipped from our lab.
+                  real results.
                 </span>
               </h2>
             </div>
@@ -260,163 +275,70 @@ export default function SelectedWorks() {
                           ))}
                         </div>
                         <div className="flex flex-wrap items-center gap-3">
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={
-                              project.id === 'clownfounder'
-                                ? 'btn-studio-accent !py-2 !px-4 sm:!py-2.5 sm:!px-5 !text-xs'
-                                : project.isDark
-                                ? 'btn-studio-outline-dark !py-2 !px-4 sm:!py-2.5 sm:!px-5 !text-xs'
-                                : 'btn-studio-primary !py-2 !px-4 sm:!py-2.5 sm:!px-5 !text-xs'
-                            }
-                          >
-                            {project.ctaLabel} <ArrowUpRight className="w-3.5 h-3.5" />
-                          </a>
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`${
+                                project.isDark ? 'btn-studio-accent' : 'btn-studio-primary'
+                              } !py-2 !px-4 sm:!py-2.5 sm:!px-5 !text-xs`}
+                            >
+                              Visit Live Site <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                          )}
                           <Link
                             href="/case-studies"
                             className="font-display text-xs font-medium inline-flex items-center gap-1 opacity-85 hover:opacity-100"
                           >
-                            Case Study <ArrowUpRight className="w-3.5 h-3.5" />
+                            Read Case Study <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
                       </div>
                     </div>
 
-                    {/* Visual Mockup Side with Custom Generated Background (Desktop) */}
+                    {/* Visual Side: Client Browser Frame (Desktop) */}
                     <div
-                      className={`hidden lg:flex lg:col-span-7 relative overflow-hidden p-8 items-center border-l ${
-                        project.isDark ? 'border-white/12' : 'border-black/10'
+                      className={`hidden lg:flex lg:col-span-7 relative overflow-hidden p-10 items-center border-l ${
+                        project.isDark ? 'border-white/12 bg-white/[0.04]' : 'border-black/10 bg-black/[0.03]'
                       }`}
                     >
-                      <img
-                        src={project.bgImage}
-                        alt=""
-                        loading="lazy"
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
                       <div
                         aria-hidden="true"
-                        className={`absolute inset-0 ${
-                          project.isDark ? 'bg-black/25' : 'bg-white/15'
-                        }`}
+                        className="absolute -right-16 -top-16 w-72 h-72 rounded-full blur-3xl opacity-25"
+                        style={{ backgroundColor: project.accentColor }}
                       />
-                      <div className="relative z-10 w-full">
-                      {project.previewType === 'terminal' && (
-                        <div className="w-full rounded-2xl bg-[#141514] border border-white/12 overflow-hidden shadow-2xl">
-                          <div className="px-4 py-2.5 bg-[#1B1C1B] border-b border-white/10 flex items-center justify-between">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#F15A3B]" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                            </div>
-                            <span className="font-mono-tech text-[10px] text-[#9E9B93]">
-                              theclownfounder.vercel.app
-                            </span>
-                            <Terminal className="w-3.5 h-3.5 text-[#F15A3B]" />
+                      <div className="relative z-10 w-full rounded-2xl bg-[#F8F6F1] text-[#171817] border border-black/10 overflow-hidden shadow-2xl">
+                        <div className="px-4 py-2.5 bg-white border-b border-black/10 flex items-center gap-3">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#F15A3B]" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-black/15" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-black/15" />
                           </div>
-                          <div className="p-6 space-y-3">
-                            <div className="flex items-center justify-between">
-                              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F15A3B]">
-                                MORNING EXECUTIVE BRIEF // 08:00
-                              </span>
-                              <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#F15A3B]/15 text-[#F15A3B]">
-                                1-TAP APPROVAL
-                              </span>
-                            </div>
-                            <div className="grid grid-cols-3 gap-2.5">
-                              {[
-                                { unit: 'ENGINEERING', status: '3 PRs Verified', badge: 'CI Green' },
-                                { unit: 'SALES & OPS', status: '2 Proposals Drafted', badge: 'Ready' },
-                                { unit: 'FINANCE', status: 'Stripe Reconciled', badge: 'Synced' },
-                              ].map((u) => (
-                                <div key={u.unit} className="p-3 rounded-xl bg-[#1B1C1B] border border-white/8">
-                                  <div className="font-mono-tech text-[10px] text-[#9E9B93]">{u.unit}</div>
-                                  <div className="font-display text-sm font-medium mt-1">{u.status}</div>
-                                  <div className="font-mono-tech text-[10px] text-[#F15A3B] mt-1.5">{u.badge}</div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
+                          <span className="flex-1 font-mono-tech text-[10px] text-[#6B6A65] bg-[#F2EFE7] rounded-full px-3 py-1 truncate">
+                            {project.domain}
+                          </span>
                         </div>
-                      )}
-
-                      {project.previewType === 'commerce' && (
-                        <div className="w-full rounded-2xl bg-[#F8F6F1] border border-[#171817]/15 overflow-hidden shadow-lg">
-                          <div className="px-4 py-2.5 border-b border-[#171817]/10 flex items-center justify-between">
-                            <span className="font-mono-tech text-[10px] text-[#6B6A65]">
-                              theclownmart.vercel.app
-                            </span>
-                            <span className="font-mono-tech text-[10px] text-[#3154D9] font-medium">
-                              EDGE CACHED
-                            </span>
+                        <div className="p-7 grid grid-cols-5 gap-6 items-center">
+                          <div className="col-span-2 aspect-square rounded-2xl bg-white border border-black/10 p-5 flex items-center justify-center">
+                            <img
+                              src={project.logo}
+                              alt={`${project.title} logo`}
+                              loading="lazy"
+                              className="max-w-full max-h-full object-contain"
+                            />
                           </div>
-                          <div className="p-6">
-                            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#171817]/10">
-                              <div className="flex items-center gap-2">
-                                <ShoppingBag className="w-4 h-4 text-[#171817]" />
-                                <span className="font-display text-sm font-semibold">FOOTWEAR CATALOG</span>
-                              </div>
-                              <span className="font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-[#3154D9]/10 text-[#3154D9]">
-                                FACETED SEARCH
-                              </span>
-                            </div>
-                            <div className="grid grid-cols-3 gap-2.5">
-                              {['Runner V2', 'Court Low', 'Trail GTX'].map((item, i) => (
-                                <div key={item} className="bg-white rounded-xl p-2.5 border border-[#171817]/10">
-                                  <div className="h-12 rounded-lg bg-[#ECE8DF] mb-2 flex items-center justify-center font-mono-tech text-[10px] text-[#6B6A65]">
-                                    SKU-0{i + 1}
-                                  </div>
-                                  <div className="font-display text-xs font-semibold">{item}</div>
-                                  <div className="font-mono-tech text-[10px] text-[#6B6A65] mt-0.5">In Stock</div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
+                          <ul className="col-span-3 space-y-3">
+                            {project.outcomes.map((o) => (
+                              <li key={o} className="flex items-start gap-2.5 text-sm leading-snug">
+                                <span className="mt-0.5 w-5 h-5 rounded-full bg-[#F15A3B]/12 text-[#F15A3B] flex items-center justify-center shrink-0">
+                                  <Check className="w-3 h-3" />
+                                </span>
+                                <span>{o}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                      )}
-
-                      {project.previewType === 'code' && (
-                        <div className="w-full rounded-2xl bg-[#171817] text-[#F2EFE7] p-6 font-mono-tech text-xs overflow-x-auto shadow-lg">
-                          <div className="flex items-center justify-between text-[#9E9B93] mb-3">
-                            <span>{`// ast-token-extractor.ts → global-kit-3x.json`}</span>
-                            <Code2 className="w-4 h-4 text-[#F15A3B]" />
-                          </div>
-                          <pre className="leading-relaxed text-xs">
-{`{
-  "system_colors": ["#F2EFE7", "#171817", "#F15A3B"],
-  "typography_scale": {
-    "display": "Space Grotesk",
-    "ratio": 1.25
-  },
-  "persistence": "100% ephemeral in-memory"
-}`}
-                          </pre>
-                        </div>
-                      )}
-
-                      {project.previewType === 'reader' && (
-                        <div className="w-full rounded-2xl bg-[#171817] text-[#F2EFE7] p-6 border border-white/15 shadow-xl">
-                          <div className="flex items-center justify-between text-[10px] font-mono-tech text-[#9E9B93] pb-3 mb-3 border-b border-white/10">
-                            <span className="inline-flex items-center gap-2">
-                              <BookOpen className="w-3.5 h-3.5" /> LOCAL INDEXEDDB SHELF
-                            </span>
-                            <span className="text-[#F15A3B]">OFFLINE READY</span>
-                          </div>
-                          <div className="space-y-2.5 text-xs">
-                            <div className="flex items-center justify-between p-3 rounded-lg bg-[#222322]">
-                              <span className="font-medium">Designing Data-Intensive Apps.pdf</span>
-                              <span className="font-mono-tech text-[10px] text-[#9E9B93]">p.142</span>
-                            </div>
-                            <div className="flex items-center justify-between p-3 rounded-lg bg-[#222322]/70">
-                              <span className="font-medium">Type Systems &amp; Architecture.pdf</span>
-                              <span className="font-mono-tech text-[10px] text-[#9E9B93]">p.38</span>
-                            </div>
-                          </div>
-                        </div>
-                      )}
                       </div>
                     </div>
                   </div>

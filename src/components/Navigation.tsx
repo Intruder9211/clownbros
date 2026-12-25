@@ -9,34 +9,32 @@ import { useScrollLock } from '@/lib/useScrollLock';
 
 const SERVICE_CATEGORIES = [
   {
-    group: 'Digital Experiences',
+    group: 'Websites & Design',
     items: [
-      { title: 'Web Development', desc: 'Next.js, React & headless platforms', href: '/services/web-development' },
-      { title: 'UI/UX Design', desc: 'Design systems, prototypes & UX', href: '/services/ui-ux-design' },
+      { title: 'Web Development', desc: 'Websites, online stores & web apps', href: '/services/web-development' },
+      { title: 'UI/UX Design', desc: 'Screens that are easy to use', href: '/services/ui-ux-design' },
     ],
   },
   {
-    group: 'Product & Systems',
+    group: 'Apps & AI',
     items: [
-      { title: 'Mobile Apps', desc: 'Flutter, React Native & native builds', href: '/services/mobile-apps' },
-      { title: 'AI Solutions', desc: 'LLM agents, RAG & workflow automation', href: '/services/ai-solutions' },
+      { title: 'Mobile Apps', desc: 'One app for iPhone & Android', href: '/services/mobile-apps' },
+      { title: 'AI & Automation', desc: 'Chatbots & time-saving automations', href: '/services/ai-solutions' },
     ],
   },
   {
-    group: 'Growth & Infrastructure',
+    group: 'Growth',
     items: [
-      { title: 'Cloud & DevOps', desc: 'AWS, Docker, CI/CD & observability', href: '/services/cloud-devops' },
-      { title: 'SEO & Growth', desc: 'Technical SEO, Core Web Vitals & funnels', href: '/services/seo-growth' },
+      { title: 'SEO & Growth', desc: 'Get found on Google, get more leads', href: '/services/seo-growth' },
     ],
   },
 ];
 
 const STUDIO_LINKS = [
-  { title: 'About', desc: 'Philosophy, culture & engineering ethos', href: '/about' },
-  { title: 'Process', desc: '5-stage build room delivery framework', href: '/process' },
-  { title: 'Blog', desc: 'Engineering notes & product insights', href: '/blog' },
-  { title: 'Trust & Security', desc: 'NDAs, IP ownership & OWASP standards', href: '/trust' },
-  { title: 'Careers', desc: 'Open roles & global engineering network', href: '/careers' },
+  { title: 'About', desc: 'Who we are and how we work', href: '/about' },
+  { title: 'Process', desc: 'Five simple steps from idea to launch', href: '/process' },
+  { title: 'Blog', desc: 'Tips and guides for growing online', href: '/blog' },
+  { title: 'Trust & Security', desc: 'NDAs, ownership & keeping data safe', href: '/trust' },
 ];
 
 export default function Navigation() {
@@ -297,14 +295,14 @@ export default function Navigation() {
                     </div>
                     <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
                       <span className="font-mono-tech text-xs text-[#9E9B93]">
-                        End-to-end product architecture &amp; engineering
+                        From idea to launch, all under one roof
                       </span>
                       <Link
                         href="/services"
                         onClick={() => setActiveDropdown(null)}
                         className="font-display text-xs font-medium text-[var(--accent-orange)] hover:text-[#F2EFE7] inline-flex items-center gap-1 transition-colors"
                       >
-                        Explore All Capabilities <ArrowUpRight className="w-3.5 h-3.5" />
+                        See All Services <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   </div>
@@ -336,7 +334,7 @@ export default function Navigation() {
                 aria-expanded={activeDropdown === 'studio'}
                 aria-haspopup="true"
                 className={`flex items-center gap-1.5 py-2 font-display text-sm font-medium tracking-wide transition-colors ${
-                  ['/about', '/process', '/trust', '/careers'].includes(pathname) ||
+                  ['/about', '/process', '/trust'].includes(pathname) ||
                   pathname.startsWith('/blog') ||
                   activeDropdown === 'studio'
                     ? 'text-[var(--accent-orange)]'
@@ -483,7 +481,7 @@ export default function Navigation() {
               {mobileSection === 'services' && (
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pl-2">
                   <Link href="/services" onClick={() => setIsMobileOpen(false)} className="text-sm font-medium text-[var(--accent-orange)]">
-                    All Capabilities →
+                    All Services →
                   </Link>
                   {SERVICE_CATEGORIES.flatMap((cat) => cat.items).map((item) => (
                     <Link

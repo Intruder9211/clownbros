@@ -10,42 +10,42 @@ import HeroFrame from '@/components/HeroFrame';
 const PILLARS = [
   {
     icon: FileCheck,
-    title: 'Mutual NDA & 100% IP Assignment',
-    desc: 'We execute mutual non-disclosure agreements before reviewing sensitive specs or repositories. All source code, Figma systems, database schemas, and cloud assets belong 100% to you.',
-    note: 'Executed prior to discovery on request',
+    title: 'NDA & Full Ownership',
+    desc: 'We’re happy to sign an NDA before you share your idea. And everything we build, including the code, designs and accounts, belongs 100% to you.',
+    note: 'Signed before our first call, if you want',
   },
   {
     icon: Shield,
-    title: 'OWASP Top 10 Engineering Practices',
-    desc: 'We build against OWASP Top 10 security guidelines—strict input validation, parameterized ORM queries, role-based access control, and encrypted environment secrets.',
-    note: 'Automated dependency & lint checks in CI',
+    title: 'Built Securely',
+    desc: 'We follow standard security best practices: safe forms, protected logins, the right access for the right people, and passwords and keys kept secret.',
+    note: 'Security checked before every launch',
   },
   {
     icon: Lock,
-    title: 'Data Handling & Privacy First',
-    desc: 'Client data is isolated per environment. We never train third-party AI models on proprietary client codebases, documents, or user records.',
-    note: 'Zero cross-client data sharing',
+    title: 'Your Data Stays Private',
+    desc: 'Your data is never shared with other clients, and we never use your code, documents or customer records to train AI models.',
+    note: 'Never shared with anyone',
   },
   {
     icon: Eye,
-    title: 'Transparent Repository Access',
-    desc: 'Your engineering leads have direct visibility into private GitHub repositories, pull requests, and staging deployments from day one.',
-    note: 'No black-box code handoffs',
+    title: 'Full Visibility',
+    desc: 'You can see the code, the progress and a live preview of your project from day one. Nothing hidden.',
+    note: 'No surprises at handover',
   },
   {
     icon: Server,
-    title: 'Resilient Cloud & Backups',
-    desc: 'Production deployments use HTTPS/TLS, environment-scoped secrets, automated database snapshots, and rollback-ready CI/CD workflows.',
-    note: 'Managed on your AWS / Vercel / Neon accounts',
+    title: 'Secure Hosting & Backups',
+    desc: 'Every site runs on secure HTTPS with regular backups, so if something ever goes wrong, it can be restored.',
+    note: 'Hosted on accounts you own',
   },
 ];
 
 export default function TrustPage() {
   return (
     <main>
-      <HeroFrame bgImage="/images/hero-trust-real.jpg" bgAlt="Enterprise server infrastructure and security operations">
+      <HeroFrame bgImage="/images/hero-trust-real.jpg" bgAlt="Secure hosting">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
-          Trust &amp; Security Center
+          Trust &amp; Security
         </span>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
@@ -58,10 +58,10 @@ export default function TrustPage() {
           </div>
           <div className="lg:col-span-4 space-y-5">
             <p className="text-base text-[#6B6A65] leading-relaxed">
-              Clear legal ownership, mutual NDAs, and disciplined OWASP security practices—stated accurately without inflated claims.
+              Clear ownership, NDAs when you need them, and sensible security. Plain promises, no inflated claims.
             </p>
             <Link href="/contact" className="btn-studio-primary">
-              <span>Request Mutual NDA</span>
+              <span>Request an NDA</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -73,7 +73,7 @@ export default function TrustPage() {
           <div className="overflow-hidden rounded-3xl border border-[#F2EFE7]/12 bg-[#202120]">
             <Image
               src="/images/trust-shield-3d.jpg"
-              alt="3D abstract security vault architecture representing ClownBros data isolation and OWASP engineering"
+              alt="Illustration of a secure vault representing data privacy"
               width={1400}
               height={560}
               loading="lazy"

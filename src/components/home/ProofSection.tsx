@@ -5,36 +5,36 @@ import { ShieldCheck, Code2, GitCommit, Layers, Plus, Minus } from 'lucide-react
 
 const PRINCIPLES = [
   {
-    id: 'lab',
+    id: 'clients',
     icon: Layers,
     animClass: 'animate-icon-float',
-    label: '04 Live In-House Platforms',
-    title: 'Production-Tested Lab',
-    desc: 'The ClownFounder, ClownMart, ClownEaser, and ClownKosh are live systems built and operated by our team.',
+    label: 'Live Client Websites',
+    title: 'Real Businesses, Real Sites',
+    desc: 'Travel, manufacturing and printing businesses run on websites we built. Every one is live and you can check it yourself.',
   },
   {
     id: 'ip',
     icon: ShieldCheck,
     animClass: 'animate-icon-heartbeat',
-    label: '100% IP & Source Transfer',
-    title: 'Zero Vendor Lock-In',
-    desc: 'Every repository, Figma file, database schema, and cloud account belongs to you from day one.',
+    label: '100% Yours',
+    title: 'You Own Everything',
+    desc: 'The code, the designs, the domain, the accounts. All of it belongs to you from day one. No hostage situations.',
   },
   {
     id: 'transparency',
     icon: GitCommit,
     animClass: 'animate-icon-rock',
-    label: 'Daily Commits & Staging',
-    title: 'Radical Code Transparency',
-    desc: 'Direct GitHub access, live staging previews, and weekly milestone demos—never a black-box agency.',
+    label: 'Weekly Updates',
+    title: 'See Progress as It Happens',
+    desc: 'You get a live preview link and regular updates, so you always know what is done and what is next. No disappearing for weeks.',
   },
   {
     id: 'security',
     icon: Code2,
     animClass: 'animate-icon-heartbeat',
-    label: 'OWASP & Core Web Vitals',
-    title: 'Hardened Engineering',
-    desc: 'Type-safe TypeScript, mutual NDAs, OWASP Top 10 practices, and 30-day post-launch warranty.',
+    label: '30-Day Bug Fix Promise',
+    title: 'Built Properly, Backed Up',
+    desc: 'Fast, secure and tested on every device before launch. Anything breaks in the first 30 days? We fix it free. Happy to sign an NDA too.',
   },
 ];
 
@@ -56,18 +56,18 @@ export default function ProofSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10 sm:mb-12">
           <div className="lg:col-span-5">
             <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] block mb-3">
-              03 — Proof, Not Promises
+              03 — Why Work With Us
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1]">
-              Built by engineers who{' '}
+              Why businesses{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--text-muted)]">
-                ship their own products.
+                trust us with their build.
               </span>
             </h2>
           </div>
           <div className="lg:col-span-7">
             <p className="text-sm sm:text-lg text-[var(--text-muted)] leading-relaxed">
-              Instead of hiding behind vanity logos or invented metrics, we prove our engineering standards through live in-house software, open repository workflows, and transparent delivery guarantees.
+              No invented numbers. Just live client work, full ownership of everything we build for you, and a process you can see every step of the way.
             </p>
           </div>
         </div>

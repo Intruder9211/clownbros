@@ -9,117 +9,103 @@ import HeroFrame from '@/components/HeroFrame';
 import TechStackFlow from '@/components/TechStackFlow';
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Disciplines' },
-  { id: 'experiences', label: 'Digital Experiences' },
-  { id: 'engineering', label: 'Product Engineering' },
-  { id: 'intelligent', label: 'Intelligent Systems' },
-  { id: 'growth', label: 'Growth & Infrastructure' },
+  { id: 'all', label: 'All Services' },
+  { id: 'experiences', label: 'Websites & Design' },
+  { id: 'engineering', label: 'Mobile Apps' },
+  { id: 'intelligent', label: 'AI & Automation' },
+  { id: 'growth', label: 'Growth' },
 ];
 
 const SERVICES = [
   {
     num: '01',
     group: 'experiences',
-    title: 'High-Performance Web Platforms',
+    title: 'Websites & Web Apps',
     href: '/services/web-development',
     illustration: '/images/services/web.png',
-    summary: 'Ultra-fast custom web applications, SaaS portals, and headless commerce storefronts.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GraphQL / REST'],
+    summary: 'Fast websites that bring in customers, plus custom web apps and SaaS products built from scratch.',
+    stack: ['Next.js', 'WordPress', 'Shopify', 'MERN'],
     deliverables: [
-      'Custom Web Applications & SaaS Portals',
-      'Headless & Custom eCommerce Storefronts',
-      'Core Web Vitals & Speed Optimization',
-      'API & Third-Party Integrations',
+      'Business Websites You Can Edit Yourself',
+      'Online Stores (Shopify, WooCommerce or Custom)',
+      'Custom Web Apps, Portals & SaaS Products',
+      'Payments, Bookings & Tool Integrations',
+      'Hosting, Domains & Launch Handled',
     ],
   },
   {
     num: '02',
     group: 'engineering',
-    title: 'Cross-Platform Mobile Apps',
+    title: 'Mobile Apps',
     href: '/services/mobile-apps',
     illustration: '/images/services/mobile.png',
-    summary: 'iOS and Android applications engineered with Flutter and React Native.',
-    stack: ['Flutter', 'React Native', 'Swift / Kotlin', 'WebSockets'],
+    summary: 'One app that works on both iPhone and Android, so you pay once instead of twice.',
+    stack: ['React Native', 'Expo', 'iOS', 'Android'],
     deliverables: [
-      'iOS & Android Production Apps',
-      'Offline-First Local DB Sync',
-      'Real-Time Chat & Push Notifications',
-      'App Store & Play Store Publishing',
+      'iPhone & Android From One Codebase',
+      'Push Notifications & Live Updates',
+      'Logins, Payments & In-App Chat',
+      'Built to App Store & Play Store Guidelines',
     ],
   },
   {
     num: '03',
     group: 'experiences',
-    title: 'UI/UX & Interactive Design Systems',
+    title: 'UI/UX Design',
     href: '/services/ui-ux-design',
     illustration: '/images/services/uiux.png',
-    summary: 'Figma design tokens, clickable prototypes, and accessible user journeys.',
-    stack: ['Figma', 'Design Tokens', 'WCAG AA', 'Prototyping'],
+    summary: 'Screens that feel obvious to use, designed and tested with you before any code is written.',
+    stack: ['Figma', 'Prototypes', 'Brand Styling'],
     deliverables: [
-      'Component Libraries & Design Tokens',
-      'User Journey & UX Wireframing',
-      'Interactive Clickable Prototypes',
-      'Developer-Ready Handoff Specs',
+      'Website & App Screen Design',
+      'Clickable Previews Before We Build',
+      'Redesigns of Outdated Sites',
+      'Consistent Look Across Every Page',
     ],
   },
   {
     num: '04',
-    group: 'growth',
-    title: 'Cloud Infrastructure & DevOps',
-    href: '/services/cloud-devops',
-    illustration: '/images/services/cloud.png',
-    summary: 'Automated CI/CD pipelines, Docker clusters, and resilient cloud hosting.',
-    stack: ['AWS', 'Vercel', 'Docker', 'GitHub Actions', 'PostgreSQL'],
+    group: 'intelligent',
+    title: 'AI & Automation',
+    href: '/services/ai-solutions',
+    illustration: '/images/services/ai.png',
+    summary: 'Chatbots and automations that answer customers and handle repetitive work, so your team doesn’t have to.',
+    stack: ['OpenAI / Claude', 'Chatbots', 'Automation'],
     deliverables: [
-      'Zero-Downtime CI/CD Pipelines',
-      'Docker Containerization & Edge Caching',
-      'Database Clustering & Backups',
-      'Error Telemetry & Monitoring',
+      'AI Chatbots for Your Website & WhatsApp',
+      'Automated Lead Sorting & Follow-Ups',
+      'Reports & Data Entry on Autopilot',
+      'AI That Knows Your Business Documents',
     ],
   },
   {
     num: '05',
-    group: 'intelligent',
-    title: 'AI & Workflow Automation',
-    href: '/services/ai-solutions',
-    illustration: '/images/services/ai.png',
-    summary: 'Custom LLM pipelines, RAG vector search, and autonomous business agents.',
-    stack: ['OpenAI / Claude', 'LangChain', 'PGVector', 'Python / Node'],
-    deliverables: [
-      'Custom RAG & Vector Search Pipelines',
-      'Autonomous Workflow Agents',
-      'Document & Data Ingestion',
-      'CRM & Support Automation',
-    ],
-  },
-  {
-    num: '06',
     group: 'growth',
-    title: 'Technical SEO & Digital Growth',
+    title: 'SEO & Lead Generation',
     href: '/services/seo-growth',
     illustration: '/images/services/seo.png',
-    summary: 'Structural SEO, schema architecture, and high-converting funnel engineering.',
-    stack: ['Technical SEO', 'Schema.org', 'Core Web Vitals', 'Analytics'],
+    summary: 'Get found on Google and turn more visitors into enquiries.',
+    stack: ['SEO', 'Google Search', 'Analytics'],
     deliverables: [
-      'Technical & Structural SEO Audits',
-      'Programmatic Schema Markup',
-      'Conversion Funnel Engineering',
-      'Attribution & Analytics Setup',
+      'SEO Health Check & Fixes',
+      'Rank for Local & Industry Searches',
+      'Landing Pages That Get Enquiries',
+      'Simple Reports on What’s Working',
     ],
   },
 ];
 
 const TECH_MATRIX = [
-  { name: 'Next.js & React', cat: 'Frontend', note: 'SSR, App Router, Server Actions' },
-  { name: 'TypeScript', cat: 'Language', note: 'End-to-end type safety' },
-  { name: 'Tailwind CSS', cat: 'Styling', note: 'Tokenized editorial systems' },
-  { name: 'GSAP & ScrollTrigger', cat: 'Motion', note: 'Choreographed scroll & Flip' },
-  { name: 'Flutter & React Native', cat: 'Mobile', note: 'Cross-platform iOS & Android' },
-  { name: 'Node.js & NestJS', cat: 'Backend', note: 'Low-latency APIs & queues' },
-  { name: 'PostgreSQL & Prisma', cat: 'Database', note: 'Relational schemas & migrations' },
-  { name: 'AWS, Docker & Vercel', cat: 'Cloud', note: 'Edge networks & CI/CD' },
-  { name: 'OpenAI, Claude & PGVector', cat: 'AI', note: 'RAG & multi-agent workflows' },
-  { name: 'Figma', cat: 'Design', note: 'Auto-layout & design tokens' },
+  { name: 'Next.js & React', cat: 'Websites', note: 'Fast, custom websites & web apps' },
+  { name: 'WordPress & Shopify', cat: 'Websites', note: 'Sites & stores you can edit yourself' },
+  { name: 'MERN Stack', cat: 'Web Apps', note: 'Custom apps & SaaS products' },
+  { name: 'TypeScript', cat: 'Code', note: 'Fewer bugs, easier upkeep' },
+  { name: 'React Native', cat: 'Mobile', note: 'One app for iPhone & Android' },
+  { name: 'Node.js', cat: 'Backend', note: 'Logins, payments & business logic' },
+  { name: 'PostgreSQL & MongoDB', cat: 'Database', note: 'Keeps your data safe & organised' },
+  { name: 'Vercel & AWS', cat: 'Hosting', note: 'Domains, SSL & launch' },
+  { name: 'OpenAI & Claude', cat: 'AI', note: 'Chatbots & automations' },
+  { name: 'Figma', cat: 'Design', note: 'Screen designs & clickable previews' },
 ];
 
 export default function ServicesPage() {
@@ -141,22 +127,22 @@ export default function ServicesPage() {
       />
 
       {/* 1. Services Hero — Shared HeroFrame */}
-      <HeroFrame bgImage="/images/hero-services-real.jpg" bgAlt="Senior software engineer working at dark studio desk">
+      <HeroFrame bgImage="/images/hero-services-real.jpg" bgAlt="Developer working on a client project">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] block mb-4">
-          Capability Directory
+          Our Services
         </span>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.02]">
               Everything we{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--accent-orange)]">
-                architect, design &amp; ship.
+                design &amp; build.
               </span>
             </h1>
           </div>
           <div className="lg:col-span-4">
             <p className="text-base text-[var(--text-muted)] leading-relaxed">
-              From initial system blueprints to production AI agents and cloud infrastructure—organized into focused engineering disciplines.
+              Websites, mobile apps, AI automations and SEO. Pick what you need, or tell us the problem and we’ll suggest the right fit.
             </p>
           </div>
         </div>
@@ -293,7 +279,7 @@ export default function ServicesPage() {
                     onClick={(e) => e.stopPropagation()}
                     className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--text-ink)] hover:text-[var(--accent-orange)] transition-colors"
                   >
-                    <span>Inspect Discipline</span>
+                    <span>Learn More</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
 
@@ -324,7 +310,7 @@ export default function ServicesPage() {
               Production Stack
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold">
-              Tools we trust in production.
+              Proven tools, picked to fit your project.
             </h2>
           </div>
 

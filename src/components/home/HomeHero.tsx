@@ -17,7 +17,7 @@ const CAPABILITIES = [
   { label: 'Web', href: '/services/web-development' },
   { label: 'Mobile', href: '/services/mobile-apps' },
   { label: 'AI Systems', href: '/services/ai-solutions' },
-  { label: 'Cloud', href: '/services/cloud-devops' },
+  { label: 'SEO', href: '/services/seo-growth' },
   { label: 'UI/UX', href: '/services/ui-ux-design' },
 ];
 

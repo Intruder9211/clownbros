@@ -11,59 +11,57 @@ import ClientsPartners from '@/components/home/ClientsPartners';
 const VALUES = [
   {
     num: '01',
-    title: 'Engineering Craftsmanship',
-    desc: 'Type-safe, modular architectures and strict code standards—zero brittle templates or unmaintainable shortcuts.',
+    title: 'Built Properly',
+    desc: 'No cheap templates or shortcuts that break later. We build things that keep working and are easy to grow.',
     img: '/images/about/craftsmanship.png',
     gradient: 'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s2) 50%, var(--bg-s3) 100%)',
   },
   {
     num: '02',
-    title: 'Complete Transparency',
-    desc: 'Direct staging links, open GitHub repositories, daily commits, and clear milestone sign-offs at every step.',
+    title: 'Always in the Loop',
+    desc: 'A live preview link, regular updates and your sign-off at each stage. You always know where things stand.',
     img: '/images/about/transparency.png',
     gradient: 'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s4) 55%, var(--bg-s2) 100%)',
   },
   {
     num: '03',
-    title: '100% Asset Ownership',
-    desc: 'You own all source code, Figma design files, cloud accounts, and intellectual property from minute one.',
+    title: 'You Own Everything',
+    desc: 'Code, designs, domain and accounts. All of it is yours from day one.',
     img: '/images/about/ownership.png',
     gradient: 'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s5) 55%, var(--bg-s4) 100%)',
   },
   {
     num: '04',
-    title: 'Sub-Second Speed',
-    desc: 'Core Web Vitals at the forefront—fast initial paint, edge caching, and responsive layouts across devices.',
+    title: 'Fast on Every Device',
+    desc: 'Pages that load quickly and look right on phones, tablets and laptops.',
     img: '/images/about/speed.png',
     gradient: 'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s3) 55%, var(--bg-s6) 100%)',
   },
   {
     num: '05',
-    title: 'Outcome-Driven Execution',
-    desc: 'We measure success by software reliability, user adoption, and tangible business capability.',
+    title: 'Results Over Looks',
+    desc: 'A pretty site is not the goal. More customers, less manual work and happy users are.',
     img: '/images/about/outcome.png',
     gradient: 'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s6) 55%, var(--bg-s2) 100%)',
   },
   {
     num: '06',
-    title: 'Dedicated Post-Launch Care',
-    desc: 'Every launch includes a 30-day bug warranty, direct engineering communication, and clean documentation.',
+    title: 'We Stick Around',
+    desc: 'Any bugs in the first 30 days are fixed free, and you can always reach the people who built it.',
     img: '/images/about/care.png',
     gradient: 'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s4) 50%, var(--bg-s5) 100%)',
   },
 ];
 
 const SECTORS = [
-  'High-Growth Startups',
-  'SaaS Platforms',
-  'Headless E-Commerce',
-  'FinTech & Tooling',
-  'Healthcare & Telehealth',
-  'Consulting & Studios',
-  'Modern SMBs',
-  'Direct-to-Consumer Brands',
-  'Education Platforms',
-  'Creator & Media Brands',
+  'Travel & Transport',
+  'Manufacturing',
+  'Printing & Supply',
+  'Local Businesses',
+  'Online Stores',
+  'Startups & Founders',
+  'SaaS Products',
+  'Service Businesses',
 ];
 
 export default function AboutPage() {
@@ -72,22 +70,22 @@ export default function AboutPage() {
   return (
     <main>
       {/* Editorial Studio Hero */}
-      <HeroFrame bgImage="/images/hero-about-real.jpg" bgAlt="ClownBros engineering team collaborating in studio">
+      <HeroFrame bgImage="/images/hero-about-real.jpg" bgAlt="ClownBros team working together">
         <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
           About ClownBros
         </span>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
-              Playful brand.{' '}
+              Fun name.{' '}
               <span className="font-serif-editorial italic font-normal text-[#F15A3B]">
-                Serious engineering.
+                Serious work.
               </span>
             </h1>
           </div>
           <div className="lg:col-span-4">
             <p className="text-base text-[#6B6A65] leading-relaxed">
-              We are an independent creative engineering studio built by builders, not salespeople. We eliminate agency bloat and ship software that lasts.
+              We’re a team of builders, not salespeople. We make websites, apps and AI tools for businesses that want to grow, without the big-agency price tag or runaround.
             </p>
           </div>
         </div>
@@ -102,13 +100,13 @@ export default function AboutPage() {
                 Why ClownBros Exists
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.1]">
-                Unconventional name. Uncompromising standards.
+                A funny name. A serious commitment to your business.
               </h2>
             </div>
             <div className="overflow-hidden rounded-2xl border border-white/10">
               <Image
                 src="/images/studio-ai-automation.jpg"
-                alt="3D AI automation and compute pipeline architecture at ClownBros"
+                alt="Illustration of how ClownBros builds projects"
                 width={1024}
                 height={576}
                 loading="lazy"
@@ -119,14 +117,14 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-7 space-y-6 text-base sm:text-lg text-[#9E9B93] leading-relaxed">
             <p className="font-serif-editorial text-2xl sm:text-3xl text-[#F2EFE7] leading-snug">
-              &ldquo;Most agencies take themselves too seriously in pitch decks and not seriously enough in the codebase. We flip that.&rdquo;
+              &ldquo;Most agencies are serious in their sales pitch and careless in the work. We do it the other way round.&rdquo;
             </p>
             <p>
-              We build our own proprietary products—The ClownFounder, ClownMart, ClownEaser, and ClownKosh—alongside client software. That means every architecture decision we recommend to a partner has already been battle-tested in our own lab.
+              We’ve built for travel companies, manufacturers and print businesses, so every recommendation we make comes from real projects with real customers, not theory.
             </p>
             <div className="pt-4 flex flex-wrap gap-3">
               <Link href="/case-studies" className="btn-studio-accent !py-2.5 !px-5 !text-xs">
-                Inspect Our Products <ArrowUpRight className="w-3.5 h-3.5" />
+                See Our Client Work <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <Link href="/process" className="btn-studio-outline-dark !py-2.5 !px-5 !text-xs">
                 How We Deliver <ArrowUpRight className="w-3.5 h-3.5" />
@@ -144,10 +142,10 @@ export default function AboutPage() {
         <div className="studio-container">
           <div className="mb-12">
             <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-3">
-              Operating Principles
+              How We Work
             </span>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold">
-              Six commitments on every engagement.
+              Six promises on every project.
             </h2>
           </div>
 
@@ -218,7 +216,7 @@ export default function AboutPage() {
       >
         <div className="studio-container">
           <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#6B6A65] block mb-6">
-            Teams We Build For
+            Who We Work With
           </span>
           <div className="flex flex-wrap gap-2.5">
             {SECTORS.map((s) => (

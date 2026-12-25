@@ -4,23 +4,26 @@ import React, { useState } from 'react';
 import { ArrowUpRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import HeroAmbientBg from '@/components/HeroAmbientBg';
 import { DarkHeroBackdrop } from '@/components/HeroFrame';
+import { BUDGET_RANGES, type BudgetCurrency } from '@/lib/budgets';
 
 const PROJECT_TYPES = [
-  'Web Development',
+  'Website',
+  'Web App / SaaS',
   'Mobile App',
   'UI/UX Design',
-  'Cloud & DevOps',
-  'AI Solutions',
-  'SEO & Growth',
+  'AI & Automation',
+  'SEO & Leads',
+  'Data & Reporting',
+  'Not Sure Yet',
 ];
 
-const BUDGET_RANGES = ['$2k – $5k', '$5k – $15k', '$15k – $35k', '$35k+'];
 const TIMELINES = ['Urgent (2–4 weeks)', 'Standard (4–8 weeks)', 'Full Build (8–12+ weeks)', 'Flexible'];
 
 export default function ContactPage() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [projectTypes, setProjectTypes] = useState<string[]>([]);
   const [budget, setBudget] = useState('');
+  const [currency, setCurrency] = useState<BudgetCurrency>('INR');
   const [timeline, setTimeline] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -75,7 +78,7 @@ export default function ContactPage() {
         setStatus({
           type: 'success',
           message:
-            'Project brief received. Our senior engineers will review your scope and reply within 24 hours.',
+            'Got it, thanks! We’ll read your message and get back to you within 24 hours.',
         });
         setFormData({ name: '', email: '', company: '', phone: '', details: '' });
         setProjectTypes([]);
@@ -111,22 +114,22 @@ export default function ContactPage() {
             style={{ backgroundColor: '#171817' }}
             className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
           >
-            <DarkHeroBackdrop src="/images/hero-contact-brief.jpg" alt="Engineering blueprint and project briefing desk" objectPosition="object-right" />
+            <DarkHeroBackdrop src="/images/hero-contact-brief.jpg" alt="Planning a new project at a desk" objectPosition="object-right" />
             <HeroAmbientBg />
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Editorial Info */}
           <div className="lg:col-span-5 space-y-6">
             <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block">
-              Guided Project Briefing
+              Start a Project
             </span>
             <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.03]">
-              Have a product vision?{' '}
+              Got an idea?{' '}
               <span className="font-serif-editorial italic font-normal text-[#F15A3B]">
-                Let&apos;s engineer it.
+                Let&apos;s build it.
               </span>
             </h1>
             <p className="text-base text-[#6B6A65] leading-relaxed">
-              Walk through a quick 3-step brief. Our engineering leads respond with a concrete architecture approach and milestone roadmap within 24 hours.
+              Answer three quick questions. We’ll reply within 24 hours with honest advice, a rough price and the next steps. No pressure, no jargon.
             </p>
 
             <div className="pt-6 border-t border-white/15 space-y-3 text-sm">
@@ -194,7 +197,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               {step === 1 && (
                 <div className="space-y-5">
-                  <h2 className="font-display text-2xl font-semibold">What are we building?</h2>
+                  <h2 className="font-display text-2xl font-semibold">What do you need?</h2>
                   <div className="flex flex-wrap gap-2.5">
                     {PROJECT_TYPES.map((type) => {
                       const active = projectTypes.includes(type);
@@ -225,9 +228,29 @@ export default function ContactPage() {
               {step === 2 && (
                 <div className="space-y-6">
                   <div>
-                    <h2 className="font-display text-2xl font-semibold mb-3">Estimated Budget</h2>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <h2 className="font-display text-2xl font-semibold">Estimated Budget</h2>
+                      <div className="inline-flex p-1 rounded-full bg-[#171817]/[0.06] border border-[#171817]/10" role="group" aria-label="Currency">
+                        {(['INR', 'USD'] as const).map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            aria-pressed={currency === c}
+                            onClick={() => {
+                              setCurrency(c);
+                              setBudget('');
+                            }}
+                            className={`px-3 py-1 rounded-full font-mono-tech text-[11px] transition-colors ${
+                              currency === c ? 'bg-[#171817] text-[#F2EFE7]' : 'text-[#171817]/70 hover:text-[#171817]'
+                            }`}
+                          >
+                            {c === 'INR' ? '₹ INR' : '$ USD'}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                     <div className="grid grid-cols-2 gap-3">
-                      {BUDGET_RANGES.map((b) => (
+                      {BUDGET_RANGES[currency].map((b) => (
                         <button
                           key={b}
                           type="button"
@@ -277,7 +300,7 @@ export default function ContactPage() {
 
               {step === 3 && (
                 <div className="space-y-4">
-                  <h2 className="font-display text-2xl font-semibold">Your Contact &amp; Brief</h2>
+                  <h2 className="font-display text-2xl font-semibold">Your Details</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
@@ -315,7 +338,7 @@ export default function ContactPage() {
                   <textarea
                     rows={4}
                     required
-                    placeholder="Describe what you're building, core goals, or existing codebase needs *"
+                    placeholder="Tell us about your business and what you want to achieve *"
                     value={formData.details}
                     onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                     className="w-full bg-[#F2EFE7] border border-[#171817]/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#F15A3B] resize-none"
