@@ -220,7 +220,7 @@ export default function Footer() {
                   </a>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2">
+                <div className="mt-4 flex flex-nowrap items-center gap-1">
                   {SOCIALS.map((s) => (
                     <a
                       key={s.label}
@@ -228,9 +228,9 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`ClownBros on ${s.label}`}
-                      className={`footer-bubble w-10 h-10 rounded-full flex items-center justify-center text-[#F2EFE7]/75 ${s.hover}`}
+                      className={`footer-bubble w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-[#F2EFE7]/75 ${s.hover}`}
                     >
-                      <svg viewBox="0 0 24 24" className={`${s.size ?? 'w-4 h-4'} fill-current`} aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className={`${s.size ? 'w-3 h-3' : 'w-3.5 h-3.5'} fill-current`} aria-hidden="true">
                         <path d={s.path} />
                       </svg>
                     </a>
