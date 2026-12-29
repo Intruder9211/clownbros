@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
+import { AI_SERVICES, aiServiceHref } from '@/lib/aiServices';
 import { ArrowUpRight } from 'lucide-react';
 
 interface CapabilityGroup {
@@ -70,6 +71,12 @@ const GROUPS: CapabilityGroup[] = [
         summary: 'Chatbots that answer your customers, and workflows that sort leads, write reports and handle data entry while you sleep.',
         stack: ['OpenAI / Claude', 'Chatbots', 'Workflow Automation'],
       },
+      ...AI_SERVICES.map((s) => ({
+        name: s.title,
+        href: aiServiceHref(s.slug),
+        summary: `${s.short}.`,
+        stack: s.stack.slice(0, 3),
+      })),
     ],
   },
   {
@@ -164,19 +171,24 @@ export default function ServiceDirectory() {
                       </span>
                       <ArrowUpRight className="w-4 h-4 shrink-0 text-[var(--accent-orange)]" />
                     </div>
-                    <p className="mt-1 text-xs text-[var(--text-muted)] leading-relaxed">
-                      {srv.summary}
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {srv.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-ink)]/80"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    {/* Long lists stay compact: a sticky card taller than the screen would hide its last items */}
+                    {group.services.length <= 3 && (
+                      <>
+                        <p className="mt-1 text-xs text-[var(--text-muted)] leading-relaxed">
+                          {srv.summary}
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          {srv.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-ink)]/80"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </Link>
                 ))}
               </div>

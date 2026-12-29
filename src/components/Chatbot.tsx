@@ -55,9 +55,9 @@ const RESPONSES: {
     cta: { text: 'Mobile Apps', link: '/services/mobile-apps' },
   },
   {
-    keywords: ['ai', 'llm', 'agent', 'rag', 'automation'],
+    keywords: ['ai', 'llm', 'agent', 'rag', 'automation', 'chatbot', 'copilot', 'workflow', 'premise', 'fine-tun'],
     answer:
-      'We build AI chatbots that answer your customers 24/7, and automations that sort leads, write reports and handle data entry.',
+      'We build AI chatbots and app assistants, AI data copilots, AI agents and workflows, RAG systems that answer from your documents, and private on-premise AI set up on your own servers.',
     cta: { text: 'AI & Automation', link: '/services/ai-solutions' },
   },
   {

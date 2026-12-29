@@ -103,7 +103,9 @@ const PROJECTS: ProjectItem[] = [
 ];
 
 /** Pause between card transitions, as a fraction of one transition, so each card can be used. */
-const HOLD = 0.6;
+const HOLD = 1;
+/** Cards zoom in from this size as they arrive. */
+const ZOOM_FROM = 0.8;
 /** Timeline position where card `idx` starts to slide in. */
 const slideStart = (idx: number) => HOLD + (idx - 1) * (1 + HOLD);
 
@@ -129,11 +131,22 @@ export default function SelectedWorks() {
         const cards = gsap.utils.toArray<HTMLElement>('.stacked-work-card');
         if (cards.length < 2 || !pinRef.current) return;
 
-        cards.forEach((card, idx) => {
-          if (idx > 0) {
-            gsap.set(card, { yPercent: 118 });
+        // Zooming or resizing across a breakpoint runs this again: without a clean start GSAP adds
+        // the old offset to the new one and leaves cards hanging below the stack.
+        gsap.set(cards, { clearProps: 'transform' });
+        gsap.set(cards, { transformOrigin: '50% 0%' });
+        gsap.set(cards.slice(1), { y: 0, yPercent: 118, scale: ZOOM_FROM });
+
+        // The first card zooms in while the section scrolls into place.
+        gsap.fromTo(
+          cards[0],
+          { scale: ZOOM_FROM },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: pinRef.current, start: 'top 90%', end: startOffset, scrub: true },
           }
-        });
+        );
 
         const tl = gsap.timeline({
           // Stacked cards overlap, so the foreground card comes from the timeline, not from visibility.
@@ -148,39 +161,36 @@ export default function SelectedWorks() {
             pin: true,
             scrub: 0.75,
             anticipatePin: 1,
-            invalidateOnRefresh: true,
           },
         });
 
         cards.forEach((card, idx) => {
           if (idx === 0) return;
           const at = slideStart(idx);
-          tl.to(
-            cards[idx - 1],
-            {
-              scale: 0.965,
-              opacity: 0.88,
-              duration: 1,
-              ease: 'power2.out',
-            },
-            at
-          ).to(
+          // The new card slides up and zooms in, the ones behind it zoom out one step further back.
+          tl.fromTo(
             card,
-            {
-              yPercent: 0,
-              duration: 1,
-              ease: 'power2.out',
-            },
+            { y: 0, yPercent: 118, scale: ZOOM_FROM },
+            { y: 0, yPercent: 0, scale: 1, duration: 1, ease: 'sine.inOut', immediateRender: false },
             at
           );
+          cards.slice(0, idx).forEach((behind, j) => {
+            const depth = idx - j;
+            tl.fromTo(
+              behind,
+              { scale: depth === 1 ? 1 : 0.94 - (depth - 1) * 0.04 },
+              { scale: 0.94 - depth * 0.04, duration: 1, ease: 'sine.inOut', immediateRender: false },
+              at
+            );
+          });
         });
         tl.to({}, { duration: HOLD });
       };
 
       const motion = '(prefers-reduced-motion: no-preference)';
-      mm.add(`${motion} and (min-width: 1024px)`, () => setupStack('top 88px', 440));
-      mm.add(`${motion} and (min-width: 768px) and (max-width: 1023px)`, () => setupStack('top 88px', 380));
-      mm.add(`${motion} and (max-width: 767px)`, () => setupStack('top 80px', 320));
+      mm.add(`${motion} and (min-width: 1024px)`, () => setupStack('top 88px', 600));
+      mm.add(`${motion} and (min-width: 768px) and (max-width: 1023px)`, () => setupStack('top 88px', 520));
+      mm.add(`${motion} and (max-width: 767px)`, () => setupStack('top 80px', 440));
       // Reduced motion: the cards are a normal scrolling list (see the motion-reduce: classes).
       mm.add('(prefers-reduced-motion: reduce)', () => {
         gsap.utils.toArray<HTMLElement>('.stacked-work-card').forEach((card, idx) => {
@@ -195,7 +205,7 @@ export default function SelectedWorks() {
 
       return () => mm.revert();
     },
-    { scope: sectionRef, dependencies: [PROJECTS.length] }
+    { scope: sectionRef }
   );
 
   return (

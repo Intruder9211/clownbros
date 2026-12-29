@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import ContactModal from './ContactModal';
 import { useScrollLock } from '@/lib/useScrollLock';
+import { AI_SERVICES, aiServiceHref } from '@/lib/aiServices';
 
 const SERVICE_CATEGORIES = [
   {
@@ -16,16 +17,17 @@ const SERVICE_CATEGORIES = [
     ],
   },
   {
-    group: 'Apps & AI',
+    group: 'Apps & Growth',
     items: [
       { title: 'Mobile Apps', desc: 'One app for iPhone & Android', href: '/services/mobile-apps' },
-      { title: 'AI & Automation', desc: 'Chatbots & time-saving automations', href: '/services/ai-solutions' },
+      { title: 'SEO & Growth', desc: 'Get found on Google, get more leads', href: '/services/seo-growth' },
     ],
   },
   {
-    group: 'Growth',
+    group: 'AI & Automation',
     items: [
-      { title: 'SEO & Growth', desc: 'Get found on Google, get more leads', href: '/services/seo-growth' },
+      { title: 'All AI Services', desc: 'See everything we do with AI', href: '/services/ai-solutions' },
+      ...AI_SERVICES.map((s) => ({ title: s.title, desc: s.short, href: aiServiceHref(s.slug) })),
     ],
   },
 ];

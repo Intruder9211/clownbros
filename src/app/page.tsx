@@ -5,7 +5,6 @@
  * Client interactivity (modal + GSAP hero animation) is now isolated
  * in <HomeHero> so SSR works for SEO on the main page.
  */
-import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
