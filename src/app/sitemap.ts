@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { AI_SERVICES, aiServiceHref } from '@/lib/aiServices';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://clownbros.com';
 
@@ -52,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...AI_SERVICES.map((s) => ({
+      url: `${BASE_URL}${aiServiceHref(s.slug)}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     {
       url: `${BASE_URL}/services/seo-growth`,
       lastModified: now,

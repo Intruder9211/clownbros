@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ShieldCheck, Code2, GitCommit, Layers, Plus, Minus } from 'lucide-react';
 
 const PRINCIPLES = [

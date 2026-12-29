@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Search, Gauge, FileCode2, BarChart3 } from 'lucide-react';
 import ContactModal from '@/components/ContactModal';

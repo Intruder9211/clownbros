@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ContactModal from '@/components/ContactModal';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
 import TechStackFlow from '@/components/TechStackFlow';
+import { AI_SERVICES, aiServiceHref } from '@/lib/aiServices';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Services' },
@@ -22,7 +23,7 @@ const SERVICES = [
     group: 'experiences',
     title: 'Websites & Web Apps',
     href: '/services/web-development',
-    illustration: '/images/services/web.png',
+    illustration: '/images/services/web.svg',
     summary: 'Fast websites that bring in customers, plus custom web apps and SaaS products built from scratch.',
     stack: ['Next.js', 'WordPress', 'Shopify', 'MERN'],
     deliverables: [
@@ -38,7 +39,7 @@ const SERVICES = [
     group: 'engineering',
     title: 'Mobile Apps',
     href: '/services/mobile-apps',
-    illustration: '/images/services/mobile.png',
+    illustration: '/images/services/mobile.svg',
     summary: 'One app that works on both iPhone and Android, so you pay once instead of twice.',
     stack: ['React Native', 'Expo', 'iOS', 'Android'],
     deliverables: [
@@ -53,7 +54,7 @@ const SERVICES = [
     group: 'experiences',
     title: 'UI/UX Design',
     href: '/services/ui-ux-design',
-    illustration: '/images/services/uiux.png',
+    illustration: '/images/services/uiux.svg',
     summary: 'Screens that feel obvious to use, designed and tested with you before any code is written.',
     stack: ['Figma', 'Prototypes', 'Brand Styling'],
     deliverables: [
@@ -63,27 +64,22 @@ const SERVICES = [
       'Consistent Look Across Every Page',
     ],
   },
-  {
-    num: '04',
+  ...AI_SERVICES.map((s, idx) => ({
+    num: `0${idx + 4}`,
     group: 'intelligent',
-    title: 'AI & Automation',
-    href: '/services/ai-solutions',
-    illustration: '/images/services/ai.png',
-    summary: 'Chatbots and automations that answer customers and handle repetitive work, so your team doesn’t have to.',
-    stack: ['OpenAI / Claude', 'Chatbots', 'Automation'],
-    deliverables: [
-      'AI Chatbots for Your Website & WhatsApp',
-      'Automated Lead Sorting & Follow-Ups',
-      'Reports & Data Entry on Autopilot',
-      'AI That Knows Your Business Documents',
-    ],
-  },
+    title: s.title,
+    href: aiServiceHref(s.slug),
+    illustration: `/images/services/ai/${s.slug}.svg?v=2`,
+    summary: `${s.short}.`,
+    stack: s.stack,
+    deliverables: s.includes.map((item) => item.title),
+  })),
   {
-    num: '05',
+    num: '09',
     group: 'growth',
     title: 'SEO & Lead Generation',
     href: '/services/seo-growth',
-    illustration: '/images/services/seo.png',
+    illustration: '/images/services/seo.svg',
     summary: 'Get found on Google and turn more visitors into enquiries.',
     stack: ['SEO', 'Google Search', 'Analytics'],
     deliverables: [

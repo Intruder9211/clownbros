@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ContactModal from '@/components/ContactModal';
 import StudioCTA from '@/components/StudioCTA';
 import HeroAmbientBg from '@/components/HeroAmbientBg';
 import { DarkHeroBackdrop } from '@/components/HeroFrame';
+import { AI_SERVICES, aiServiceHref } from '@/lib/aiServices';
 
 const WORKFLOW = [
   {
@@ -102,6 +103,30 @@ export default function AISolutionsPage() {
             </div>
           </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ backgroundColor: 'var(--bg-s1)' }} className="text-[var(--text-ink)] py-16 sm:py-24">
+        <div className="studio-container">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] block mb-2">
+            AI Services
+          </span>
+          <h2 className="font-display text-2xl sm:text-4xl font-semibold mb-8">Pick what you need help with</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {AI_SERVICES.map((service) => (
+              <Link
+                key={service.slug}
+                href={aiServiceHref(service.slug)}
+                className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-s2)] border border-[var(--border-hairline)] hover:border-[var(--accent-orange)] transition-colors"
+              >
+                <h3 className="font-display text-lg sm:text-xl font-semibold flex items-start justify-between gap-3">
+                  {service.title}
+                  <ArrowUpRight className="w-4 h-4 mt-1.5 shrink-0" />
+                </h3>
+                <p className="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{service.short}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

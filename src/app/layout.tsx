@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import SocialSidebar from "@/components/SocialSidebar";
 import GlobalClock from "@/components/GlobalClock";
 import SmoothScroll from "@/components/SmoothScroll";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import Preloader from "@/components/Preloader";
 
@@ -83,18 +82,16 @@ export default async function RootLayout({
       <body className="bg-[var(--bg-paper)] text-[var(--text-ink)] antialiased selection:bg-[var(--accent-orange)] selection:text-[#F2EFE7]"
         suppressHydrationWarning
       >
-        <ThemeProvider>
-          <Preloader />
-          <SmoothScroll>
-            <Navigation />
-            {children}
-            <SocialSidebar />
-            <Chatbot />
-            <GlobalClock />
-            <Footer />
-            <MobileBottomNav />
-          </SmoothScroll>
-        </ThemeProvider>
+        <Preloader />
+        <SmoothScroll>
+          <Navigation />
+          {children}
+          <SocialSidebar />
+          <Chatbot />
+          <GlobalClock />
+          <Footer />
+          <MobileBottomNav />
+        </SmoothScroll>
       </body>
     </html>
   );

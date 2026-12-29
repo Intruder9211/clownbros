@@ -1,7 +1,19 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import { Mail, MessageCircle, Share2, X } from 'lucide-react';
+
+const CreatureCompanion = dynamic(() => import('./CreatureCompanion'), { ssr: false });
+
+// 1280px is where the share button below appears (xl:block); without it the creature has no target
+const CREATURE_QUERY =
+  '(min-width: 1280px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const subscribeCreature = (onChange: () => void) => {
+  const mq = window.matchMedia(CREATURE_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
 
 const LINKS = [
   {
@@ -78,6 +90,11 @@ export default function SocialSidebar() {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const RADIUS = 96;
+  const showCreature = useSyncExternalStore(
+    subscribeCreature,
+    () => window.matchMedia(CREATURE_QUERY).matches,
+    () => false
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -96,62 +113,65 @@ export default function SocialSidebar() {
   }, [open]);
 
   return (
-    <aside
-      aria-label="Studio Social Links"
-      className="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden xl:block"
-    >
-      <div ref={wrapRef} className="relative w-14 h-14">
-        {/* Soft half-ring the icons sit on */}
-        <span
-          aria-hidden="true"
-          className={`social-radial-ring absolute left-1/2 top-1/2 rounded-full pointer-events-none ${open ? 'is-open' : ''}`}
-          style={{ width: RADIUS * 2, height: RADIUS * 2 }}
-        />
+    <>
+      <aside
+        aria-label="Studio Social Links"
+        className="fixed right-5 top-1/2 -translate-y-1/2 z-30 hidden xl:block"
+      >
+        <div ref={wrapRef} className="relative w-14 h-14">
+          {/* Soft half-ring the icons sit on */}
+          <span
+            aria-hidden="true"
+            className={`social-radial-ring absolute left-1/2 top-1/2 rounded-full pointer-events-none ${open ? 'is-open' : ''}`}
+            style={{ width: RADIUS * 2, height: RADIUS * 2 }}
+          />
 
-        {LINKS.map((item, i) => {
-          // Fan out over the left half-circle (top → left → bottom), away from the screen edge
-          const deg = -90 - (180 / (LINKS.length - 1)) * i;
-          const rad = (deg * Math.PI) / 180;
-          const x = Math.cos(rad) * RADIUS;
-          const y = Math.sin(rad) * RADIUS;
-          return (
-            <a
-              key={item.id}
-              href={item.href}
-              target={item.id === 'email' ? undefined : '_blank'}
-              rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
-              aria-label={item.label}
-              title={item.label}
-              tabIndex={open ? 0 : -1}
-              aria-hidden={!open}
-              style={{
-                transform: open
-                  ? `translate(-50%, -50%) translate(${x}px, ${y}px) scale(1)`
-                  : 'translate(-50%, -50%) scale(0.3)',
-                opacity: open ? 1 : 0,
-                transitionDelay: open ? `${i * 40}ms` : `${(LINKS.length - i) * 20}ms`,
-              }}
-              className={`social-radial-item absolute left-1/2 top-1/2 w-11 h-11 rounded-full flex items-center justify-center text-[#171817]/75 ${
-                open ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              {item.renderIcon()}
-            </a>
-          );
-        })}
+          {LINKS.map((item, i) => {
+            // Fan out over the left half-circle (top → left → bottom), away from the screen edge
+            const deg = -90 - (180 / (LINKS.length - 1)) * i;
+            const rad = (deg * Math.PI) / 180;
+            const x = Math.cos(rad) * RADIUS;
+            const y = Math.sin(rad) * RADIUS;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                target={item.id === 'email' ? undefined : '_blank'}
+                rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
+                aria-label={item.label}
+                title={item.label}
+                tabIndex={open ? 0 : -1}
+                aria-hidden={!open}
+                style={{
+                  transform: open
+                    ? `translate(-50%, -50%) translate(${x}px, ${y}px) scale(1)`
+                    : 'translate(-50%, -50%) scale(0.3)',
+                  opacity: open ? 1 : 0,
+                  transitionDelay: open ? `${i * 40}ms` : `${(LINKS.length - i) * 20}ms`,
+                }}
+                className={`social-radial-item absolute left-1/2 top-1/2 w-11 h-11 rounded-full flex items-center justify-center text-[#171817]/75 ${
+                  open ? 'pointer-events-auto' : 'pointer-events-none'
+                }`}
+              >
+                {item.renderIcon()}
+              </a>
+            );
+          })}
 
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-label={open ? 'Hide social links' : 'Show social links'}
-          className={`social-radial-core absolute inset-0 rounded-full flex items-center justify-center text-[#F2EFE7] ${open ? 'is-open' : ''}`}
-        >
-          <span className={`transition-transform duration-300 ${open ? 'rotate-90' : ''}`}>
-            {open ? <X className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
-          </span>
-        </button>
-      </div>
-    </aside>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-label={open ? 'Hide social links' : 'Show social links'}
+            className={`social-radial-core absolute inset-0 rounded-full flex items-center justify-center text-[#F2EFE7] ${open ? 'is-open' : ''}`}
+          >
+            <span className={`transition-transform duration-300 ${open ? 'rotate-90' : ''}`}>
+              {open ? <X className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
+            </span>
+          </button>
+        </div>
+      </aside>
+      {showCreature && <CreatureCompanion targetRef={wrapRef} paused={open} />}
+    </>
   );
 }

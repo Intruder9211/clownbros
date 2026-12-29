@@ -201,33 +201,9 @@ export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
-export function isValidHttpUrl(value: string): boolean {
-  if (!value || value.length > 500) return false;
-  try {
-    const parsed = new URL(value);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
 export function isValidPhone(phone: string): boolean {
   if (!phone) return false;
   if (phone === 'Not provided') return true;
   if (phone.length < 5 || phone.length > 32) return false;
   return /^[+\d\s().-]+$/.test(phone);
-}
-
-/**
- * Generates a cryptographically secure random ID string.
- * Use this instead of Math.random() for any user-facing reference IDs.
- */
-export function generateSecureId(prefix = '', length = 8): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(length));
-  const hex = Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('')
-    .toUpperCase()
-    .slice(0, length);
-  return prefix ? `${prefix}-${hex}` : hex;
 }

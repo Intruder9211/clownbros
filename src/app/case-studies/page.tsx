@@ -1,13 +1,16 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { Flip } from '@/lib/gsap';
+import { Flip } from 'gsap/Flip';
+import { gsap } from '@/lib/gsap';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
 import TechStackFlow from '@/components/TechStackFlow';
 import ClientsPartners from '@/components/home/ClientsPartners';
 import { useScrollLock } from '@/lib/useScrollLock';
+
+gsap.registerPlugin(Flip);
 
 const CARD_GRADIENTS = [
   'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s2) 55%, var(--bg-s3) 100%)',
