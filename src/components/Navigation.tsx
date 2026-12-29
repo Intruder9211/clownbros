@@ -60,6 +60,13 @@ export default function Navigation() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
+      // Selected Works sizes its cards to sit below the navbar, so keep it visible there
+      const works = document.getElementById('selected-works')?.getBoundingClientRect();
+      if (works && works.top < 160 && works.bottom > 160) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
       // Hide when scrolling down past the hero, reveal on any upward scroll
       if (Math.abs(y - lastY) > 6) {
         setHidden(y > lastY && y > 320);
