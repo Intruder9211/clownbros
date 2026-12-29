@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import NeuralCore from '@/components/NeuralCore';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import ContactModal from './ContactModal';
@@ -273,7 +274,42 @@ export default function Navigation() {
                 >
                   <div className="bg-[var(--bg-ink)] text-[#F2EFE7] border border-white/15 rounded-2xl p-6 shadow-2xl">
                     <div className="grid grid-cols-3 gap-6">
-                      {SERVICE_CATEGORIES.map((cat) => (
+                      <div className="col-span-2 flex flex-col justify-between gap-5">
+                        <div className="grid grid-cols-2 gap-6">
+                          {SERVICE_CATEGORIES.slice(0, 2).map((cat) => (
+                            <div key={cat.group}>
+                              <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#9E9B93] mb-3 pb-2 border-b border-white/10">
+                                {cat.group}
+                              </div>
+                              <div className="flex flex-col gap-2">
+                                {cat.items.map((item) => (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setActiveDropdown(null)}
+                                    aria-current={pathname === item.href ? 'page' : undefined}
+                                    className={`group block p-2 -mx-2 rounded-lg hover:bg-white/8 transition-colors ${
+                                      pathname === item.href ? 'bg-white/8' : ''
+                                    }`}
+                                  >
+                                    <div className="font-display text-sm font-medium text-[#F2EFE7] group-hover:text-[var(--accent-orange)] flex items-center justify-between">
+                                      {item.title}
+                                      <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                                    </div>
+                                    <p className="text-xs text-[#9E9B93] mt-0.5 leading-snug">
+                                      {item.desc}
+                                    </p>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <NeuralCore />
+                      </div>
+
+                      {SERVICE_CATEGORIES.slice(2).map((cat) => (
                         <div key={cat.group}>
                           <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#9E9B93] mb-3 pb-2 border-b border-white/10">
                             {cat.group}

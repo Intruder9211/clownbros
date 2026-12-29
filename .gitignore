@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal / internal markdown docs
+AGENTS.md
+CLAUDE.md
+SECURITY_AUDIT_REPORT.md
+SECURITY_CHECKLIST.md
+steps.md
