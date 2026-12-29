@@ -6,18 +6,10 @@ import { Flip } from 'gsap/Flip';
 import { gsap } from '@/lib/gsap';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
-import TechStackFlow from '@/components/TechStackFlow';
 import ClientsPartners from '@/components/home/ClientsPartners';
 import { useScrollLock } from '@/lib/useScrollLock';
 
 gsap.registerPlugin(Flip);
-
-const CARD_GRADIENTS = [
-  'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s2) 55%, var(--bg-s3) 100%)',
-  'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s4) 60%, var(--bg-s2) 100%)',
-  'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s5) 55%, var(--bg-s6) 100%)',
-  'linear-gradient(155deg, var(--bg-s1) 0%, var(--bg-s6) 55%, var(--bg-s4) 100%)',
-];
 
 interface CaseStudy {
   id: string;
