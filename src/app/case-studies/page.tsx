@@ -318,7 +318,7 @@ export default function CaseStudiesPage() {
 
               {/* Tag Pills */}
               <div className="px-1 flex flex-wrap gap-1.5">
-                {(study.stack ?? []).slice(0, 3).map((tech) => (
+                {study.techStack.slice(0, 3).map((tech) => (
                   <span
                     key={tech}
                     style={{
