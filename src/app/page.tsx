@@ -6,7 +6,7 @@
  * in <HomeHero> so SSR works for SEO on the main page.
  */
 import Link from 'next/link';
-import Image from 'next/image';
+import IsometricArchitecture from '@/components/IsometricArchitecture';
 import { ArrowUpRight } from 'lucide-react';
 import HomeHero from '@/components/home/HomeHero';
 import ProofSection from '@/components/home/ProofSection';
@@ -60,15 +60,7 @@ export default function Home() {
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-s1)] shadow-sm">
-                <Image
-                  src="/images/studio-architecture-hero.jpg"
-                  alt="Illustration of a website being planned and built"
-                  width={1200}
-                  height={675}
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="w-full h-auto object-cover"
-                />
+                <IsometricArchitecture />
               </div>
             </div>
 

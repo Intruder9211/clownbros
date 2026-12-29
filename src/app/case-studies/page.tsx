@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
@@ -212,12 +212,60 @@ export default function CaseStudiesPage() {
         style={{ backgroundColor: 'var(--bg-s3)' }}
         className="text-[var(--text-ink)] py-16 sm:py-24"
       >
+        <style>{`
+          .cb-case-card {
+            --_accent: var(--card-accent, #FF3B00);
+            --_radius: 36px;
+            --_padding: 16px;
+            --_inner-radius: calc(var(--_radius) - var(--_padding));
+            --_cat-radius: 16px;
+          }
+          .cb-case-notch {
+            border-bottom-right-radius: var(--_cat-radius);
+          }
+          .cb-case-notch::before,
+          .cb-case-notch::after {
+            content: "";
+            position: absolute;
+            width: var(--_cat-radius);
+            height: var(--_cat-radius);
+            background-color: inherit;
+            mask-image: radial-gradient(
+              circle at 100% 100%,
+              transparent var(--_cat-radius),
+              red calc(var(--_cat-radius) + 1px)
+            );
+            -webkit-mask-image: radial-gradient(
+              circle at 100% 100%,
+              transparent var(--_cat-radius),
+              red calc(var(--_cat-radius) + 1px)
+            );
+          }
+          .cb-case-notch::before {
+            top: 0;
+            left: 100%;
+          }
+          .cb-case-notch::after {
+            top: 100%;
+            left: 0;
+          }
+          .cb-thumb-color {
+            clip-path: inset(100% round var(--_inner-radius));
+            transition: clip-path 380ms cubic-bezier(0.19, 1, 0.22, 1);
+          }
+          .cb-case-card:hover .cb-thumb-color,
+          .cb-case-card:focus-within .cb-thumb-color {
+            clip-path: inset(0 round var(--_inner-radius));
+          }
+        `}</style>
         <div
           ref={gridRef}
           onMouseLeave={() => setHoveredCardId(null)}
-          className="studio-container grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
+          className="studio-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
         >
           {filtered.map((study, cardIdx) => {
+            const accentPalette = ['#FF3B00', '#2563EB', '#0F766E', '#D97706'];
+            const accent = accentPalette[cardIdx % accentPalette.length];
             const isCardActive = hoveredCardId === study.id;
             return (
             <article
@@ -230,92 +278,81 @@ export default function CaseStudiesPage() {
                   setHoveredCardId(null);
                 }
               }}
-              onClick={() => setHoveredCardId(isCardActive ? null : study.id)}
-              style={{ background: CARD_GRADIENTS[cardIdx % CARD_GRADIENTS.length] }}
-              className={`group case-card relative overflow-hidden p-6 sm:p-10 rounded-[26px] border shadow-sm transition-all duration-300 ease-out focus:outline-none flex flex-col justify-between gap-8 ${
-                isCardActive
-                  ? '-translate-y-1 shadow-xl border-[var(--accent-orange)]/55'
-                  : 'border-[var(--border-hairline)]'
+              onClick={() => setActiveStudy(study)}
+              style={{ ['--card-accent' as string]: accent }}
+              className={`cb-case-card group case-card relative bg-white text-[#18181B] p-4 rounded-[36px] shadow-[0_20px_40px_-14px_rgba(0,0,0,0.18)] border transition-all duration-300 ease-out focus:outline-none flex flex-col justify-between gap-4 cursor-pointer ${
+                isCardActive ? '-translate-y-1.5 border-black/15' : 'border-black/5'
               }`}
             >
-              {/* Hover / Tap-Only Background Image + Dark Overlay */}
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-all duration-500 ease-out ${
-                  isCardActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
-                }`}
-              >
-                <img
-                  src={study.bgIllustration}
-                  alt=""
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-[#171817]/82 backdrop-blur-[2px]" />
+              {/* Top Image Stack with Inverted-Corner Category Notch */}
+              <div className="relative">
+                <div className="relative overflow-hidden rounded-[20px] aspect-[4/3] bg-[#EAE6DF]">
+                  <img
+                    src={study.bgIllustration}
+                    alt={study.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover grayscale brightness-90"
+                  />
+                  <img
+                    src={study.bgIllustration}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="cb-thumb-color absolute inset-0 w-full h-full object-cover"
+                  />
+                </div>
+                <span className="cb-case-notch absolute top-0 left-0 z-10 bg-white px-4 py-2 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#18181B] drop-shadow-[4px_4px_4px_rgba(0,0,0,0.08)]">
+                  {study.category}
+                </span>
               </div>
 
-              <div className="relative z-10">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                  <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--accent-orange)]">
-                    {study.category} {'//'} {study.highlight}
-                  </span>
-                  <span
-                    className={`font-mono-tech text-[10px] px-2.5 py-0.5 rounded-full border transition-colors duration-300 ${
-                      isCardActive
-                        ? 'bg-white/15 border-white/25 text-[#F2EFE7]'
-                        : 'bg-white/60 border-[var(--border-hairline)] text-[var(--text-muted)]'
-                    }`}
-                  >
-                    {study.origin}
-                  </span>
-                </div>
-                <h2
-                  className={`font-display text-2xl sm:text-3xl font-semibold leading-tight transition-colors duration-300 ${
-                    isCardActive ? 'text-[#F2EFE7]' : 'text-[var(--text-ink)]'
-                  }`}
-                >
+              {/* Title + Accent Pill Badge */}
+              <div className="px-1 flex items-center justify-between gap-3">
+                <h2 className="font-display text-xl font-bold leading-tight text-[#18181B] line-clamp-1">
                   {study.title}
                 </h2>
-                <p
-                  className={`mt-3 text-sm sm:text-base leading-relaxed transition-colors duration-300 ${
-                    isCardActive ? 'text-[#F2EFE7]/85' : 'text-[var(--text-muted)]'
-                  }`}
+                <span
+                  style={{ backgroundColor: accent }}
+                  className="shrink-0 px-3 py-1 rounded-full text-white font-mono-tech text-[11px] font-semibold"
                 >
-                  {study.summary}
-                </p>
+                  {study.highlight}
+                </span>
               </div>
 
-              <div className="relative z-10 space-y-6">
-                <TechStackFlow label="Architecture Stack" items={study.techStack} />
-                <div
-                  className={`flex flex-wrap items-center gap-3 pt-4 border-t transition-colors duration-300 ${
-                    isCardActive ? 'border-white/15' : 'border-[var(--border-hairline)]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveStudy(study);
+              {/* Description */}
+              <p className="px-1 text-sm text-[#52525B] leading-relaxed line-clamp-3">
+                {study.summary}
+              </p>
+
+              {/* Tag Pills */}
+              <div className="px-1 flex flex-wrap gap-1.5">
+                {(study.stack ?? []).slice(0, 3).map((tech) => (
+                  <span
+                    key={tech}
+                    style={{
+                      backgroundColor: `${accent}18`,
+                      color: accent,
                     }}
-                    className={`${isCardActive ? 'btn-studio-accent' : 'btn-studio-primary'} !py-2.5 !px-5 !text-xs`}
+                    className="px-2.5 py-1 rounded-full font-mono-tech text-[11px] font-medium"
                   >
-                    Read Architecture
-                  </button>
-                  {study.liveUrl && (
-                    <a
-                      href={study.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className={`${isCardActive ? 'btn-studio-outline-dark' : 'btn-studio-outline'} !py-2.5 !px-5 !text-xs`}
-                    >
-                      <span>{study.origin === 'Client Engagement' ? 'Visit Website' : 'Live Product'}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
+                    {tech}
+                  </span>
+                ))}
               </div>
+
+              {/* Full-Width Pill CTA */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveStudy(study);
+                }}
+                style={{ backgroundColor: accent }}
+                className="w-full py-3 px-5 rounded-full text-white font-display text-sm font-semibold flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+              >
+                <span>View Case Study</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
             </article>
             );
           })}
@@ -371,7 +408,7 @@ export default function CaseStudiesPage() {
                 <ul className="space-y-1.5">
                   {activeStudy.outcomes.map((o) => (
                     <li key={o} className="flex items-start gap-2 text-sm text-[#171817]">
-                      <span className="text-[#F15A3B]">✓</span>
+                      <span className="text-[#F15A3B]">âœ“</span>
                       <span>{o}</span>
                     </li>
                   ))}
