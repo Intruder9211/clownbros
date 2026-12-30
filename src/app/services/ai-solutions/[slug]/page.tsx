@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import HeroFrame from '@/components/HeroFrame';
+import ParticleTerrainBg from '@/components/ParticleTerrainBg';
+import AiWhatYouGet from '@/components/AiWhatYouGet';
 import StudioCTA from '@/components/StudioCTA';
 import { AI_SERVICES, aiServiceHref } from '@/lib/aiServices';
 
@@ -25,14 +27,15 @@ export default async function AiServicePage({ params }: Props) {
   return (
     <main>
       <HeroFrame bgImage="/images/services/ai.png">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[#F2EFE7]/65 mb-6">
+        <ParticleTerrainBg />
+        <nav aria-label="Breadcrumb" className="relative z-10 flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[#F2EFE7]/65 mb-6">
           <Link href="/services" className="hover:text-[#F15A3B]">Services</Link>
           <span>/</span>
           <Link href="/services/ai-solutions" className="hover:text-[#F15A3B]">AI & Automation</Link>
           <span>/</span>
           <span className="text-[#F15A3B]">{service.title}</span>
         </nav>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="relative z-10 py-10 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <h1 className="lg:col-span-8 font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
             {service.headline[0]}{' '}
             <span className="font-serif-editorial italic font-normal text-[#F15A3B]">{service.headline[1]}</span>
@@ -47,46 +50,13 @@ export default async function AiServicePage({ params }: Props) {
         </div>
       </HeroFrame>
 
-      <section style={{ backgroundColor: 'var(--bg-s1)' }} className="text-[var(--text-ink)] py-16 sm:py-24">
-        <div className="studio-container">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] block mb-2">
-            What You Get
-          </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-semibold mb-8">{service.title}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {service.includes.map((item) => (
-              <div key={item.title} className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-s2)] border border-[var(--border-hairline)]">
-                <h3 className="font-display text-lg sm:text-xl font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <div>
-              <h2 className="font-display text-xl sm:text-2xl font-semibold mb-4">Good for</h2>
-              <ul className="space-y-3">
-                {service.goodFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm sm:text-base">
-                    <Check className="w-4 h-4 mt-1 shrink-0 text-[var(--accent-orange)]" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="font-display text-xl sm:text-2xl font-semibold mb-4">What we work with</h2>
-              <div className="flex flex-wrap gap-2">
-                {service.stack.map((item) => (
-                  <span key={item} className="font-mono-tech text-xs px-3 py-1.5 rounded-full border border-[var(--border-hairline)]">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <AiWhatYouGet
+        slug={service.slug}
+        title={service.title}
+        includes={service.includes}
+        goodFor={service.goodFor}
+        stack={service.stack}
+      />
 
       <section className="bg-[#171817] text-[#F2EFE7] py-16 sm:py-24">
         <div className="studio-container">

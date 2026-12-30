@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Check } from 'lucide-react';
 import AiConsole from '@/components/AiConsole';
+import AiWorkflowPipeline from '@/components/AiWorkflowPipeline';
+import ParticleDome from '@/components/ParticleDome';
 import AiServiceIndex from '@/components/AiServiceIndex';
 import ApprovalDemo from '@/components/ApprovalDemo';
 import ContactModal from '@/components/ContactModal';
@@ -74,7 +76,7 @@ export default function AISolutionsPage() {
           <span>/</span>
           <span className="text-[#F15A3B]">AI Solutions</span>
         </nav>
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03]">
             AI that does the{' '}
             <span className="font-serif-editorial italic font-normal text-[#F15A3B] sm:block">boring work for you.</span>
@@ -90,8 +92,11 @@ export default function AISolutionsPage() {
             <a href="#solutions" className="btn-studio-outline">See the solutions</a>
           </div>
         </div>
-        <div className="mt-12 sm:mt-16 max-w-6xl mx-auto">
-          <AiConsole />
+        <div className="relative mt-12 sm:mt-16 max-w-6xl mx-auto">
+          <ParticleDome />
+          <div className="relative z-10">
+            <AiConsole />
+          </div>
         </div>
       </HeroFrame>
 
@@ -151,17 +156,7 @@ export default function AISolutionsPage() {
           <h2 className="font-display text-3xl sm:text-5xl font-semibold leading-[1.06] max-w-3xl">
             From a message coming in to the work being done
           </h2>
-          <ol className="ai-flow mt-12 grid lg:grid-cols-5">
-            {WORKFLOW.map((node) => (
-              <li key={node.id} className="relative pl-10 pb-10 last:pb-0 lg:pl-0 lg:pb-0 lg:pt-10 lg:pr-6">
-                <span className="ai-flow-dot" aria-hidden="true" />
-                <h3 className="font-display text-xl font-semibold">{node.label}</h3>
-                <code className="mt-2 block font-mono-tech text-xs text-[#8FA6FF]">{node.code}</code>
-                <p className="mt-2 text-sm text-[#F2EFE7]/75 leading-relaxed">{node.desc}</p>
-                <p className="mt-4 text-xs text-[#F2EFE7]/60">{node.tech}</p>
-              </li>
-            ))}
-          </ol>
+          <AiWorkflowPipeline nodes={WORKFLOW} />
         </div>
       </section>
 
