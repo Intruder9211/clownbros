@@ -9,12 +9,13 @@ const UNIT = SIZE / 64;
 const PIVOT = { x: 37 * UNIT, y: 27 * UNIT }; // shoulder of the gun arm
 const BARREL = 23 * UNIT; // shoulder to muzzle
 const ROPE = { x: 14 * UNIT, y: 15 * UNIT }; // the climbing hand; the boots grip below it
+const HEAD_X = 29.5 * UNIT;
 const GUN_DOWN = 58;
 const EYE_RANGE = 0.7;
 const SHOT_RADIUS = 4.5;
 const SHOT_SPEED = 1700;
-const AUTO_HIT_CHANCE = 0.35;
-const TOP_GAP = 100; // navbar
+const AUTO_HIT_CHANCE = 0.1;
+const TOP_GAP = 136; // navbar, plus room for the speech bubble
 const BOTTOM_GAP = 76; // studio clock
 const HIDDEN_KEY = 'cb_creature_hidden';
 
@@ -147,6 +148,10 @@ function Creature({ targetRef, paused, onHide }: Props & { onHide: () => void })
     };
     const say = (text: string) => {
       bubble.firstElementChild!.textContent = text;
+      // Centred over the head, unless that would push it off the left edge (6px is the rope's swing)
+      const left = Math.max(HEAD_X - bubble.offsetWidth / 2, 9 - hangX);
+      bubble.style.left = `${left}px`;
+      bubble.style.setProperty('--tail', `${HEAD_X - left}px`);
       gsap.fromTo(bubble, { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: 'back.out(2.2)', overwrite: true });
     };
     const hush = () => gsap.to(bubble, { scale: 0.6, autoAlpha: 0, duration: 0.18, overwrite: true });
@@ -155,7 +160,10 @@ function Creature({ targetRef, paused, onHide }: Props & { onHide: () => void })
     const act = (onComplete?: () => void) => {
       roaming = false;
       tl.kill();
-      tl = gsap.timeline({ onComplete });
+      tl = gsap.timeline({
+        onComplete,
+        onUpdate: () => void gsap.set(bubble, { y: gsap.getProperty(hop, 'y') }), // rides along with jumps
+      });
       return tl
         .to(hop, { x: 0, y: 0, rotation: 0, rotationY: 0, scaleX: 1, scaleY: 1, duration: 0.15 }, 0)
         .to(feet, { y: 0, duration: 0.15 }, 0)
@@ -469,7 +477,7 @@ function Creature({ targetRef, paused, onHide }: Props & { onHide: () => void })
         {['#F15A3B', '#3154D9', '#F7C948', '#F15A3B', '#3154D9', '#F2EFE7', '#F7C948', '#F15A3B', '#3154D9', '#F2EFE7'].map((color, i) => (
           <span key={i} data-c="bit" className="absolute left-1/2 top-1/3 h-2 w-1.5 rounded-[1px] invisible" style={{ background: color }} />
         ))}
-        <div data-c="bubble" aria-hidden="true" className="creature-bubble invisible" style={{ left: SIZE + 10 }}>
+        <div data-c="bubble" aria-hidden="true" className="creature-bubble invisible">
           <span />
         </div>
         <button
@@ -477,7 +485,7 @@ function Creature({ targetRef, paused, onHide }: Props & { onHide: () => void })
           onClick={onHide}
           aria-label="Hide the ClownBros mascot"
           title="Hide mascot"
-          className="absolute -top-3 left-0 h-4 w-4 rounded-full bg-[var(--bg-ink)] text-[11px] leading-none text-[#F2EFE7] pointer-events-auto opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+          className="absolute -bottom-3 left-0 h-4 w-4 rounded-full bg-[var(--bg-ink)] text-[11px] leading-none text-[#F2EFE7] pointer-events-auto opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
         >
           ×
         </button>
