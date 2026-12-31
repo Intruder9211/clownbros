@@ -231,7 +231,7 @@ export default function SelectedWorks() {
           </div>
           <Link
             href="/case-studies"
-            className="link-editorial font-display text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 text-[var(--text-ink)] hover:text-[var(--accent-orange)] shrink-0"
+            className="btn-studio-outline !py-2.5 !pl-5 !pr-5 !text-sm inline-flex items-center gap-2 shrink-0"
           >
             Explore All Case Studies <ArrowUpRight className="w-4 h-4" />
           </Link>
@@ -317,7 +317,9 @@ export default function SelectedWorks() {
                           )}
                           <Link
                             href="/case-studies"
-                            className="font-display text-xs font-medium inline-flex items-center gap-1 opacity-85 hover:opacity-100"
+                            className={`${
+                              project.isDark ? 'btn-studio-outline-dark' : 'btn-studio-outline'
+                            } !py-2 !px-4 sm:!py-2.5 sm:!px-5 !text-xs`}
                           >
                             Read Case Study <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>

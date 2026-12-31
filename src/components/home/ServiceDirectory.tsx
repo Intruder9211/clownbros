@@ -125,7 +125,7 @@ export default function ServiceDirectory() {
           </div>
           <Link
             href="/services"
-            className="link-editorial font-display text-sm font-medium inline-flex items-center gap-1.5 shrink-0"
+            className="btn-studio-outline !py-2.5 !pl-5 !pr-5 !text-sm inline-flex items-center gap-2 shrink-0"
           >
             Full Service Directory <ArrowUpRight className="w-4 h-4" />
           </Link>

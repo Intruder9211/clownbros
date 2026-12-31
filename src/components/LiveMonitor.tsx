@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, LoaderCircle, Maximize2, MousePointerClick, RotateCw, X } from 'lucide-react';
+import { LoaderCircle, Maximize2, MousePointerClick, RotateCw, X } from 'lucide-react';
 import type { ProjectSite } from '@/lib/projectSites';
 
 /** The site is rendered at this size and scaled down, so it keeps its desktop layout. */
@@ -14,19 +14,6 @@ const BAR_H = 36;
 const STAND_H = 22;
 
 type Status = 'idle' | 'loading' | 'ready' | 'failed';
-
-function OpenLiveSite({ url }: { url: string }) {
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="btn-studio-accent !py-2 !px-4 !text-xs shadow-lg"
-    >
-      Open live site <ArrowUpRight className="w-3.5 h-3.5" />
-    </a>
-  );
-}
 
 interface LiveFrameProps {
   site: ProjectSite;
@@ -135,9 +122,6 @@ export default function LiveMonitor({ site, active }: { site: ProjectSite; activ
         <div className="relative w-[230px] h-full max-h-[480px] rounded-t-[28px] overflow-hidden border-[6px] border-b-0 border-[#0E0F0E] bg-white shadow-2xl">
           <Image src={site.mobileScreenshot} alt={`${site.title} website on a phone`} fill sizes="230px" className="object-cover object-top" />
         </div>
-        <div className="absolute inset-x-0 bottom-14 flex justify-center">
-          <OpenLiveSite url={site.url} />
-        </div>
       </div>
 
       <div ref={fitRef} className="hidden md:flex h-full items-center justify-center [&:fullscreen]:bg-black [&:fullscreen]:p-6">
@@ -214,7 +198,6 @@ export default function LiveMonitor({ site, active }: { site: ProjectSite; activ
                       <LoaderCircle className="w-4 h-4 animate-spin" /> Loading live site
                     </span>
                   )}
-                  <OpenLiveSite url={site.url} />
                 </div>
               )}
             </div>
