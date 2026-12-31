@@ -3,7 +3,7 @@
 @theme inline {
   --font-display: var(--font-display), "Poppins", sans-serif;
   --font-body: var(--font-body), "Inter", sans-serif;
-  --font-serif: var(--font-serif), "Instrument Serif", Georgia, serif;
+  --font-serif: var(--font-serif), "Poppins", sans-serif;
   --font-mono: var(--font-mono), "JetBrains Mono", monospace;
 }
 
@@ -68,7 +68,10 @@
 }
 
 .font-serif-editorial {
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-serif), "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.02em;
 }
 
 .font-mono-tech {

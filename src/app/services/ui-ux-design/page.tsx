@@ -149,7 +149,7 @@ export default function UIUXDesignPage() {
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-[#F2EFE7]/8">
                 <span>--font-serif</span>
-                <span className="text-[#3154D9]">Instrument Serif</span>
+                <span className="text-[#3154D9]">Poppins Italic</span>
               </div>
               <div className="flex items-center justify-between py-1.5">
                 <span>--contrast-ratio</span>

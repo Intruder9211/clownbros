@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Poppins, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Poppins, Inter, JetBrains_Mono } from "next/font/google";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -27,11 +27,12 @@ const inter = Inter({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+// Accent words in headings ("real results.", "serious work.") — light italic Poppins
+const poppinsAccent = Poppins({
   subsets: ["latin"],
   variable: "--font-serif",
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["300", "400"],
+  style: ["italic"],
   display: "swap",
 });
 
@@ -77,7 +78,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${poppins.variable} ${inter.variable} ${poppinsAccent.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-[var(--bg-paper)] text-[var(--text-ink)] antialiased selection:bg-[var(--accent-orange)] selection:text-[#F2EFE7]"
         suppressHydrationWarning
