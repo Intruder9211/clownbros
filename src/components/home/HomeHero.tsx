@@ -14,6 +14,7 @@ import HeroAmbientBg from '@/components/HeroAmbientBg';
  * can remain a Server Component (restoring SSR for SEO).
  */
 const CAPABILITIES = [
+  { label: 'AI Automation', href: '/services/ai-solutions' },
   { label: 'Web', href: '/services/web-development' },
   { label: 'Mobile', href: '/services/mobile-apps' },
   { label: 'AI Systems', href: '/services/ai-solutions' },
@@ -151,7 +152,7 @@ export default function HomeHero() {
             <nav aria-label="Capabilities" className="hero-fade-in hidden sm:flex flex-wrap items-center gap-2">
               {CAPABILITIES.map((cap) => (
                 <Link
-                  key={cap.href}
+                  key={cap.label}
                   href={cap.href}
                   className="rounded-full border border-[#F2EFE7]/15 bg-[#171817]/40 backdrop-blur-sm px-3 py-1.5 uppercase tracking-[0.12em] text-[#F2EFE7]/75 hover:text-[#F2EFE7] hover:border-[var(--accent-orange)] transition-colors"
                 >

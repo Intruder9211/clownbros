@@ -255,11 +255,11 @@ export default function Footer() {
         <div className="relative py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#9E9B93] border-t border-white/10">
           <p>&copy; {new Date().getFullYear()} ClownBros. Working with clients worldwide.</p>
           <div className="flex items-center gap-2">
-            <Link href="/trust" className="footer-pill px-3 py-1.5 rounded-full hover:text-white transition-colors">
-              Privacy &amp; NDAs
+            <Link href="/privacy-policy" className="footer-pill px-3 py-1.5 rounded-full hover:text-white transition-colors">
+              Privacy Policy
             </Link>
-            <Link href="/trust" className="footer-pill px-3 py-1.5 rounded-full hover:text-white transition-colors">
-              IP &amp; Terms
+            <Link href="/terms" className="footer-pill px-3 py-1.5 rounded-full hover:text-white transition-colors">
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>
