@@ -521,7 +521,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-stroke: 1px rgba(242, 239, 231, 0.16);
-  animation: footerSweep 7s ease-in-out infinite;
+  animation: footerSweep 3s ease-in-out infinite;
   margin-bottom: -0.08em;
 }
 
@@ -1070,4 +1070,32 @@
   .btn-studio-primary::after,
   .btn-studio-accent::after,
   .btn-studio-outline-dark::after { display: none; }
+}
+
+/* ===== AI agent preloader ===== */
+.agent-loader { background: #0E0F0E; }
+.agent-loader-grid {
+  background-image:
+    linear-gradient(rgba(242, 239, 231, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 239, 231, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+.agent-loader-glow {
+  background:
+    radial-gradient(420px circle at 50% 38%, rgba(241, 90, 59, 0.14), transparent 60%),
+    radial-gradient(520px circle at 50% 70%, rgba(49, 84, 217, 0.12), transparent 65%);
+}
+.agent-loader-orbit { animation: agentOrbit 2.4s linear infinite; }
+.agent-loader-mark { animation: agentBreath 2s ease-in-out infinite; }
+.agent-loader-caret {
+  width: 6px; height: 12px; background: #F15A3B;
+  animation: agentCaret 0.9s steps(1) infinite;
+}
+@keyframes agentOrbit { to { transform: rotate(360deg); } }
+@keyframes agentBreath { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes agentCaret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .agent-loader-orbit, .agent-loader-mark, .agent-loader-caret { animation: none; }
 }
