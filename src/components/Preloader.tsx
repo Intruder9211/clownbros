@@ -12,7 +12,7 @@ const STEPS = [
   { label: 'Ready to launch', at: 100 },
 ];
 
-const STEP_MS = 25; // 100 steps ≈ 2.5s; + pause + slide ≈ 3.8s total
+const STEP_MS = 10; // 100 steps ≈ 1s; + 0.1s pause + 0.4s slide ≈ 1.5s total
 const FAILSAFE = 6000; // never block the visitor longer than this
 
 const R = 54;
@@ -45,8 +45,8 @@ export default function Preloader() {
       setProgress(100);
       fadeTimer = setTimeout(() => {
         setFadingOut(true);
-        fadeTimer = setTimeout(() => setMounted(false), 900);
-      }, 400);
+        fadeTimer = setTimeout(() => setMounted(false), 450);
+      }, 100);
     };
 
     // Count every number 0, 1, 2 … 100 (one step each), holding at 92 until the page has loaded.
@@ -80,7 +80,7 @@ export default function Preloader() {
       role="status"
       aria-live="polite"
       aria-label={`Loading ClownBros, ${progress}%`}
-      className={`agent-loader fixed inset-0 z-[100] flex items-center justify-center px-6 transition-transform duration-[850ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+      className={`agent-loader fixed inset-0 z-[100] flex items-center justify-center px-6 transition-transform duration-[400ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
         fadingOut ? '-translate-y-full pointer-events-none' : 'translate-y-0'
       }`}
     >
