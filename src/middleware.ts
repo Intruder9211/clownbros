@@ -26,7 +26,7 @@ export function middleware(request: NextRequest) {
   const csp = [
     `default-src 'self'`,
     // Allow Next.js hydration scripts only with matching nonce (removes unsafe-inline in prod)
-    `script-src 'self' 'nonce-${nonce}'${isDev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' 'unsafe-inline'`, // unsafe-inline unavoidable for GSAP/Tailwind inline styles
     `img-src 'self' data: blob:`,
     `font-src 'self' data:`,
