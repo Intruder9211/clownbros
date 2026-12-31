@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Space_Grotesk, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Poppins, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -13,7 +13,7 @@ import Preloader from "@/components/Preloader";
 
 const Chatbot = dynamic(() => import("@/components/Chatbot"));
 
-const spaceGrotesk = Space_Grotesk({
+const poppins = Poppins({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["400", "500", "600", "700"],
@@ -77,7 +77,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${poppins.variable} ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-[var(--bg-paper)] text-[var(--text-ink)] antialiased selection:bg-[var(--accent-orange)] selection:text-[#F2EFE7]"
         suppressHydrationWarning

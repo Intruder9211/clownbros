@@ -145,7 +145,7 @@ export default function UIUXDesignPage() {
               <div className="text-[#9E9B93]">DESIGN TOKENS PREVIEW</div>
               <div className="flex items-center justify-between py-1.5 border-b border-[#F2EFE7]/8">
                 <span>--font-display</span>
-                <span className="text-[#F15A3B]">Space Grotesk</span>
+                <span className="text-[#F15A3B]">Poppins</span>
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-[#F2EFE7]/8">
                 <span>--font-serif</span>

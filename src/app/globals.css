@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+  --font-display: var(--font-display), "Poppins", sans-serif;
   --font-body: var(--font-body), "Inter", sans-serif;
   --font-serif: var(--font-serif), "Instrument Serif", Georgia, serif;
   --font-mono: var(--font-mono), "JetBrains Mono", monospace;
@@ -64,7 +64,7 @@
 
 /* Custom Editorial Utilities */
 .font-display {
-  font-family: var(--font-display), "Space Grotesk", sans-serif;
+  font-family: var(--font-display), "Poppins", sans-serif;
 }
 
 .font-serif-editorial {
@@ -502,7 +502,7 @@
 
 /* Giant glass wordmark: translucent fill with a slow light sweep */
 .footer-wordmark {
-  font-size: clamp(3rem, 14.5vw, 14rem);
+  font-size: clamp(2.6rem, 12.5vw, 12rem);
   color: transparent;
   background-image: linear-gradient(
     100deg,
