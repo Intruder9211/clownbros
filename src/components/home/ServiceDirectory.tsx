@@ -659,13 +659,20 @@ export default function ServiceDirectory() {
                 <p>{g.tagline}</p>
                 <Visual id={g.id} />
                 <ul>
-                  {g.services.map((service) => (
+                  {g.services.map((service, n) => (
                     <li key={service.name}>
                       <Link href={service.href} className={s.row}>
+                        <em>{String(n + 1).padStart(2, "0")}</em>
                         <strong className="font-display">{service.name}</strong>
-                        <ArrowUpRight size={19} />
+                        <i className={s.go}>
+                          <ArrowUpRight size={17} />
+                        </i>
                         <span>{service.summary}</span>
-                        <small>{service.stack.join(" · ")}</small>
+                        <small>
+                          {service.stack.map((tech) => (
+                            <b key={tech}>{tech}</b>
+                          ))}
+                        </small>
                       </Link>
                     </li>
                   ))}

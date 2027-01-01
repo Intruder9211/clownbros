@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plane, Factory, Printer, Store, ShoppingBag, Rocket, Layers, Briefcase } from 'lucide-react';
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
+import CityCore from '@/components/CityCore';
 import ClientsPartners from '@/components/home/ClientsPartners';
 
 const VALUES = [
@@ -54,14 +54,14 @@ const VALUES = [
 ];
 
 const SECTORS = [
-  'Travel & Transport',
-  'Manufacturing',
-  'Printing & Supply',
-  'Local Businesses',
-  'Online Stores',
-  'Startups & Founders',
-  'SaaS Products',
-  'Service Businesses',
+  { name: 'Travel & Transport', note: 'Booking sites, fleet and trip tools', Icon: Plane },
+  { name: 'Manufacturing', note: 'Catalogues, dealer portals, dashboards', Icon: Factory },
+  { name: 'Printing & Supply', note: 'Quotes, orders and stock tracking', Icon: Printer },
+  { name: 'Local Businesses', note: 'Sites that bring in local customers', Icon: Store },
+  { name: 'Online Stores', note: 'Fast stores with easy checkout', Icon: ShoppingBag },
+  { name: 'Startups & Founders', note: 'From first idea to launched product', Icon: Rocket },
+  { name: 'SaaS Products', note: 'Web apps, billing and user dashboards', Icon: Layers },
+  { name: 'Service Businesses', note: 'Lead capture, booking and follow-ups', Icon: Briefcase },
 ];
 
 export default function AboutPage() {
@@ -103,24 +103,23 @@ export default function AboutPage() {
                 A funny name. A serious commitment to your business.
               </h2>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-white/10">
-              <Image
-                src="/images/studio-ai-automation.jpg"
-                alt="Illustration of how ClownBros builds projects"
-                width={1024}
-                height={576}
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="w-full h-auto object-cover"
-              />
-            </div>
+            <CityCore className="w-full aspect-[4/3]" />
           </div>
           <div className="lg:col-span-7 space-y-6 text-base sm:text-lg text-[#9E9B93] leading-relaxed">
-            <p className="font-serif-editorial text-2xl sm:text-3xl text-[#F2EFE7] leading-snug">
+            <p className="font-serif-editorial italic text-2xl sm:text-3xl text-[#F2EFE7] leading-snug">
               &ldquo;Most agencies are serious in their sales pitch and careless in the work. We do it the other way round.&rdquo;
             </p>
             <p>
-              We’ve built for travel companies, manufacturers and print businesses, so every recommendation we make comes from real projects with real customers, not theory.
+              At ClownBros, we like to keep conversations light and take our work seriously. We believe great results start with understanding your business, your customers and the challenges you face every day.
+            </p>
+            <p>
+              We’ve built websites and digital solutions for travel companies, manufacturers and print businesses. Each project has taught us something different about how businesses operate, what customers expect and what actually drives growth.
+            </p>
+            <p>
+              That’s why every recommendation we make comes from hands-on experience. From the first conversation to the final delivery, we focus on practical solutions, honest communication and work that genuinely makes a difference to your business.
+            </p>
+            <p className="font-semibold text-[#F2EFE7]">
+              We bring a little humour to the process and a lot of responsibility to the outcome.
             </p>
             <div className="pt-4 flex flex-wrap gap-3">
               <Link href="/case-studies" className="btn-studio-accent !py-2.5 !px-5 !text-xs">
@@ -210,24 +209,50 @@ export default function AboutPage() {
       </section>
 
       {/* Who We Partner With */}
-      <section
-        style={{ backgroundColor: 'var(--bg-s3)' }}
-        className="text-[var(--text-ink)] py-16 sm:py-20"
-      >
-        <div className="studio-container">
-          <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#6B6A65] block mb-6">
-            Who We Work With
-          </span>
-          <div className="flex flex-wrap gap-2.5">
-            {SECTORS.map((s) => (
-              <span
-                key={s}
-                className="px-4 py-2 rounded-full bg-[#F2EFE7] border border-[#171817]/15 font-display text-sm font-medium"
-              >
-                {s}
+      <section className="relative overflow-hidden bg-[#171817] text-[#F2EFE7] py-20 sm:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_100%_0%,rgba(49,84,217,0.22),transparent_60%),radial-gradient(40%_50%_at_0%_100%,rgba(241,90,59,0.16),transparent_60%)]"
+        />
+        <div className="studio-container relative">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block mb-4">
+                Who We Work With
               </span>
-            ))}
+              <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.03em] max-w-[16ch]">
+                Built for businesses like yours.
+              </h2>
+            </div>
+            <p className="max-w-[40ch] text-[#F2EFE7]/60 leading-relaxed">
+              Different industries, same goal: more customers and less busywork.
+            </p>
           </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
+            {SECTORS.map(({ name, note, Icon }, i) => (
+              <li
+                key={name}
+                className="group relative bg-[#171817] p-6 sm:p-7 min-h-[170px] flex flex-col justify-between gap-8 transition-colors duration-300 hover:bg-[#1f201f]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#F15A3B] to-[#3154D9] transition-transform duration-500 group-hover:scale-x-100"
+                />
+                <div className="flex items-center justify-between">
+                  <span className="grid place-items-center w-11 h-11 rounded-xl border border-white/10 bg-white/[0.04] text-[#F2EFE7]/80 transition-colors duration-300 group-hover:text-[#F15A3B] group-hover:border-[#F15A3B]/40">
+                    <Icon size={20} strokeWidth={1.5} />
+                  </span>
+                  <span className="font-mono-tech text-[11px] tracking-[0.12em] text-[#F2EFE7]/35">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="font-display text-lg font-semibold tracking-[-0.01em]">{name}</h3>
+                  <p className="mt-1.5 text-sm text-[#F2EFE7]/55 leading-relaxed">{note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
