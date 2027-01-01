@@ -16,7 +16,7 @@ export interface AiService {
 export const AI_SERVICES: AiService[] = [
   {
     slug: 'ai-chatbots',
-    title: 'AI Chatbots & Assistants',
+    title: '24/7 Customer Chat Assistant',
     short: 'Answer customers on your website or app',
     headline: ['A helper that answers', 'while you’re busy.'],
     intro:
@@ -37,7 +37,7 @@ export const AI_SERVICES: AiService[] = [
   },
   {
     slug: 'ai-data-copilot',
-    title: 'AI Data Copilot',
+    title: 'Ask Your Business Data',
     short: 'Ask your business data questions in plain words',
     headline: ['Ask your data', 'a simple question.'],
     intro:
@@ -54,11 +54,11 @@ export const AI_SERVICES: AiService[] = [
       { title: 'Check & launch', desc: 'We compare its answers with your real reports before you rely on it.' },
     ],
     goodFor: ['Owners who wait days for a simple report', 'Sales and operations teams', 'Businesses running on many Excel files'],
-    stack: ['OpenAI / Claude', 'Excel', 'Google Sheets', 'PostgreSQL'],
+    stack: ['OpenAI / Claude', 'Excel', 'Google Sheets', 'Your Database'],
   },
   {
     slug: 'ai-agents',
-    title: 'AI Agents & Workflows',
+    title: 'Automate Repetitive Work',
     short: 'Let AI handle repetitive multi-step work',
     headline: ['Give the repeat work', 'to an AI agent.'],
     intro:
@@ -79,11 +79,11 @@ export const AI_SERVICES: AiService[] = [
   },
   {
     slug: 'rag-systems',
-    title: 'RAG Systems',
+    title: 'AI That Knows Your Documents',
     short: 'AI that answers from your own documents',
     headline: ['AI that reads', 'your documents first.'],
     intro:
-      'RAG (Retrieval-Augmented Generation) means the AI looks through your files before it answers. Replies come from your documents and show their source.',
+      'The AI looks through your own files before it answers, so replies come from your documents and show exactly where they came from.',
     includes: [
       { title: 'Document search', desc: 'Find answers across PDFs, Word files, policies and manuals.' },
       { title: 'Answers with sources', desc: 'Each reply points to the document it came from.' },
@@ -92,32 +92,32 @@ export const AI_SERVICES: AiService[] = [
     ],
     steps: [
       { title: 'Organise', desc: 'We collect and clean the documents you want to use.' },
-      { title: 'Index', desc: 'We make them searchable by meaning, not just by exact words.' },
+      { title: 'Prepare', desc: 'We make them searchable by meaning, not just by exact words.' },
       { title: 'Test & launch', desc: 'We check it with real questions and tune it where it misses.' },
     ],
     goodFor: ['Companies with lots of PDFs and manuals', 'Support and HR teams', 'Anyone who needs answers they can verify'],
-    stack: ['OpenAI / Claude', 'Vector Search', 'PostgreSQL', 'PDF & Word'],
+    stack: ['OpenAI / Claude', 'Smart Search', 'PDF & Word', 'Source Links'],
   },
   {
     slug: 'on-premise-ai',
-    title: 'On-Premise & Custom AI',
+    title: 'Private AI for Your Business',
     short: 'Private AI on your own servers, tuned on your data',
     headline: ['Your own AI,', 'on your own servers.'],
     intro:
       'We set up AI models on your own computers or servers and fine-tune them on your data, so sensitive information does not have to go to an outside AI company.',
     includes: [
-      { title: 'On-premise setup', desc: 'An open-source AI model installed and running on hardware you control.' },
-      { title: 'Fine-tuning on your data', desc: 'The model learns your terms, formats and writing style.' },
+      { title: 'Installed on your servers', desc: 'An open-source AI model installed and running on hardware you control.' },
+      { title: 'Trained on your data', desc: 'The model learns your terms, formats and writing style.' },
       { title: 'Private by design', desc: 'It can run without sending your data to outside AI services.' },
       { title: 'Team handover', desc: 'We show your team how to use it and document the setup.' },
     ],
     steps: [
-      { title: 'Check', desc: 'We look at your data, hardware and whether fine-tuning is really needed.' },
+      { title: 'Check', desc: 'We look at your data, hardware and whether extra training is really needed.' },
       { title: 'Set up & tune', desc: 'We install the model and train it on the data you approve.' },
       { title: 'Compare & hand over', desc: 'We test it against the original model, then hand it to your team.' },
     ],
     goodFor: ['Businesses with sensitive or personal data', 'Companies that cannot use cloud AI', 'Teams that need AI in their own style'],
-    stack: ['Open-Source Models', 'Fine-Tuning', 'Private Server', 'Ollama'],
+    stack: ['Open-Source AI', 'Trained on Your Data', 'Private Server', 'Works Offline'],
   },
 ];
 

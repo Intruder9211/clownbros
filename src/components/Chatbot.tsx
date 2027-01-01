@@ -57,7 +57,7 @@ const RESPONSES: {
   {
     keywords: ['ai', 'llm', 'agent', 'rag', 'automation', 'chatbot', 'copilot', 'workflow', 'premise', 'fine-tun'],
     answer:
-      'We build AI chatbots and app assistants, AI data copilots, AI agents and workflows, RAG systems that answer from your documents, and private on-premise AI set up on your own servers.',
+      'We build 24/7 chat assistants for your website or app, tools that let you ask your business data questions in plain words, AI that handles repetitive work, AI that answers from your own documents, and private AI that runs on your own servers.',
     cta: { text: 'AI & Automation', link: '/services/ai-solutions' },
   },
   {

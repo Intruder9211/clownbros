@@ -32,11 +32,11 @@ export default function SEOGrowthPage() {
         >
           <div
             style={{ backgroundColor: '#171817' }}
-            className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
+            className="relative overflow-hidden w-full min-h-[55vh] flex flex-col justify-center rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
           >
             <DarkHeroBackdrop src="/images/services/seo.png" alt="Technical SEO and growth engineering" />
             <HeroAmbientBg />
-            <div className="relative z-10">
+            <div className="relative z-10 w-full">
           <div className="flex items-center gap-2 font-mono-tech text-xs text-[#F2EFE7]/65 mb-6">
             <Link href="/services" className="hover:text-[#F15A3B]">Services</Link>
             <span>/</span>

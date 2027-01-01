@@ -13,13 +13,6 @@ interface DomeDot {
   alpha: number;
 }
 
-interface Box {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}
-
 export default function ParticleDome() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -37,44 +30,11 @@ export default function ParticleDome() {
     let width = 0;
     let height = 0;
     let dots: DomeDot[] = [];
-    let blockedBoxes: Box[] = [];
     let rafId = 0;
     let isAnimating = false;
     let mouseX = -9999;
     let mouseY = -9999;
     let mouseActive = false;
-
-    const computeBlockedBoxes = () => {
-      if (!heroSection) {
-        blockedBoxes = [];
-        return;
-      }
-      const cRect = canvas.getBoundingClientRect();
-      const targets = heroSection.querySelectorAll('h1, p, a, button');
-      const pad = 12;
-      const boxes: Box[] = [];
-      targets.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) return;
-        boxes.push({
-          left: r.left - cRect.left - pad,
-          top: r.top - cRect.top - pad,
-          right: r.right - cRect.left + pad,
-          bottom: r.bottom - cRect.top + pad,
-        });
-      });
-      blockedBoxes = boxes;
-    };
-
-    const isBlocked = (x: number, y: number) => {
-      for (let i = 0; i < blockedBoxes.length; i++) {
-        const b = blockedBoxes[i];
-        if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) {
-          return true;
-        }
-      }
-      return false;
-    };
 
     const buildDots = () => {
       const count = width >= 768 ? 3500 : 1200;
@@ -205,7 +165,6 @@ export default function ParticleDome() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       buildDots();
-      computeBlockedBoxes();
       drawFrame();
     };
 
@@ -241,12 +200,6 @@ export default function ParticleDome() {
       ro.observe(canvas.parentElement);
     }
 
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        computeBlockedBoxes();
-        drawFrame();
-      });
-    }
 
     if (interactive && heroSection) {
       heroSection.addEventListener('pointermove', onPointerMove, { passive: true });

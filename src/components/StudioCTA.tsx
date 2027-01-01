@@ -32,7 +32,7 @@ export default function StudioCTA({
       <ContactModal isOpen={open} onClose={() => setOpen(false)} />
       <div className="studio-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] block mb-5">
               {eyebrow}
             </span>
@@ -50,18 +50,21 @@ export default function StudioCTA({
             </h2>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-6">
             <p className="text-base text-[var(--text-muted)] leading-relaxed">{subtext}</p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="btn-studio-primary"
+                className="btn-studio-primary whitespace-nowrap shrink-0"
               >
                 <span>{primaryLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
-              <Link href={secondaryHref} className="btn-studio-outline">
+              <button type="button" data-book-call className="btn-studio-outline whitespace-nowrap shrink-0">
+                Book a Call
+              </button>
+              <Link href={secondaryHref} className="btn-studio-outline whitespace-nowrap shrink-0">
                 {secondaryLabel}
               </Link>
             </div>

@@ -535,6 +535,8 @@ export default function ServiceDirectory() {
   const root = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  // After a menu click, hold the clicked item until the scroll settles.
+  const lockUntil = useRef(0);
   const uid = useId();
   useEffect(() => {
     const el = root.current!,
@@ -543,11 +545,12 @@ export default function ServiceDirectory() {
     let frame = 0;
     function sync() {
       frame = 0;
+      if (performance.now() < lockUntil.current) return;
       // Desktop: the sticky menu's top offset. Mobile: a reading line near mid-screen,
       // matching where the side rail sits.
       const line = window.matchMedia("(max-width: 899px)").matches
         ? window.innerHeight * 0.45
-        : (parseFloat(getComputedStyle(menu).top) || 0) + 32;
+        : Math.max((parseFloat(getComputedStyle(menu).top) || 0) + 32, window.innerHeight * 0.4);
       let next = 0;
       panels.forEach((panel, i) => {
         if (panel.getBoundingClientRect().top <= line) next = i;
@@ -618,6 +621,8 @@ export default function ServiceDirectory() {
                   if (!panel) return;
                   e.preventDefault();
                   panel.focus({ preventScroll: true });
+                  setActive(i);
+                  lockUntil.current = performance.now() + 1200;
                   panel.scrollIntoView({
                     block: "start",
                     behavior: matchMedia("(prefers-reduced-motion: reduce)")

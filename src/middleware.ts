@@ -23,18 +23,21 @@ export function middleware(request: NextRequest) {
 
   const isDev = process.env.NODE_ENV !== 'production';
 
+  // Calendly booking widget (BookingPopup): script from assets, calendar iframe from calendly.com
+  const CALENDLY = ['https://assets.calendly.com', 'https://calendly.com'];
+
   const csp = [
     `default-src 'self'`,
     // Allow Next.js hydration scripts only with matching nonce (removes unsafe-inline in prod)
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-    `style-src 'self' 'unsafe-inline'`, // unsafe-inline unavoidable for GSAP/Tailwind inline styles
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} ${CALENDLY[0]}`,
+    `style-src 'self' 'unsafe-inline' ${CALENDLY[0]}`, // unsafe-inline unavoidable for GSAP/Tailwind inline styles
     `img-src 'self' data: blob:`,
     `font-src 'self' data:`,
     // Client origins: LiveMonitor checks that a site is reachable before showing it
     `connect-src 'self' ${EMBED_ORIGINS.join(' ')}`,
     // Client sites shown live in the Selected Works monitors. tel:/mailto: stop their phone and email
     // links from replacing the site with Chrome's "This content is blocked" page.
-    `frame-src 'self' ${EMBED_ORIGINS.join(' ')} tel: mailto:`,
+    `frame-src 'self' ${EMBED_ORIGINS.join(' ')} ${CALENDLY.join(' ')} tel: mailto:`,
     `worker-src 'self' blob:`,
     `frame-ancestors 'none'`,
     `base-uri 'self'`,

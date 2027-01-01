@@ -11,6 +11,7 @@ import {
   sanitizeSingleLine,
   verifySameOrigin,
 } from '@/lib/security';
+import { appendToSheet } from '@/lib/sheet';
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
 
@@ -87,6 +88,17 @@ export async function POST(request: Request) {
         { status: 503 }
       );
     }
+
+    // Google Sheet copy of the lead (non-fatal, lead is already saved to DB)
+    await appendToSheet('lead', {
+      receivedAt: new Date().toISOString(),
+      name,
+      email,
+      phone,
+      services: typesStr,
+      budget: budgetStr || '',
+      details,
+    });
 
     // SMTP Email notification
     const smtpHost = process.env.SMTP_HOST;

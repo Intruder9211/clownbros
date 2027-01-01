@@ -112,11 +112,11 @@ export default function ContactPage() {
         >
           <div
             style={{ backgroundColor: '#171817' }}
-            className="relative overflow-hidden w-full rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
+            className="relative overflow-hidden w-full min-h-[55vh] flex flex-col justify-center rounded-[24px] sm:rounded-[32px] px-5 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16 text-[#F2EFE7] hero-dark-mode"
           >
             <DarkHeroBackdrop src="/images/hero-contact-brief.jpg" alt="Planning a new project at a desk" objectPosition="object-right" />
             <HeroAmbientBg />
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Editorial Info */}
           <div className="lg:col-span-5 space-y-6">
             <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F15A3B] block">

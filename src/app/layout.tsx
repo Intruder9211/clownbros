@@ -12,6 +12,7 @@ import MobileBottomNav from "@/components/MobileBottomNav";
 import Preloader from "@/components/Preloader";
 
 const Chatbot = dynamic(() => import("@/components/Chatbot"));
+const BookingPopup = dynamic(() => import("@/components/BookingPopup"));
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -81,6 +82,7 @@ export default async function RootLayout({
           {children}
           <SocialSidebar />
           <Chatbot />
+          <BookingPopup />
           <GlobalClock />
           <Footer />
           <MobileBottomNav />

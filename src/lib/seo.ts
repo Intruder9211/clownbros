@@ -100,7 +100,7 @@ const PAGE_SEO = {
       'business workflow AI automation',
       'private on-premise AI development',
     ],
-    title: 'AI Solutions | Chatbots, Agents, RAG & Data Copilots | ClownBros',
+    title: 'AI Solutions | Chat Assistants, Automation & Private AI | ClownBros',
     description:
       '24/7 customer chatbots, AI data copilots, autonomous workflow agents, and private RAG systems trained on your business data.',
     path: '/services/ai-solutions',

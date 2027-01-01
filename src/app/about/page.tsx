@@ -6,6 +6,7 @@ import { ArrowUpRight, Plane, Factory, Printer, Store, ShoppingBag, Rocket, Laye
 import StudioCTA from '@/components/StudioCTA';
 import HeroFrame from '@/components/HeroFrame';
 import CityCore from '@/components/CityCore';
+import JourneyGraph from '@/components/JourneyGraph';
 import ClientsPartners from '@/components/home/ClientsPartners';
 
 const VALUES = [
@@ -208,11 +209,16 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <JourneyGraph />
+
       {/* Who We Partner With */}
-      <section className="relative overflow-hidden bg-[#171817] text-[#F2EFE7] py-20 sm:py-28">
+      <section
+        className="relative overflow-hidden text-[var(--text-ink)] py-20 sm:py-28"
+        style={{ background: 'linear-gradient(180deg, var(--bg-s1) 0%, var(--bg-s1) 24%, #5a5a57 38%, #171817 54%, #171817 100%)' }}
+      >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_100%_0%,rgba(49,84,217,0.22),transparent_60%),radial-gradient(40%_50%_at_0%_100%,rgba(241,90,59,0.16),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_45%_at_100%_100%,rgba(49,84,217,0.22),transparent_60%),radial-gradient(40%_40%_at_0%_100%,rgba(241,90,59,0.16),transparent_60%)]"
         />
         <div className="studio-container relative">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
@@ -224,11 +230,11 @@ export default function AboutPage() {
                 Built for businesses like yours.
               </h2>
             </div>
-            <p className="max-w-[40ch] text-[#F2EFE7]/60 leading-relaxed">
+            <p className="max-w-[40ch] text-[#171817]/60 leading-relaxed">
               Different industries, same goal: more customers and less busywork.
             </p>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10 text-[#F2EFE7] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
             {SECTORS.map(({ name, note, Icon }, i) => (
               <li
                 key={name}

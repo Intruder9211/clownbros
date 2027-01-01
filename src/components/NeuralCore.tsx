@@ -18,7 +18,7 @@ interface NodeDef {
 
 const NODES: NodeDef[] = [
   { label: 'REASONING', x: 188, y: 100, state: 'processing', dur: 2.6, icon: 'M-8 0L0-8L8 0L0 8ZM0-3V3M-3 0H3' },
-  { label: 'MEMORY / RAG', x: 612, y: 100, state: 'sync', dur: 3.4, icon: 'M-8-5C-8-9 8-9 8-5S-8-1-8-5V5C-8 9 8 9 8 5V-5M-8 0C-8 4 8 4 8 0' },
+  { label: 'MEMORY', x: 612, y: 100, state: 'sync', dur: 3.4, icon: 'M-8-5C-8-9 8-9 8-5S-8-1-8-5V5C-8 9 8 9 8 5V-5M-8 0C-8 4 8 4 8 0' },
   { label: 'API / OUTPUT', x: 684, y: 225, state: 'active', dur: 2.0, icon: 'M-4-7L-10 0L-4 7M4-7L10 0L4 7M2-8L-2 8' },
   { label: 'AUTOMATION', x: 612, y: 350, state: 'idle', dur: 4.1, icon: 'M7-3A8 8 0 0 0-7-3M-7-9V-3H-1M-7 3A8 8 0 0 0 7 3M7 9V3H1' },
   { label: 'TOOLS', x: 188, y: 350, state: 'active', dur: 2.3, icon: 'M-9-7H9V7H-9ZM-5-3L-1 0L-5 3M1 3H5' },
