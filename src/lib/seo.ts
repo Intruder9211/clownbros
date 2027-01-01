@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export interface PageSeoConfig {
+interface PageSeoConfig {
   focusKeyphrase: string;
   keyphraseSynonyms: string[];
   title: string;
@@ -8,7 +8,7 @@ export interface PageSeoConfig {
   path: string;
 }
 
-export const PAGE_SEO = {
+const PAGE_SEO = {
   home: {
     focusKeyphrase: 'custom software and AI engineering studio',
     keyphraseSynonyms: [

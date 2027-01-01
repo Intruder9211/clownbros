@@ -50,14 +50,6 @@ export const metadata: Metadata = {
   keywords:
     "web development agency, website design, mobile app development, SaaS development, AI automation, SEO services, Next.js, React Native",
   authors: [{ name: "ClownBros" }],
-  icons: {
-    icon: [
-      { url: "/images/clownbros-mark.png", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    shortcut: "/images/clownbros-mark.png",
-    apple: "/images/clownbros-mark.png",
-  },
   openGraph: {
     title: "ClownBros — We build what your business runs on.",
     description:

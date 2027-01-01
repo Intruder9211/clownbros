@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Quote, ArrowUpRight, Star } from 'lucide-react';
 
-export interface ClientTestimonial {
+interface ClientTestimonial {
   id: string;
   company: string;
   sector: string;

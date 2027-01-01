@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import NeuralCore from '@/components/NeuralCore';
+import AgentsBuild from '@/components/AgentsBuild';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import ContactModal from './ContactModal';
@@ -396,11 +397,12 @@ export default function Navigation() {
 
               {activeDropdown === 'studio' && (
                 <div
-                  className="nav-dropdown absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[320px]"
+                  className="nav-dropdown absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[640px]"
                   onMouseEnter={() => openMenu('studio')}
                   onMouseLeave={scheduleClose}
                 >
-                  <div className="bg-[var(--bg-ink)] text-[#F2EFE7] border border-white/15 rounded-2xl p-4 shadow-2xl flex flex-col gap-1">
+                  <div className="bg-[var(--bg-ink)] text-[#F2EFE7] border border-white/15 rounded-2xl p-4 shadow-2xl grid grid-cols-[1fr_300px] gap-4 items-stretch">
+                    <div className="flex flex-col justify-between gap-1">
                     {STUDIO_LINKS.map((item) => (
                       <Link
                         key={item.href}
@@ -418,6 +420,8 @@ export default function Navigation() {
                         <p className="text-xs text-[#9E9B93] mt-0.5">{item.desc}</p>
                       </Link>
                     ))}
+                    </div>
+                    <AgentsBuild className="w-full h-full min-h-[280px]" />
                   </div>
                 </div>
               )}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { LoaderCircle, Maximize2, MousePointerClick, RotateCw, X } from 'lucide-react';
+import { LoaderCircle, Maximize2, RotateCw, X } from 'lucide-react';
 import type { ProjectSite } from '@/lib/projectSites';
 
 /** The site is rendered at this size and scaled down, so it keeps its desktop layout. */
@@ -183,12 +183,9 @@ export default function LiveMonitor({ site, active }: { site: ProjectSite; activ
                 <button
                   type="button"
                   onClick={explore}
-                  className="absolute inset-0 flex items-end justify-center pb-5 hover:bg-black/10 transition-colors cursor-pointer"
-                >
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[#171817] text-[#F2EFE7] px-4 py-2 text-xs font-medium shadow-lg">
-                    <MousePointerClick className="w-4 h-4" /> Click to explore
-                  </span>
-                </button>
+                  aria-label={`Explore the live ${site.title} website`}
+                  className="absolute inset-0 cursor-pointer"
+                />
               )}
 
               {showLink && (

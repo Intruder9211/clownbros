@@ -1,51 +1,196 @@
 'use client';
 
-import { useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from '@/lib/gsap';
+import { PROJECT_SITES } from '@/lib/projectSites';
 
-interface ClientPartner {
+/* ---------------- Data ---------------- */
+
+interface ClientCard {
   name: string;
-  sector: string;
+  industry: string;
   logo: string;
-  href?: string;
-  angleDeg: number;
+  description: string;
+  services: string[];
+  link?: { label: string; href: string };
+  /** Card paper colour, ink colour, inset-line colour, edge (thickness) colour. */
+  theme: { paper: string; ink: string; line: string; edge: string };
+  /** Logos with a white background sit on a plate on dark cards. */
+  plate?: boolean;
 }
 
-const CLIENTS_AND_PARTNERS: ClientPartner[] = [
+const CLIENTS: ClientCard[] = [
   {
     name: 'Authgrow Herbals',
-    sector: 'Herbal & Vet Formulations',
+    industry: 'Herbal & veterinary formulations',
     logo: '/images/partners/authgrow-herbals.jpg',
-    angleDeg: 0, // Top
+    description: 'A product website that presents their herbal range clearly and makes enquiries easy.',
+    services: ['Website design', 'Development'],
+    link: { label: 'Visit Website', href: PROJECT_SITES.authgrow.url },
+    theme: { paper: '#DDE8CF', ink: '#1F2A1A', line: 'rgba(31,42,26,.28)', edge: '#B9C9A6' },
   },
   {
     name: 'Shri KD Tour & Travels',
-    sector: 'Car Rental & Passenger Transport',
+    industry: 'Car rental & passenger transport',
     logo: '/images/partners/shri-kd-tour.jpg',
-    angleDeg: 72, // Top-Right
+    description: 'A booking-focused website so customers can find a ride and get in touch quickly.',
+    services: ['Website design', 'Development'],
+    link: { label: 'Visit Website', href: PROJECT_SITES.shriKd.url },
+    theme: { paper: '#F7E9A8', ink: '#2B2511', line: 'rgba(43,37,17,.28)', edge: '#DCCB7E' },
   },
   {
     name: 'KD Tempo Travels',
-    sector: 'Group Coaches & Fleet',
+    industry: 'Group coaches & fleet',
     logo: '/images/partners/kd-tempo-travels.png',
-    angleDeg: 144, // Bottom-Right
+    description: 'An ongoing partnership supporting their group travel and fleet business.',
+    services: ['Digital partnership'],
+    theme: { paper: '#2A4BD7', ink: '#F4F2EA', line: 'rgba(244,242,234,.45)', edge: '#1A34A8' },
+    plate: true,
   },
   {
     name: 'AST Solutions',
-    sector: 'Travel & Mobility Systems',
+    industry: 'Travel & mobility systems',
     logo: '/images/partners/ast-solutions.jpg',
-    href: 'https://astsolutions.in',
-    angleDeg: 216, // Bottom-Left
+    description: 'A company website that explains their travel and mobility services in plain terms.',
+    services: ['Website design', 'Development'],
+    link: { label: 'Visit Website', href: PROJECT_SITES.astSolutions.url },
+    theme: { paper: '#F8D6BC', ink: '#2E1D12', line: 'rgba(46,29,18,.28)', edge: '#E0B595' },
   },
   {
     name: 'Durga Enterprises',
-    sector: 'Quality Printing & Commercial',
+    industry: 'Quality printing & commercial',
     logo: '/images/partners/durga-enterprises.png',
-    angleDeg: 288, // Top-Left
+    description: 'A business website showing their printing work and services to new customers.',
+    services: ['Website design', 'Development'],
+    link: { label: 'Visit Website', href: PROJECT_SITES.durga.url },
+    theme: { paper: '#DFD6F2', ink: '#221C33', line: 'rgba(34,28,51,.28)', edge: '#BDB0DD' },
   },
 ];
+
+const N = CLIENTS.length;
+const AUTOPLAY_MS = 3000;
+
+/** Signed distance from the active card, wrapped to -2…2. */
+const offsetOf = (i: number, active: number) => ((((i - active) % N) + N + 2) % N) - 2;
+
+/* ---------------- Pieces ---------------- */
+
+const Card = memo(function Card({
+  client,
+  index,
+  offset,
+  spread,
+  flipped,
+  onSelect,
+}: {
+  client: ClientCard;
+  index: number;
+  offset: number;
+  spread: boolean;
+  flipped: boolean;
+  onSelect: (i: number) => void;
+}) {
+  const { theme } = client;
+  const isActive = offset === 0;
+  const abs = Math.abs(offset);
+  const tiltRef = useRef<HTMLDivElement>(null);
+
+  // Before the entrance plays, every card sits stacked behind the centre one.
+  const style = {
+    '--d': spread ? offset : offset * 0.04,
+    '--abs': spread ? abs : abs * 0.15, // small depth offset so stacked cards never z-fight
+    zIndex: 10 - abs,
+    transitionDelay: spread ? `${abs * 90}ms` : '0ms',
+  } as React.CSSProperties;
+
+  const onMove = (e: React.MouseEvent) => {
+    const el = tiltRef.current;
+    if (!el || !isActive || flipped || prefersReducedMotion()) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * -10}deg`);
+    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
+  };
+  const onLeave = () => {
+    tiltRef.current?.style.setProperty('--rx', '0deg');
+    tiltRef.current?.style.setProperty('--ry', '0deg');
+  };
+
+  return (
+    <div className="ccc-slot" style={style}>
+      <span className="ccc-shadow" aria-hidden="true" />
+      <div ref={tiltRef} className="ccc-tilt" onMouseMove={onMove} onMouseLeave={onLeave}>
+        <button
+          type="button"
+          className="ccc-card"
+          data-flipped={flipped}
+          onClick={() => onSelect(index)}
+          tabIndex={isActive ? 0 : -1}
+          aria-label={
+            isActive
+              ? `${client.name}. ${flipped ? 'Showing details, press to flip back' : 'Press to see details'}`
+              : `Show ${client.name}`
+          }
+          style={{ '--paper': theme.paper, '--ink': theme.ink, '--line': theme.line, '--edge': theme.edge } as React.CSSProperties}
+        >
+          {/* Front */}
+          <span className="ccc-face">
+            <span className="ccc-inset" />
+            <span className="ccc-pattern" aria-hidden="true" />
+            <span className="ccc-logo">
+              <span className={client.plate ? 'ccc-plate' : 'ccc-bare'}>
+                <Image
+                  src={client.logo}
+                  alt={`${client.name} logo`}
+                  fill
+                  sizes="(min-width: 1024px) 220px, 180px"
+                  className="object-contain"
+                  draggable={false}
+                />
+              </span>
+            </span>
+            <span className="ccc-industry font-mono-tech">{client.industry}</span>
+            {isActive && <span className="ccc-shine" aria-hidden="true" />}
+          </span>
+
+          {/* Back */}
+          <span className="ccc-face ccc-back">
+            <span className="ccc-inset" />
+            <RotateCcw className="relative self-end w-3.5 h-3.5" aria-hidden="true" />
+            <span className="mt-5 block font-mono-tech text-[10px] uppercase tracking-[0.14em] opacity-70">{client.industry}</span>
+            <span className="mt-1.5 block font-display text-[22px] font-semibold leading-tight tracking-tight">{client.name}</span>
+            <span className="mt-3 block text-[13px] leading-relaxed opacity-85">{client.description}</span>
+            <span className="ccc-divider mt-4" />
+            <span className="mt-3 flex flex-wrap gap-1.5">
+              {client.services.map((s) => (
+                <span key={s} className="ccc-chip font-mono-tech">
+                  {s}
+                </span>
+              ))}
+            </span>
+          </span>
+        </button>
+
+        {/* The link sits outside the button so it stays a real, separate control. */}
+        {isActive && flipped && client.link && (
+          <a
+            href={client.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ccc-link"
+            style={{ '--ink': theme.ink, '--paper': theme.paper } as React.CSSProperties}
+          >
+            {client.link.label} <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+});
+
+/* ---------------- Section ---------------- */
 
 export default function ClientsPartners({
   sectionLabel = 'Clients & Partners',
@@ -54,191 +199,159 @@ export default function ClientsPartners({
   sectionLabel?: string;
   bgVar?: string;
 }) {
-  const [activePartner, setActivePartner] = useState<ClientPartner | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(2);
+  const [flipped, setFlipped] = useState(false);
+  const [spread, setSpread] = useState(false);
+  const paused = useRef(false);
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+
+  const go = useCallback((dir: number) => {
+    setFlipped(false);
+    setActive((a) => (a + dir + N) % N);
+  }, []);
+
+  const select = useCallback((i: number) => {
+    if (drag.current?.moved) return; // a drag is not a click
+    setActive((a) => {
+      setFlipped((f) => (a === i ? !f : false));
+      return i;
+    });
+  }, []);
+
+  // Heading reveal + one-time "deal the deck" entrance.
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) {
+        setSpread(true);
+        return;
+      }
+      gsap.from('.ccc-line', {
+        yPercent: 110,
+        duration: 0.9,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: root.current, start: 'top 80%', once: true },
+      });
+      ScrollTrigger.create({
+        trigger: '.ccc-stage',
+        start: 'top 80%',
+        once: true,
+        onEnter: () => setSpread(true),
+      });
+    },
+    { scope: root },
+  );
+
+  // Autoplay every AUTOPLAY_MS; paused on hover, focus, drag, or while a card is flipped.
+  useEffect(() => {
+    paused.current = flipped;
+  }, [flipped]);
+  useEffect(() => {
+    if (!spread || prefersReducedMotion()) return;
+    const t = setInterval(() => {
+      if (!paused.current && !document.hidden) go(1);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(t);
+  }, [spread, go]);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    drag.current = { x: e.clientX, moved: false };
+    paused.current = true;
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (drag.current && Math.abs(e.clientX - drag.current.x) > 8) drag.current.moved = true;
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (d) {
+      const dx = e.clientX - d.x;
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      // let the click handler see `moved` first, then clear
+      setTimeout(() => (drag.current = null), 0);
+    }
+    if (e.pointerType !== 'mouse') paused.current = flipped;
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      go(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      go(-1);
+    } else if (e.key === 'Escape') setFlipped(false);
+  };
 
   return (
     <section
+      ref={root}
       id="clients-partners"
-      aria-label="Clients and Business Partners"
+      aria-labelledby="clients-heading"
       style={{ backgroundColor: bgVar }}
-      className="text-[var(--text-ink)] py-14 sm:py-20 border-y border-[var(--border-hairline)] overflow-hidden"
+      className="text-[var(--text-ink)] pt-14 sm:pt-20 pb-6 sm:pb-10 border-y border-[var(--border-hairline)] overflow-hidden"
     >
       <div className="studio-container">
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* Left Column: Copy + CTA */}
-          <div className="lg:col-span-5 relative z-10 space-y-5 text-center lg:text-left">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
+          <div>
             <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-orange)] inline-flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-orange)]" aria-hidden="true" />
               {sectionLabel}
             </span>
-
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08]">
-              Trusted by real{' '}
-              <span className="font-serif-editorial italic font-normal text-[var(--accent-cobalt)]">
-                operating businesses.
+            <h2
+              id="clients-heading"
+              className="mt-3 font-display text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold tracking-[-0.035em] leading-[1.05]"
+            >
+              <span className="block overflow-hidden pb-[0.08em]">
+                <span className="ccc-line block">
+                  Meet our{' '}
+                  <span className="font-serif-editorial italic font-normal text-[var(--accent-cobalt)]">clients.</span>
+                </span>
               </span>
             </h2>
-
-            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-md mx-auto lg:mx-0">
-              {activePartner ? (
-                <span>
-                  <strong className="text-[var(--text-ink)] font-semibold">{activePartner.name}</strong> —{' '}
-                  {activePartner.sector}
-                </span>
-              ) : (
-                'Hover over a logo to learn more, or get in touch to be next.'
-              )}
-            </p>
-
-            {/* Compact Partner Name Pills */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 pt-1">
-              {CLIENTS_AND_PARTNERS.map((p) => {
-                const isSelected = activePartner?.name === p.name;
-                return (
-                  <button
-                    key={p.name}
-                    type="button"
-                    onMouseEnter={() => setActivePartner(p)}
-                    onFocus={() => setActivePartner(p)}
-                    onClick={() => setActivePartner(isSelected ? null : p)}
-                    className={`font-mono-tech text-[10px] px-2.5 py-1 rounded-full border transition-colors ${
-                      isSelected
-                        ? 'bg-[var(--bg-ink)] text-[#F2EFE7] border-[var(--bg-ink)]'
-                        : 'bg-[var(--bg-s2)]/70 text-[var(--text-muted)] border-[var(--border-hairline)] hover:border-[var(--accent-orange)] hover:text-[var(--text-ink)]'
-                    }`}
-                  >
-                    {p.name}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-2 flex justify-center lg:justify-start">
-              <Link href="/contact" className="btn-studio-primary !py-3 !px-6 !text-xs sm:!text-sm">
-                <span>Partner With Us</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
           </div>
-
-          {/* Dashed Curved Connector SVG (Desktop Only) */}
-          <svg
-            className="hidden lg:block pointer-events-none absolute left-[34%] top-1/2 -translate-y-1/2 w-[24%] h-36 z-0 text-[var(--text-muted)]/45"
-            viewBox="0 0 260 120"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M 8 62 C 65 62, 55 108, 96 104 C 132 100, 128 24, 246 28"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeDasharray="3 4"
-            />
-            <path d="M 12 58 L 5 62 L 12 66" stroke="currentColor" strokeWidth="1.4" fill="none" />
-          </svg>
-
-          {/* Right Column: Clockwise Circular Orbit with ClownBros Center */}
-          <div className="lg:col-span-7 flex items-center justify-center">
-            <div className="orbit-container relative w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] flex items-center justify-center [--orbit-r:112px] sm:[--orbit-r:152px]">
-              {/* Concentric Dashed Orbit Rings */}
-              <div
-                className="absolute inset-[18%] rounded-full border border-dashed border-[var(--border-hairline)] pointer-events-none"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute inset-[8%] rounded-full border border-dashed border-[var(--border-hairline)] pointer-events-none"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute inset-0 rounded-full border border-dashed border-[var(--border-hairline)]/60 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* Subtle Decorative Accent Dots */}
-              <span
-                className="absolute top-5 left-10 w-2.5 h-2.5 rounded-full bg-[var(--accent-cobalt)] pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute top-7 right-6 w-2.5 h-2.5 rounded-full bg-emerald-500 pointer-events-none"
-                aria-hidden="true"
-              />
-              <span
-                className="absolute bottom-6 right-10 w-2.5 h-2.5 rounded-full bg-[var(--accent-orange)] pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* Center Hub: ClownBros Logo */}
-              <div className="relative z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#171817] border-2 border-[var(--accent-orange)]/70 shadow-lg flex flex-col items-center justify-center p-3">
-                <Image
-                  src="/images/clownbros-mark-light.png"
-                  alt="ClownBros Studio"
-                  width={48}
-                  height={48}
-                  className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
-                />
-                <span className="font-mono-tech text-[8px] uppercase tracking-[0.14em] text-[#F2EFE7]/75 mt-1">
-                  CLOWNBROS
-                </span>
-              </div>
-
-              {/* Clockwise Rotating Orbit Track */}
-              <div className="animate-orbit-cw absolute inset-0">
-                {CLIENTS_AND_PARTNERS.map((partner) => {
-                  const rad = (partner.angleDeg * Math.PI) / 180;
-                  const xFactor = Number(Math.sin(rad).toFixed(4));
-                  const yFactor = Number((-Math.cos(rad)).toFixed(4));
-
-                  const nodeContent = (
-                    <div
-                      onMouseEnter={() => setActivePartner(partner)}
-                      onMouseLeave={() => setActivePartner(null)}
-                      title={`${partner.name} — ${partner.sector}`}
-                      className="animate-orbit-ccw w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-[var(--border-hairline)] hover:border-[var(--accent-orange)] shadow-md hover:shadow-xl transition-colors duration-200 p-2 flex items-center justify-center cursor-pointer overflow-hidden"
-                    >
-                      <Image
-                        src={partner.logo}
-                        alt={partner.name}
-                        width={68}
-                        height={68}
-                        loading="lazy"
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                  );
-
-                  return (
-                    <div
-                      key={partner.name}
-                      className="absolute inset-0 flex items-center justify-center pointer-events-none"
-                    >
-                      <div
-                        className="pointer-events-auto"
-                        style={{
-                          transform: `translate(calc(${xFactor} * var(--orbit-r)), calc(${yFactor} * var(--orbit-r)))`,
-                        }}
-                      >
-                        {partner.href ? (
-                          <a
-                            href={partner.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Visit ${partner.name} official website`}
-                            className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
-                          >
-                            {nodeContent}
-                          </a>
-                        ) : (
-                          nodeContent
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+          <Link href="/contact" className="btn-studio-primary !py-3 !px-6 !text-sm self-start sm:self-auto shrink-0">
+            <span>Partner With Us</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
+      </div>
+
+      {/* Stage */}
+      <div
+        className="ccc-stage"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Client cards. Use left and right arrow keys to browse."
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+        onMouseEnter={() => (paused.current = true)}
+        onMouseLeave={() => (paused.current = flipped)}
+        onFocus={() => (paused.current = true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) paused.current = flipped;
+        }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
+        <div className="ccc-track">
+          {CLIENTS.map((c, i) => {
+            const offset = offsetOf(i, active);
+            return (
+              <Card
+                key={c.name}
+                client={c}
+                index={i}
+                offset={offset}
+                spread={spread}
+                flipped={flipped && offset === 0}
+                onSelect={select}
+              />
+            );
+          })}
+        </div>
+        <p className="sr-only" aria-live="polite">{`${CLIENTS[active].name}, client ${active + 1} of ${N}`}</p>
       </div>
     </section>
   );
